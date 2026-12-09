@@ -481,9 +481,9 @@ export default function ExperienceSection() {
             Certifications
           </h3>
           <ul className="space-y-4">
-            {certifications.map(({ name, providers, platform, completedOn, completionDateLabel, grade, credentialUrl }) => (
+            {certifications.map(({ name, providers, platform, logo, completedOn, completionDateLabel, grade, credentialUrl }) => (
               <li key={credentialUrl} className="credential-card">
-                <span className="credential-mark" aria-hidden="true">ML</span>
+                <Image src={getAssetPath(logo)} alt="" width={44} height={44} className="credential-mark" />
                 <div>
                   <h4 className="credential-title">{name}</h4>
                   <p className="text-sm text-[var(--color-text-secondary)]">{providers} via {platform}</p>

@@ -437,6 +437,7 @@ export const certifications = [
     name: "Supervised Machine Learning: Regression and Classification",
     providers: "DeepLearning.AI and Stanford Online",
     platform: "Coursera",
+    logo: "/logos/coursera.png",
     completedOn: "2026-11-19",
     completionDateLabel: "November 19, 2026",
     grade: "100%",

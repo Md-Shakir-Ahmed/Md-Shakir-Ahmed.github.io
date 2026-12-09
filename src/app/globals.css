@@ -658,15 +658,11 @@ button.tech-chip:focus-visible {
 }
 
 .credential-mark {
-  display: grid;
+  display: block;
   width: 2.75rem;
   height: 2.75rem;
-  place-items: center;
   border-radius: 50%;
-  background: var(--color-primary-subtle);
-  color: var(--color-primary);
-  font-size: 0.75rem;
-  font-weight: 700;
+  background: #fff;
 }
 
 .credential-title {
