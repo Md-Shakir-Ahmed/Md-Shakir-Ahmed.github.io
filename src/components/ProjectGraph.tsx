@@ -43,7 +43,7 @@ export default function ProjectGraph() {
   const hoveredNode = projects.find((p) => p.id === hoveredNodeId);
 
   return (
-    <div className="w-full" style={{ background: "#ffffff", color: "#0f172a" }}>
+    <div className="w-full" style={{ background: "var(--color-paper)", color: "var(--color-text)" }}>
       {/* Stage subhead */}
       <div ref={chipRef} className="flex items-center gap-3 mb-4">
         <span className="section-label text-xs">Projects</span>
@@ -79,8 +79,8 @@ export default function ProjectGraph() {
           marginBottom: "2.5rem",
           padding: "1rem 1.25rem 1.25rem 1.25rem",
           borderRadius: "0.875rem",
-          background: "#f8fafc",
-          border: "1px solid #e2e8f0",
+          background: "var(--color-surface)",
+          border: "1px solid var(--color-border)",
           position: "relative",
 
           transition: "all 0.3s ease",
@@ -138,7 +138,7 @@ export default function ProjectGraph() {
             position: "relative",
             width: "100%",
             maxHeight: "400px",
-            background: "#ffffff",
+            background: "var(--color-paper-raised)",
             borderRadius: "0.75rem",
             border: "1px solid transparent",
 
@@ -218,7 +218,7 @@ export default function ProjectGraph() {
                   {/* Node Circle */}
                   <circle
                     r={isSelected ? "24" : "18"}
-                    fill={isSelected ? "var(--color-primary-subtle)" : "#ffffff"}
+                    fill={isSelected ? "var(--color-primary-subtle)" : "var(--color-paper-raised)"}
                     stroke={color}
                     strokeWidth={isSelected ? "2.5" : "1.5"}
                     strokeOpacity={isSelected || isHovered ? 1 : 0.8}
@@ -277,7 +277,7 @@ export default function ProjectGraph() {
                   }}
                   onMouseEnter={(e) => {
                     if (!isSelected) {
-                      e.currentTarget.style.background = "#f8fafc";
+                      e.currentTarget.style.background = "var(--color-surface)";
                       e.currentTarget.style.transform = "translateX(3px)";
                     }
                   }}
@@ -311,7 +311,7 @@ export default function ProjectGraph() {
                   </div>
 
                   <span
-                    className="tech-chip text-[0.625rem] px-2 py-0.5 rounded border border-transparent"
+                    className="project-category text-xs shrink-0"
                   >
                     {p.category}
                   </span>
@@ -325,8 +325,8 @@ export default function ProjectGraph() {
             ref={dossierRef}
             className="lg:col-span-7 flex flex-col justify-between"
             style={{
-              background: "#ffffff",
-              border: "1px solid #e2e8f0",
+              background: "var(--color-paper-raised)",
+              border: "1px solid var(--color-border)",
               borderRadius: "1rem",
               padding: "1.75rem 2rem",
 
@@ -343,18 +343,6 @@ export default function ProjectGraph() {
                 className="space-y-5"
               >
                 <div>
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mb-2">
-                    <span
-                      className="section-label text-xs"
-                    >
-                      {activeProject.categoryLabel}
-                    </span>
-                    <span className="text-slate-400">·</span>
-                    <span className="text-xs text-slate-500 font-medium">
-                      {activeProject.role}
-                    </span>
-                  </div>
-
                   <div className="flex items-center gap-4 mb-3">
                     {activeProject.logo && (
                       <div className="relative shrink-0 w-14 h-14 rounded-xl overflow-hidden border border-slate-200 shadow-xs bg-white p-1">
@@ -374,14 +362,47 @@ export default function ProjectGraph() {
                     </h3>
                   </div>
 
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mb-2">
+                    <span
+                      className="section-label text-xs"
+                    >
+                      {activeProject.categoryLabel}
+                    </span>
+                    <span className="text-slate-400">·</span>
+                    <span className="text-xs text-slate-500 font-medium">
+                      {activeProject.role}
+                    </span>
+                  </div>
+
                   <p className="text-sm sm:text-base text-slate-700 leading-relaxed mb-4">
                     {activeProject.summary}
                   </p>
-                  {activeProject.contribution && (
-                    <p className="text-sm text-slate-700 leading-relaxed">
-                      <strong>My contribution</strong> {activeProject.contribution}
-                    </p>
-                  )}
+                </div>
+
+                {/* Tech Stack Tokens */}
+                <div className="project-technologies pt-4 border-t border-[var(--color-border)]">
+                  <span className="section-label text-[0.6875rem] block mb-2">
+                    Technologies
+                  </span>
+                  <div className="flex flex-wrap gap-1.5">
+                    {activeProject.technologies.map((t) => (
+                      <span
+                        key={t}
+                        className="tech-chip project-tech px-2.5 py-1 rounded-md border border-transparent text-[0.6875rem]"
+                      >
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="project-impact">
+                  <span className="section-label text-xs block mb-1">
+                    {activeProject.contribution ? "My contribution" : "Outcome"}
+                  </span>
+                  <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed">
+                    {activeProject.contribution || activeProject.outcome}
+                  </p>
                   {activeProject.links && (
                     <div className="mt-4 flex flex-wrap gap-4">
                       {activeProject.links.map(({ href, label }) => (
@@ -391,46 +412,6 @@ export default function ProjectGraph() {
                       ))}
                     </div>
                   )}
-                </div>
-
-                {/* Problem vs Architecture Solution */}
-                <div className="space-y-4 pt-4 border-t border-slate-200">
-                  <div>
-                    <span className="section-label text-xs block mb-1">
-                      Challenge
-                    </span>
-                    <p className="text-sm text-slate-700 leading-relaxed">
-                      {activeProject.problem}
-                    </p>
-                  </div>
-
-                  <div>
-                    <span
-                      className="section-label text-xs block mb-1"
-                    >
-                      Architecture
-                    </span>
-                    <p className="text-sm text-slate-700 leading-relaxed">
-                      {activeProject.architecture}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Tech Stack Tokens */}
-                <div className="pt-4 border-t border-slate-200">
-                  <span className="section-label text-[0.6875rem] block mb-2">
-                    Technologies
-                  </span>
-                  <div className="flex flex-wrap gap-1.5">
-                    {activeProject.technologies.map((t) => (
-                      <span
-                        key={t}
-                        className="tech-chip px-2.5 py-1 rounded-md border border-transparent text-[0.6875rem]"
-                      >
-                        {t}
-                      </span>
-                    ))}
-                  </div>
                 </div>
 
                 {/* Unpack Full Case Study Modal Button with Modern Pill Interaction */}

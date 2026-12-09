@@ -100,7 +100,7 @@ export default function IdentiCoreArchitecture() {
       <div className="mb-8 p-3 rounded bg-[var(--color-surface-elevated)] border border-transparent flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <span
-            className={`w-2 h-2 rounded-full ${animating ? "bg-[var(--color-primary)]" : "bg-emerald-500"}`}
+            className={`w-2 h-2 rounded-full ${animating ? "bg-[var(--color-primary)]" : "bg-[var(--color-primary)]"}`}
           />
           <span
             style={{
@@ -132,8 +132,8 @@ export default function IdentiCoreArchitecture() {
 
               {/* Linear Gradients */}
               <linearGradient id="primary-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#3B82F6" stopOpacity="0.8" />
-                <stop offset="100%" stopColor="#8B5CF6" stopOpacity="0.8" />
+                <stop offset="0%" stopColor="var(--color-primary)" stopOpacity="0.8" />
+                <stop offset="100%" stopColor="var(--color-primary)" stopOpacity="0.8" />
               </linearGradient>
             </defs>
 
@@ -144,7 +144,7 @@ export default function IdentiCoreArchitecture() {
               y1="180"
               x2="380"
               y2="180"
-              stroke={flowStep === 2 || flowStep === 3 ? "#3B82F6" : "rgba(255,255,255,0.12)"}
+              stroke={flowStep === 2 || flowStep === 3 ? "var(--color-primary)" : "rgba(255,255,255,0.12)"}
               strokeWidth={flowStep === 2 || flowStep === 3 ? "2.5" : "1.5"}
               strokeDasharray={flowStep === 2 || flowStep === 3 ? "6 3" : "none"}
               className="transition-all duration-300"
@@ -156,7 +156,7 @@ export default function IdentiCoreArchitecture() {
               y1="180"
               x2="100"
               y2="180"
-              stroke={flowStep === 1 ? "#3B82F6" : "rgba(255,255,255,0.12)"}
+              stroke={flowStep === 1 ? "var(--color-primary)" : "rgba(255,255,255,0.12)"}
               strokeWidth={flowStep === 1 ? "2.5" : "1.5"}
               strokeDasharray={flowStep === 1 ? "6 3" : "none"}
             />
@@ -165,7 +165,7 @@ export default function IdentiCoreArchitecture() {
             <path
               d="M 460 160 C 520 160, 540 80, 620 80"
               fill="none"
-              stroke={flowStep === 4 ? "#3B82F6" : "rgba(255,255,255,0.12)"}
+              stroke={flowStep === 4 ? "var(--color-primary)" : "rgba(255,255,255,0.12)"}
               strokeWidth={flowStep === 4 ? "2" : "1"}
               strokeDasharray={flowStep === 4 ? "4 2" : "none"}
               className="transition-all duration-300"
@@ -177,7 +177,7 @@ export default function IdentiCoreArchitecture() {
               y1="180"
               x2="620"
               y2="180"
-              stroke={flowStep === 4 ? "#3B82F6" : "rgba(255,255,255,0.12)"}
+              stroke={flowStep === 4 ? "var(--color-primary)" : "rgba(255,255,255,0.12)"}
               strokeWidth={flowStep === 4 ? "2" : "1"}
               strokeDasharray={flowStep === 4 ? "4 2" : "none"}
               className="transition-all duration-300"
@@ -187,7 +187,7 @@ export default function IdentiCoreArchitecture() {
             <path
               d="M 460 200 C 520 200, 540 280, 620 280"
               fill="none"
-              stroke={flowStep === 4 ? "#3B82F6" : "rgba(255,255,255,0.12)"}
+              stroke={flowStep === 4 ? "var(--color-primary)" : "rgba(255,255,255,0.12)"}
               strokeWidth={flowStep === 4 ? "2" : "1"}
               strokeDasharray={flowStep === 4 ? "4 2" : "none"}
               className="transition-all duration-300"
@@ -199,14 +199,14 @@ export default function IdentiCoreArchitecture() {
                 width="80"
                 height="60"
                 rx="6"
-                fill="#0c0d12"
-                stroke={flowStep === 1 ? "#3B82F6" : "rgba(255,255,255,0.15)"}
+                fill="var(--color-surface)"
+                stroke={flowStep === 1 ? "var(--color-primary)" : "rgba(255,255,255,0.15)"}
                 strokeWidth="1.5"
               />
-              <text x="40" y="28" fill="#888888" fontSize="9" fontFamily="var(--font-mono)" textAnchor="middle">
+              <text x="40" y="28" fill="var(--color-muted)" fontSize="9" fontFamily="var(--font-mono)" textAnchor="middle">
                 CLIENT
               </text>
-              <text x="40" y="44" fill="#FAFAFA" fontSize="10" fontFamily="var(--font-mono)" fontWeight="600" textAnchor="middle">
+              <text x="40" y="44" fill="var(--color-text)" fontSize="10" fontFamily="var(--font-mono)" fontWeight="600" textAnchor="middle">
                 CONSUMER
               </text>
             </g>
@@ -217,18 +217,18 @@ export default function IdentiCoreArchitecture() {
                 width="140"
                 height="100"
                 rx="8"
-                fill="#0e1015"
-                stroke={flowStep === 2 || flowStep === 3 ? "#8B5CF6" : "rgba(255,255,255,0.15)"}
+                fill="var(--color-surface-elevated)"
+                stroke={flowStep === 2 || flowStep === 3 ? "var(--color-primary)" : "rgba(255,255,255,0.15)"}
                 strokeWidth={flowStep === 2 || flowStep === 3 ? "2" : "1.5"}
                 filter={flowStep === 2 || flowStep === 3 ? "url(#blue-glow)" : "none"}
               />
-              <text x="70" y="32" fill="#A78BFA" fontSize="9" fontFamily="var(--font-mono)" textAnchor="middle" letterSpacing="1">
+              <text x="70" y="32" fill="var(--color-muted)" fontSize="9" fontFamily="var(--font-mono)" textAnchor="middle" letterSpacing="1">
                 IDENTITY PROVIDER
               </text>
-              <text x="70" y="55" fill="#FAFAFA" fontSize="13" fontFamily="var(--font-mono)" fontWeight="700" textAnchor="middle">
+              <text x="70" y="55" fill="var(--color-text)" fontSize="13" fontFamily="var(--font-mono)" fontWeight="700" textAnchor="middle">
                 KEYCLOAK
               </text>
-              <text x="70" y="75" fill="#666666" fontSize="8" fontFamily="var(--font-mono)" textAnchor="middle">
+              <text x="70" y="75" fill="var(--color-muted-dim)" fontSize="8" fontFamily="var(--font-mono)" textAnchor="middle">
                 OAuth 2.0 / OIDC · RS256
               </text>
             </g>
@@ -239,21 +239,21 @@ export default function IdentiCoreArchitecture() {
                 width="170"
                 height="130"
                 rx="10"
-                fill="#0D1117"
-                stroke={flowStep > 0 ? "#3B82F6" : "rgba(59,130,246,0.3)"}
+                fill="var(--color-surface-elevated)"
+                stroke={flowStep > 0 ? "var(--color-primary)" : "var(--color-border-active)"}
                 strokeWidth="2"
                 filter="url(#blue-glow)"
               />
-              <text x="85" y="35" fill="#3B82F6" fontSize="10" fontFamily="var(--font-mono)" textAnchor="middle" letterSpacing="1">
+              <text x="85" y="35" fill="var(--color-primary)" fontSize="10" fontFamily="var(--font-mono)" textAnchor="middle" letterSpacing="1">
                 CORE GATEWAY
               </text>
-              <text x="85" y="62" fill="#FAFAFA" fontSize="16" fontFamily="var(--font-mono)" fontWeight="700" textAnchor="middle">
+              <text x="85" y="62" fill="var(--color-text)" fontSize="16" fontFamily="var(--font-mono)" fontWeight="700" textAnchor="middle">
                 IDENTICORE
               </text>
-              <text x="85" y="85" fill="#888888" fontSize="9" fontFamily="var(--font-mono)" textAnchor="middle">
+              <text x="85" y="85" fill="var(--color-muted)" fontSize="9" fontFamily="var(--font-mono)" textAnchor="middle">
                 JWT Validation & RBAC
               </text>
-              <text x="85" y="105" fill="#555555" fontSize="8" fontFamily="var(--font-mono)" textAnchor="middle">
+              <text x="85" y="105" fill="var(--color-muted-dim)" fontSize="8" fontFamily="var(--font-mono)" textAnchor="middle">
                 Zero-Trust Token Exchange
               </text>
             </g>
@@ -265,14 +265,14 @@ export default function IdentiCoreArchitecture() {
                 width="140"
                 height="60"
                 rx="6"
-                fill="#0c0d12"
-                stroke={flowStep === 4 ? "#3B82F6" : "rgba(255,255,255,0.12)"}
+                fill="var(--color-surface)"
+                stroke={flowStep === 4 ? "var(--color-primary)" : "rgba(255,255,255,0.12)"}
                 strokeWidth="1.5"
               />
-              <text x="70" y="26" fill="#888888" fontSize="8" fontFamily="var(--font-mono)" textAnchor="middle">
+              <text x="70" y="26" fill="var(--color-muted)" fontSize="8" fontFamily="var(--font-mono)" textAnchor="middle">
                 MICROSERVICE 01
               </text>
-              <text x="70" y="44" fill="#FAFAFA" fontSize="11" fontFamily="var(--font-mono)" fontWeight="600" textAnchor="middle">
+              <text x="70" y="44" fill="var(--color-text)" fontSize="11" fontFamily="var(--font-mono)" fontWeight="600" textAnchor="middle">
                 Enterprise Business
               </text>
             </g>
@@ -283,14 +283,14 @@ export default function IdentiCoreArchitecture() {
                 width="140"
                 height="60"
                 rx="6"
-                fill="#0c0d12"
-                stroke={flowStep === 4 ? "#3B82F6" : "rgba(255,255,255,0.12)"}
+                fill="var(--color-surface)"
+                stroke={flowStep === 4 ? "var(--color-primary)" : "rgba(255,255,255,0.12)"}
                 strokeWidth="1.5"
               />
-              <text x="70" y="26" fill="#888888" fontSize="8" fontFamily="var(--font-mono)" textAnchor="middle">
+              <text x="70" y="26" fill="var(--color-muted)" fontSize="8" fontFamily="var(--font-mono)" textAnchor="middle">
                 MICROSERVICE 02
               </text>
-              <text x="70" y="44" fill="#FAFAFA" fontSize="11" fontFamily="var(--font-mono)" fontWeight="600" textAnchor="middle">
+              <text x="70" y="44" fill="var(--color-text)" fontSize="11" fontFamily="var(--font-mono)" fontWeight="600" textAnchor="middle">
                 Regulatory Licensing
               </text>
             </g>
@@ -301,42 +301,42 @@ export default function IdentiCoreArchitecture() {
                 width="140"
                 height="60"
                 rx="6"
-                fill="#0c0d12"
-                stroke={flowStep === 4 ? "#3B82F6" : "rgba(255,255,255,0.12)"}
+                fill="var(--color-surface)"
+                stroke={flowStep === 4 ? "var(--color-primary)" : "rgba(255,255,255,0.12)"}
                 strokeWidth="1.5"
               />
-              <text x="70" y="26" fill="#888888" fontSize="8" fontFamily="var(--font-mono)" textAnchor="middle">
+              <text x="70" y="26" fill="var(--color-muted)" fontSize="8" fontFamily="var(--font-mono)" textAnchor="middle">
                 MICROSERVICE 03
               </text>
-              <text x="70" y="44" fill="#FAFAFA" fontSize="11" fontFamily="var(--font-mono)" fontWeight="600" textAnchor="middle">
+              <text x="70" y="44" fill="var(--color-text)" fontSize="11" fontFamily="var(--font-mono)" fontWeight="600" textAnchor="middle">
                 Queue & Realtime
               </text>
             </g>
 
             {/* Dynamic Traveling Packet Animation */}
             {flowStep === 1 && (
-              <circle cx="80" cy="180" r="5" fill="#3B82F6" filter="url(#blue-glow)">
+              <circle cx="80" cy="180" r="5" fill="var(--color-primary)" filter="url(#blue-glow)">
                 <animate attributeName="cx" from="50" to="120" dur="1.2s" repeatCount="indefinite" />
               </circle>
             )}
 
             {flowStep === 2 && (
-              <circle cx="260" cy="180" r="5" fill="#8B5CF6" filter="url(#blue-glow)">
+              <circle cx="260" cy="180" r="5" fill="var(--color-primary)" filter="url(#blue-glow)">
                 <animate attributeName="cx" from="250" to="340" dur="1.2s" repeatCount="indefinite" />
               </circle>
             )}
 
             {flowStep === 3 && (
-              <circle cx="340" cy="180" r="5" fill="#3B82F6" filter="url(#blue-glow)">
+              <circle cx="340" cy="180" r="5" fill="var(--color-primary)" filter="url(#blue-glow)">
                 <animate attributeName="cx" from="340" to="250" dur="1.2s" repeatCount="indefinite" />
               </circle>
             )}
 
             {flowStep === 4 && (
               <g>
-                <circle cx="530" cy="120" r="4" fill="#3B82F6" filter="url(#blue-glow)" />
-                <circle cx="530" cy="180" r="4" fill="#3B82F6" filter="url(#blue-glow)" />
-                <circle cx="530" cy="240" r="4" fill="#3B82F6" filter="url(#blue-glow)" />
+                <circle cx="530" cy="120" r="4" fill="var(--color-primary)" filter="url(#blue-glow)" />
+                <circle cx="530" cy="180" r="4" fill="var(--color-primary)" filter="url(#blue-glow)" />
+                <circle cx="530" cy="240" r="4" fill="var(--color-primary)" filter="url(#blue-glow)" />
               </g>
             )}
           </svg>
@@ -357,7 +357,7 @@ export default function IdentiCoreArchitecture() {
               <span>Sample decoded JWT payload</span>
               <span className="text-emerald-500">RS256 signature</span>
             </div>
-            <pre className="text-blue-300">
+            <pre className="text-[var(--color-text-secondary)]">
 {`{
   "iss": "https://auth.system/realms/production",
   "sub": "usr_99841_shakir",

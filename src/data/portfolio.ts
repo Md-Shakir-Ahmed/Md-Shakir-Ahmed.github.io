@@ -6,13 +6,13 @@
 
 export const identity = {
   name: "Md. Shakir Ahmed",
-  positioning: "Software Engineer · Applied AI & ML",
-  tagline: "Applied AI & ML · Backend APIs · Identity & SSO",
+  positioning: "Backend Software Engineer · PHP & Laravel",
+  tagline: "PHP & Laravel · Enterprise systems · Applied ML projects",
   systemName: "SHUV0",
   location: "Rajshahi, Bangladesh",
   status: "SYSTEM READY · WAITING FOR REQUEST",
   summary:
-    "Software engineer with 4+ years of experience building backend APIs, enterprise systems, and identity services. My current focus is applied AI and machine learning, from preparing training data and evaluating models to deploying prediction APIs.",
+    "I build and maintain production APIs, enterprise systems, and authentication workflows with PHP, Laravel, and MySQL. I’m expanding into applied machine learning through Python data pipelines and FastAPI inference projects.",
 } as const;
 
 export const social = {
@@ -35,11 +35,11 @@ export interface SystemSection {
 }
 
 export const systemSections: SystemSection[] = [
-  { stage: "CLIENT", index: 0, label: "Hero", sectionId: "hero", sublabel: "Request Origin & Protocol" },
-  { stage: "API", index: 1, label: "Engineering Identity", sectionId: "about", sublabel: "Core Philosophy & System Thinking" },
-  { stage: "IDENTITY", index: 2, label: "Stack & Architecture", sectionId: "stack", sublabel: "Technical Constellation & Pipeline" },
-  { stage: "DATA", index: 3, label: "Projects & Telemetry", sectionId: "projects", sublabel: "Interactive Node Graph & Case Studies" },
-  { stage: "RESPONSE", index: 4, label: "Contact & Handshake", sectionId: "contact", sublabel: "Direct Connection & Dispatch" },
+  { stage: "CLIENT", index: 0, label: "Home", sectionId: "hero", sublabel: "Introduction" },
+  { stage: "API", index: 1, label: "About", sectionId: "about", sublabel: "Engineering background" },
+  { stage: "IDENTITY", index: 2, label: "Stack & Architecture", sectionId: "stack", sublabel: "Tools and workflow" },
+  { stage: "DATA", index: 3, label: "Projects", sectionId: "projects", sublabel: "Selected work and case studies" },
+  { stage: "RESPONSE", index: 4, label: "Contact", sectionId: "contact", sublabel: "Get in touch" },
 ] as const;
 
 // ─── Engineering Pipeline (How I Build) ─────────────────
@@ -100,58 +100,50 @@ export const pipelineSteps: PipelineStep[] = [
   },
 ];
 
-// ─── Technology Constellation (Stack) ───────────────────
-export type TechCategory =
-  | "Backend Core"
-  | "Databases & Cache"
-  | "Identity & Security"
-  | "Architecture & Distributed"
-  | "Infrastructure & DevOps"
-  | "Applied ML & Data";
+export const technologyLevels = [
+  { id: "production", title: "Production core", description: "My strongest professional stack" },
+  { id: "supporting", title: "Strong supporting skills", description: "Practical experience across backend systems" },
+  { id: "growth", title: "Current growth area", description: "Applied ML and personal projects" },
+] as const;
 
-export interface TechItem {
+interface TechItem {
   name: string;
-  category: TechCategory;
-  level: "Primary" | "Advanced" | "Core";
+  level: (typeof technologyLevels)[number]["id"];
   description: string;
-  verified: boolean;
 }
 
 export const techStack: TechItem[] = [
-  // Backend Core
-  { name: "PHP", category: "Backend Core", level: "Primary", description: "Modern PHP 8+ object-oriented backend development with strict typing.", verified: true },
-  { name: "Laravel", category: "Backend Core", level: "Primary", description: "Enterprise applications, queue workers, Eloquent optimization, and robust REST APIs.", verified: true },
-  { name: "Python", category: "Backend Core", level: "Primary", description: "High-performance API services, scripting, automation, and data engineering.", verified: true },
-  { name: "FastAPI", category: "Backend Core", level: "Advanced", description: "Asynchronous REST services with OpenAPI documentation and Pydantic validation.", verified: true },
-  { name: "RESTful APIs", category: "Backend Core", level: "Core", description: "Clean resource modeling, idempotent verbs, structured error payloads, and versioning.", verified: true },
-  { name: "C / C++", category: "Backend Core", level: "Core", description: "Algorithmic problem-solving foundation, memory awareness, and competitive programming.", verified: true },
-
-  // Databases & Cache
-  { name: "MySQL", category: "Databases & Cache", level: "Primary", description: "Complex relational schemas, indexing strategies, transactions, and query optimization.", verified: true },
-  { name: "PostgreSQL", category: "Databases & Cache", level: "Advanced", description: "Advanced relational modeling, ACID guarantees, JSONB documents, and spatial indexing.", verified: true },
-  { name: "Redis", category: "Databases & Cache", level: "Advanced", description: "In-memory caching, rate limiting, session storage, and queue dispatching.", verified: true },
-  { name: "Query Optimization", category: "Databases & Cache", level: "Primary", description: "EXPLAIN plan analysis, index tuning, avoiding N+1 queries, and database profiling.", verified: true },
-
-  // Identity & Security
-  { name: "Keycloak", category: "Identity & Security", level: "Primary", description: "Centralized IAM, OpenID Connect, user federation, client roles, and SSO integration.", verified: true },
-  { name: "OAuth 2.0 / OIDC", category: "Identity & Security", level: "Primary", description: "Authorization code grant with PKCE, client credentials, and access delegation.", verified: true },
-  { name: "JWT Architecture", category: "Identity & Security", level: "Primary", description: "Cryptographically signed tokens, claims verification, stateless authorization, and refresh rotation.", verified: true },
-  { name: "RBAC & ABAC", category: "Identity & Security", level: "Primary", description: "Fine-grained permission structures, role hierarchies, and resource protection middleware.", verified: true },
-
-  // Architecture & Distributed
-  { name: "Microservice Concepts", category: "Architecture & Distributed", level: "Primary", description: "Service boundary isolation, decoupled domain logic, and independent deployability.", verified: true },
-  { name: "API Gateways", category: "Architecture & Distributed", level: "Advanced", description: "Reverse proxying, centralized authentication, routing, and header enrichment.", verified: true },
-  { name: "Event-Driven & Queues", category: "Architecture & Distributed", level: "Advanced", description: "Asynchronous task execution, background jobs, and decoupled system workflows.", verified: true },
-
-  // Infrastructure & DevOps
-  { name: "Docker", category: "Infrastructure & DevOps", level: "Advanced", description: "Multi-stage containerization, service orchestration, and reproducible development environments.", verified: true },
-  { name: "Linux / Shell", category: "Infrastructure & DevOps", level: "Primary", description: "Server administration, process monitoring, bash automation, and file permissions.", verified: true },
-  { name: "Nginx", category: "Infrastructure & DevOps", level: "Advanced", description: "Reverse proxy configuration, SSL termination, rate limiting, and static serving.", verified: true },
-  { name: "Git & CI/CD", category: "Infrastructure & DevOps", level: "Core", description: "Trunk-based and feature branching, semantic release management, and pipeline automation.", verified: true },
-
-  // Applied ML & Data
-  { name: "Applied Machine Learning", category: "Applied ML & Data", level: "Advanced", description: "Integrating predictive models into live production backend pipelines.", verified: true },
-  { name: "Data Processing Pipelines", category: "Applied ML & Data", level: "Advanced", description: "Preprocessing, feature extraction, tabular data transformations, and batch jobs.", verified: true },
+  { name: "PHP", level: "production", description: "Production application development, debugging, and maintenance." },
+  { name: "Laravel", level: "production", description: "Enterprise workflows, Eloquent, queue workers, and REST APIs." },
+  { name: "MySQL", level: "production", description: "Relational schema design, indexing, transactions, and operational queries." },
+  { name: "REST APIs", level: "production", description: "Backend endpoints for enterprise systems and government platforms." },
+  { name: "Backend Architecture", level: "production", description: "Service boundaries, transaction safety, and maintainable application workflows." },
+  { name: "Enterprise Systems", level: "production", description: "Business applications, licensing workflows, and production support." },
+  { name: "Keycloak", level: "supporting", description: "Centralized identity and sign-in in IdentiCore." },
+  { name: "OAuth 2.0 / OIDC", level: "supporting", description: "Integration with centralized sign-in and token-based access." },
+  { name: "JWT", level: "supporting", description: "Token claims and signature validation across services." },
+  { name: "SSO", level: "supporting", description: "Shared sign-in across applications and services." },
+  { name: "RBAC", level: "supporting", description: "Roles and access policies for administrative workflows." },
+  { name: "Database Optimization", level: "supporting", description: "Query plans, indexing, and Eloquent query tuning." },
+  { name: "Git", level: "supporting", description: "Feature branches, code review, and CI/CD workflows." },
+  { name: "Linux", level: "supporting", description: "Shell automation and server troubleshooting." },
+  { name: "Nginx", level: "supporting", description: "Reverse proxy configuration and static serving." },
+  { name: "Docker", level: "supporting", description: "Reproducible development environments and application packaging." },
+  { name: "API Integrations", level: "supporting", description: "Connecting backend workflows with third-party services." },
+  { name: "PostgreSQL", level: "supporting", description: "Relational modeling and spatial queries." },
+  { name: "Redis", level: "supporting", description: "Caching and queue dispatch." },
+  { name: "Microservices", level: "supporting", description: "Service boundaries and distributed application design." },
+  { name: "API Gateways", level: "supporting", description: "Service routing and centralized authentication." },
+  { name: "Event-Driven Workflows", level: "supporting", description: "Background jobs and asynchronous service workflows." },
+  { name: "C / C++", level: "supporting", description: "Algorithms and competitive programming." },
+  { name: "Python", level: "growth", description: "Project work in data cleaning, preprocessing, and model experimentation." },
+  { name: "FastAPI", level: "growth", description: "Prediction APIs with Pydantic validation and OpenAPI documentation." },
+  { name: "Applied Machine Learning", level: "growth", description: "Building supervised learning projects and experimenting with backend integration." },
+  { name: "scikit-learn", level: "growth", description: "Preprocessing and regression baselines for model comparisons." },
+  { name: "LightGBM", level: "growth", description: "Training the property price prediction model on tabular data." },
+  { name: "Data Processing Pipelines", level: "growth", description: "Preparing tabular data and building repeatable feature transformations." },
+  { name: "Model Evaluation", level: "growth", description: "Comparing models with held-out data and regression metrics." },
+  { name: "Model Deployment", level: "growth", description: "Serving a trained model through a deployed prediction API." },
 ];
 
 // ─── Projects & Interactive Node Graph ──────────────────
@@ -210,8 +202,8 @@ export const projects: Project[] = [
     todoNotes: "",
     connectionIds: [],
     links: [
-      { label: "GitHub Repository", href: "https://github.com/Md-Shakir-Ahmed/real-estate-price-prediction" },
-      { label: "Live API Docs", href: "https://real-estate-price-prediction-l2fm.onrender.com/docs" },
+      { label: "GitHub repository", href: "https://github.com/Md-Shakir-Ahmed/real-estate-price-prediction" },
+      { label: "Live API docs", href: "https://real-estate-price-prediction-l2fm.onrender.com/docs" },
     ],
   },
   {
@@ -367,16 +359,16 @@ export const projects: Project[] = [
     name: "Applied Machine Learning & Predictive Systems",
     shortName: "Applied ML",
     category: "ML",
-    categoryLabel: "Applied Research & Data Systems",
+    categoryLabel: "Applied ML Project",
     confidential: false,
     summary:
-      "Applied machine learning pipelines and inference service integrations bridging analytical models with production backend workflows.",
-    role: "Backend & Applied ML Engineer",
-    problem: "Integrating predictive models into high-throughput production backend architectures without introducing operational latency.",
+      "An applied ML project exploring how predictive models can be served through backend APIs.",
+    role: "Independent Project Developer",
+    problem: "Serving predictive models through an API while keeping data preparation consistent.",
     architecture: "FastAPI inference microservice orchestrating preprocessing, model evaluation, and structured prediction delivery via RESTful endpoints.",
     technologies: ["Python", "Applied ML", "FastAPI", "Data Modeling", "REST APIs"],
-    challenge: "Minimizing inference latency and guaranteeing reproducible state transformations under concurrent API requests.",
-    outcome: "Successfully deployed containerized inference service providing real-time analytical capabilities to backend workflows.",
+    challenge: "Keeping preprocessing reproducible when the inference service handles requests.",
+    outcome: "Packaged and deployed a containerized inference service for backend integration.",
     factsVerified: true,
     todoNotes: "",
     connectionIds: ["cricgeo"],

@@ -213,7 +213,7 @@ export default function HeroSection({ onEnterSystem }: HeroSectionProps) {
 
       <div
         className="absolute inset-0 pointer-events-none"
-        style={{ background: "radial-gradient(ellipse at 78% 40%, #121b24, transparent 62%)" }}
+        style={{ background: "radial-gradient(ellipse at 78% 40%, #263438, transparent 62%)" }}
         aria-hidden="true"
       />
 
@@ -239,7 +239,7 @@ export default function HeroSection({ onEnterSystem }: HeroSectionProps) {
             className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-transparent mb-8"
             style={{ opacity: vis ? 1 : 0 }}
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-emerald)]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-primary)]" />
             <span
               className="section-label text-xs"
             >
@@ -285,10 +285,7 @@ export default function HeroSection({ onEnterSystem }: HeroSectionProps) {
                 lineHeight: 1.35,
               }}
             >
-              Software Engineer{" "}
-              <span className="font-semibold">
-                · Applied AI &amp; ML
-              </span>
+              {identity.positioning}
             </h2>
           </div>
 
@@ -308,11 +305,11 @@ export default function HeroSection({ onEnterSystem }: HeroSectionProps) {
             style={{ opacity: vis ? 1 : 0 }}
           >
             {[
-              "Applied machine learning",
-              "Model evaluation",
-              "FastAPI inference",
-              "Business systems",
-              "Keycloak & SSO",
+              "PHP",
+              "Laravel",
+              "MySQL",
+              "REST APIs",
+              "Enterprise systems",
             ].map((tag) => (
               <span
                 key={tag}

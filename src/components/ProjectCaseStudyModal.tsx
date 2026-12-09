@@ -67,7 +67,7 @@ export default function ProjectCaseStudyModal({
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 15 }}
           transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] as const }}
-          className="relative w-full max-w-3xl my-8 p-6 sm:p-8 rounded-2xl border border-slate-200 bg-white shadow-2xl z-10 max-h-[90vh] overflow-y-auto text-slate-900"
+          className="relative w-full max-w-3xl my-8 p-6 sm:p-8 rounded-2xl border border-slate-200 bg-[var(--color-surface-modal)] shadow-lg z-10 max-h-[90vh] overflow-y-auto text-slate-900"
         >
           {/* Header Bar */}
           <div className="flex items-start justify-between pb-4 mb-6 border-b border-slate-200 gap-4">
@@ -113,7 +113,7 @@ export default function ProjectCaseStudyModal({
           {/* Case Study Sections */}
           <div className="space-y-6 text-sm">
             {/* Role */}
-            <div className="p-4 rounded-xl bg-slate-50 border border-transparent">
+            <div className="p-4 rounded-xl bg-[var(--color-surface)] border border-transparent">
               <span
                 className="section-label block mb-1 text-xs"
               >
@@ -137,7 +137,7 @@ export default function ProjectCaseStudyModal({
             </div>
 
             {/* Problem */}
-            <div className="p-4 rounded-xl bg-slate-50 border border-transparent">
+            <div className="p-4 rounded-xl bg-[var(--color-surface)] border border-transparent">
               <span
                 className="section-label block mb-1 text-xs"
               >
@@ -149,7 +149,7 @@ export default function ProjectCaseStudyModal({
             </div>
 
             {/* Architecture */}
-            <div className="p-4 rounded-xl bg-slate-50 border border-transparent">
+            <div className="p-4 rounded-xl bg-[var(--color-surface)] border border-transparent">
               <span
                 className="section-label block mb-1 text-xs"
               >
@@ -161,7 +161,7 @@ export default function ProjectCaseStudyModal({
             </div>
 
             {/* Technologies */}
-            <div className="p-4 rounded-xl bg-slate-50 border border-transparent">
+            <div className="p-4 rounded-xl bg-[var(--color-surface)] border border-transparent">
               <span
                 className="section-label block mb-2 text-xs"
               >
@@ -171,7 +171,7 @@ export default function ProjectCaseStudyModal({
                 {project.technologies.map((t) => (
                   <span
                     key={t}
-                    className="tech-chip px-2.5 py-1 rounded border border-transparent text-xs"
+                    className="tech-chip project-tech px-2.5 py-1 rounded border border-transparent text-xs"
                   >
                     {t}
                   </span>
@@ -181,7 +181,7 @@ export default function ProjectCaseStudyModal({
 
             {/* Challenge & Outcome */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="p-4 rounded-xl bg-slate-50 border border-transparent">
+              <div className="p-4 rounded-xl bg-[var(--color-surface)] border border-transparent">
                 <span
                   className="section-label block mb-1 text-xs"
                 >
@@ -192,7 +192,7 @@ export default function ProjectCaseStudyModal({
                 </p>
               </div>
 
-              <div className="p-4 rounded-xl bg-slate-50 border border-transparent">
+              <div className="p-4 rounded-xl bg-[var(--color-surface)] border border-transparent">
                 <span
                   className="section-label block mb-1 text-xs"
                 >

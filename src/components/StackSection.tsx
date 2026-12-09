@@ -3,6 +3,7 @@
 import { useState, useRef, useCallback } from "react";
 import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from "framer-motion";
 import {
+  technologyLevels,
   techStack,
   pipelineSteps,
   type PipelineStep,
@@ -72,45 +73,8 @@ export default function StackSection() {
   useScrollReveal(pipelineRef, { delay: 0.1, y: 50 });
   useStaggerReveal(matrixRef, ".domain-row", { stagger: 0.1 });
 
-  // Group verified technologies into architectural layers
-  const domains = [
-    {
-      code: "01",
-      name: "Core backend",
-      items: techStack.filter((t) => t.category === "Backend Core"),
-
-    },
-    {
-      code: "02",
-      name: "Data & persistence",
-      items: techStack.filter((t) => t.category === "Databases & Cache"),
-
-    },
-    {
-      code: "03",
-      name: "Identity & security",
-      items: techStack.filter((t) => t.category === "Identity & Security"),
-
-    },
-    {
-      code: "04",
-      name: "Distributed systems & DevOps",
-      items: techStack.filter(
-        (t) =>
-          t.category === "Architecture & Distributed" ||
-          t.category === "Infrastructure & DevOps"
-      ),
-
-    },
-    {
-      code: "05",
-      name: "Applied ML & data pipelines",
-      items: techStack.filter((t) => t.category === "Applied ML & Data"),
-
-    },
-  ];
-
-  const currentHoveredItem = techStack.find((t) => t.name === hoveredTech);
+  const currentHoveredItem = techStack.find((tech) => tech.name === hoveredTech);
+  const currentLevel = technologyLevels.find((level) => level.id === currentHoveredItem?.level);
 
   return (
     <div className="w-full flex flex-col gap-24 sm:gap-32">
@@ -141,7 +105,7 @@ export default function StackSection() {
         </h2>
 
       <p className="text-[var(--color-text-secondary)] max-w-3xl text-base sm:text-lg leading-relaxed">
-The tools I use for backend systems, data, identity, and applied machine learning.
+PHP, Laravel, and MySQL are my production core. I bring that backend experience to applied ML projects with Python and FastAPI.
       </p>
       </div>
 
@@ -200,7 +164,7 @@ The tools I use for backend systems, data, identity, and applied machine learnin
 
         {/* Active Phase Specification */}
         <TiltCard className="w-full">
-          <div className="py-6 px-4 sm:px-8 bg-[#050508] border border-[var(--color-border)] rounded-2xl hover:border-[rgba(59,130,246,0.15)] transition-all duration-500">
+          <div className="py-6 px-4 sm:px-8 workflow-detail bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl hover:border-[var(--color-border-active)] transition-all duration-500">
             <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-3">
               <h3
                 className="text-xl sm:text-2xl text-[var(--color-text)] font-medium"
@@ -242,33 +206,26 @@ The tools I use for backend systems, data, identity, and applied machine learnin
               Explore how I use each technology.
             </p>
           </div>
-          <span className="font-mono text-[0.6875rem] text-[var(--color-muted-dim)]">
-            {techStack.length} technologies
-          </span>
         </div>
 
         {/* Live Detail Telemetry Strip */}
-        <div className="min-h-[50px] mb-8 py-3 px-4 rounded-xl bg-[var(--color-surface)] border border-transparent flex items-center justify-between text-xs transition-colors duration-300">
+        <div id="technology-detail" className="technology-detail min-h-[50px] mb-8 py-3 px-4 rounded-xl flex items-center justify-between text-sm">
           {currentHoveredItem ? (
             <div className="flex flex-col sm:flex-row sm:items-center justify-between w-full gap-2">
               <div className="flex items-center gap-3">
                 <span className="text-[var(--color-text)] font-bold text-sm">
                   {currentHoveredItem.name}
                 </span>
-                <span className="text-[var(--color-muted)]">|</span>
                 <span className="text-[var(--color-text-secondary)]">
                   {currentHoveredItem.description}
                 </span>
               </div>
               <div className="flex items-center gap-3 shrink-0">
-                <span className="text-[var(--color-primary)]">
-                  {currentHoveredItem.level}
-                </span>
-                <span className="text-[var(--color-muted)]">Production experience</span>
+                <span className="section-label text-xs">{currentLevel?.title}</span>
               </div>
             </div>
           ) : (
-            <span className="text-[var(--color-muted-dim)] tracking-wider">
+            <span className="text-[var(--color-muted)]">
               Choose a technology to see where I use it.
             </span>
           )}
@@ -276,27 +233,19 @@ The tools I use for backend systems, data, identity, and applied machine learnin
 
         {/* Architectural Layers List */}
         <div className="space-y-12">
-          {domains.map((domain) => (
+          {technologyLevels.map((level) => (
             <div
-              key={domain.name}
+              key={level.id}
               className="domain-row grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-baseline py-4 border-b border-[rgba(255,255,255,0.05)]"
               style={{ opacity: 0 }}
             >
-              {/* Domain Name */}
-              <div className="lg:col-span-4 flex items-center gap-3">
-                <span
-                  className="section-label text-xs"
-                >
-                  {domain.code}
-                </span>
-                <span className="text-xs text-[var(--color-text)] font-medium">
-                  {domain.name}
-                </span>
+              <div className="lg:col-span-4">
+                <h4 className={level.id === "production" ? "technology-level-core" : "technology-level"}>{level.title}</h4>
+                <p className="text-xs text-[var(--color-muted)]">{level.description}</p>
               </div>
 
-              {/* Technologies List with Glow on Hover */}
               <div className="lg:col-span-8 flex flex-wrap gap-2.5">
-                {domain.items.map((tech) => {
+                {techStack.filter((tech) => tech.level === level.id).map((tech) => {
                   const isHovered = hoveredTech === tech.name;
                   return (
                     <button
@@ -308,13 +257,11 @@ The tools I use for backend systems, data, identity, and applied machine learnin
                       onFocus={() => setHoveredTech(tech.name)}
                       onBlur={() => setHoveredTech(null)}
                       onClick={() => setHoveredTech(tech.name)}
-                      className="tech-chip px-3 py-1.5 rounded-lg border border-transparent text-xs transition-colors cursor-pointer flex items-center gap-2"
+                      aria-controls="technology-detail"
+                      aria-pressed={isHovered}
+                      className={`tech-chip technology-chip rounded-lg text-xs transition-colors ${level.id === "production" ? "technology-chip-core" : ""}`}
                     >
-                      <span
-                        aria-hidden="true"
-                        className={`w-1.5 h-1.5 rounded-full ${isHovered ? "bg-[var(--color-primary)]" : "bg-[var(--color-muted-dim)]"}`}
-                      />
-                      <span>{tech.name}</span>
+                      {tech.name}
                     </button>
                   );
                 })}

@@ -134,9 +134,9 @@ const projectDossiers: Record<string, ProjectDossierData> = {
 // ─── READABLE RESPONSIVE ARCHITECTURE DIAGRAM COMPONENT ───────────
 function ArchitectureDiagram({ dossier }: { dossier: ProjectDossierData }) {
   return (
-    <div className="w-full my-2.5 p-3 rounded-lg bg-[#f0f2f4] border border-transparent select-none">
+    <div className="w-full my-2.5 p-3 rounded-lg bg-[#eeece6] border border-transparent select-none">
       {/* Schematic Header */}
-      <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#e5e7eb] text-[0.5625rem]">
+      <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#dadbd4] text-[0.5625rem]">
         <span className="font-bold text-[#44403c] flex items-center gap-1.5">
           {dossier.flowTitle}
         </span>
@@ -147,7 +147,7 @@ function ArchitectureDiagram({ dossier }: { dossier: ProjectDossierData }) {
         {dossier.nodes.map((node, idx) => (
           <div key={node.title} className="flex items-center flex-1 min-w-0">
             {/* Node Card */}
-            <div className="flex-1 min-w-0 px-2 py-1.5 rounded bg-[#f9fafb] border border-transparent text-center">
+            <div className="flex-1 min-w-0 px-2 py-1.5 rounded bg-[#faf8f4] border border-transparent text-center">
               <span className="block text-[0.625rem] font-bold text-[#1c1917] truncate leading-tight">
                 {node.title}
               </span>
@@ -172,7 +172,7 @@ function ArchitectureDiagram({ dossier }: { dossier: ProjectDossierData }) {
       </div>
 
       {/* Invariant Note */}
-      <div className="mt-2 pt-1.5 border-t border-[#e5e7eb] flex items-center gap-1.5 text-[0.5625rem] text-[#57534e]">
+      <div className="mt-2 pt-1.5 border-t border-[#dadbd4] flex items-center gap-1.5 text-[0.5625rem] text-[#57534e]">
         <span className="font-bold text-[#1c1917] flex-shrink-0">Invariant:</span>
         <span className="truncate">{dossier.invariant}</span>
       </div>
@@ -206,9 +206,9 @@ function LeftPage({ project, pageNumber, chapterIndex }: LeftPageProps) {
     <div
       className="relative w-full h-full flex flex-col justify-between select-none"
       style={{
-        background: "#fafafa",
+        background: "var(--color-paper-raised)",
         padding: "1.75rem 2.25rem 1.5rem 2rem",
-        borderRight: "1px solid #e5e7eb",
+        borderRight: "1px solid #dadbd4",
         boxShadow: "inset -10px 0 18px -8px rgba(0, 0, 0, 0.05)",
       }}
     >
@@ -222,7 +222,7 @@ function LeftPage({ project, pageNumber, chapterIndex }: LeftPageProps) {
 
       {/* Top Folio Header */}
       <div>
-        <div className="flex items-center justify-between pb-2 border-b border-[#e5e7eb] text-[0.625rem] text-[#78716c]">
+        <div className="flex items-center justify-between pb-2 border-b border-[#dadbd4] text-[0.625rem] text-[#78716c]">
           <span className="flex items-center gap-1.5">
             <span className="w-1.5 h-1.5 rounded-full bg-slate-400 inline-block" />
             <span>Project monograph</span>
@@ -237,7 +237,7 @@ function LeftPage({ project, pageNumber, chapterIndex }: LeftPageProps) {
         <div className="mt-3 flex items-center gap-3">
           {project.logo && (
             <div
-              className="relative w-11 h-11 rounded-lg overflow-hidden border border-[#e5e7eb] bg-white flex-shrink-0"
+              className="relative w-11 h-11 rounded-lg overflow-hidden border border-[#dadbd4] bg-white flex-shrink-0"
               style={{ padding: "0.15rem" }}
             >
               <Image
@@ -253,11 +253,11 @@ function LeftPage({ project, pageNumber, chapterIndex }: LeftPageProps) {
               style={{
                 fontFamily: "var(--font-body)",
                 fontSize: "0.5625rem",
-                color: "#08698f",
+                color: "#306756",
                 padding: "0.1rem 0.5rem",
                 border: "1px solid transparent",
                 borderRadius: "9999px",
-                background: "#f1f3f5",
+                background: "#eeece6",
                 fontWeight: 700,
                 letterSpacing: "0.08em",
                 display: "inline-block",
@@ -294,13 +294,13 @@ function LeftPage({ project, pageNumber, chapterIndex }: LeftPageProps) {
         <ArchitectureDiagram dossier={dossier} />
 
         {/* Handwritten Style Margin Observation */}
-        <div className="mt-2 flex items-start gap-1 text-[0.625rem] text-slate-600 bg-[#f1f3f5]/70 px-2 py-1 rounded border-l-2 border-transparent">
+        <div className="mt-2 flex items-start gap-1 text-[0.625rem] text-slate-600 bg-[#eeece6]/70 px-2 py-1 rounded border-l-2 border-transparent">
           <span>{dossier.fieldNoteLeft}</span>
         </div>
       </div>
 
       {/* Footer Area: Authorized Tech Stack & Role */}
-      <div className="mt-auto pt-2.5 border-t border-[#e5e7eb]">
+      <div className="mt-auto pt-2.5 border-t border-[#dadbd4]">
         <div className="flex items-center justify-between gap-2 mb-1.5 text-[0.5625rem] text-[#78716c]">
           <span className="font-semibold text-[#44403c]">
             Technologies
@@ -356,9 +356,9 @@ function RightPage({ project, pageNumber, onInspect }: RightPageProps) {
     <div
       className="relative w-full h-full flex flex-col justify-between select-none"
       style={{
-        background: "#fafafa",
+        background: "var(--color-paper-raised)",
         padding: "1.75rem 2rem 1.5rem 2.25rem",
-        borderLeft: "1px solid #e5e7eb",
+        borderLeft: "1px solid #dadbd4",
         boxShadow: "inset 10px 0 18px -8px rgba(0, 0, 0, 0.05)",
       }}
     >
@@ -372,7 +372,7 @@ function RightPage({ project, pageNumber, onInspect }: RightPageProps) {
 
       {/* Top Folio Header */}
       <div>
-        <div className="flex items-center justify-between pb-2 border-b border-[#e5e7eb] text-[0.625rem] text-[#78716c]">
+        <div className="flex items-center justify-between pb-2 border-b border-[#dadbd4] text-[0.625rem] text-[#78716c]">
           <span className="font-semibold text-slate-600">
             Case study
           </span>
@@ -397,7 +397,7 @@ function RightPage({ project, pageNumber, onInspect }: RightPageProps) {
           <p className="text-[0.8125rem] leading-relaxed text-[#292524]">
             {project.architecture}
           </p>
-          <div className="mt-1.5 text-[0.6875rem] text-[#44403c] bg-[#f1f3f5] p-2 rounded border border-[#e5e7eb]">
+          <div className="mt-1.5 text-[0.6875rem] text-[#44403c] bg-[#eeece6] p-2 rounded border border-[#dadbd4]">
             <span className="font-bold text-[#1c1917]">Trade-off: </span>
             <span>{dossier.tradeOff}</span>
           </div>
@@ -416,23 +416,23 @@ function RightPage({ project, pageNumber, onInspect }: RightPageProps) {
         )}
 
         {/* Handwritten Margin Observation Right */}
-        <div className="mt-2.5 flex items-start gap-1 text-[0.625rem] text-slate-600 bg-[#f1f3f5] px-2 py-1 rounded border-l-2 border-transparent">
+        <div className="mt-2.5 flex items-start gap-1 text-[0.625rem] text-slate-600 bg-[#eeece6] px-2 py-1 rounded border-l-2 border-transparent">
           <span>{dossier.fieldNoteRight}</span>
         </div>
       </div>
 
       {/* Footer Area: Verification Seal & Action */}
-      <div className="mt-auto pt-2.5 border-t border-[#e5e7eb] flex items-center justify-between gap-3">
+      <div className="mt-auto pt-2.5 border-t border-[#dadbd4] flex items-center justify-between gap-3">
         <div
           style={{
             display: "inline-flex",
             alignItems: "center",
             gap: "0.35rem",
             padding: "0.2rem 0.55rem",
-            background: "#f1f3f5",
+            background: "#eeece6",
             border: "1px solid transparent",
             borderRadius: "0.25rem",
-            color: "#08698f",
+            color: "#306756",
             fontFamily: "var(--font-body)",
             fontSize: "0.5625rem",
             fontWeight: 700,
@@ -464,7 +464,7 @@ function FrontCover({ onOpenClick }: FrontCoverProps) {
     <div
       className="monograph-cover relative w-full h-full select-none rounded-r-lg overflow-hidden flex flex-col justify-between"
       style={{
-        background: "#20242a",
+        background: "#252e30",
         padding: "2.5rem 2.25rem 2.25rem 2.5rem",
         boxShadow:
           "inset -4px 0 12px rgba(0, 0, 0, 0.18)",
@@ -524,7 +524,7 @@ function FrontCover({ onOpenClick }: FrontCoverProps) {
             Md. Shakir Ahmed
           </span>
           <span className="block text-[0.5625rem] text-slate-400 mt-0.5">
-            Software Engineer • Systems &amp; Backend Architecture
+            Backend Software Engineer · PHP &amp; Laravel
           </span>
           <span className="block text-[0.5rem] text-slate-400 mt-0.5">
             Varendra University • Business Automation Limited
@@ -813,7 +813,7 @@ export default function ProjectReel() {
   return (
     <div
       ref={containerRef}
-      className="relative w-full py-6 px-4 md:px-8 bg-white overflow-hidden flex flex-col items-center justify-center min-h-[94vh]"
+      className="relative w-full py-6 px-4 md:px-8 bg-[var(--color-paper)] overflow-hidden flex flex-col items-center justify-center min-h-[94vh]"
     >
       {/* ─── CASE STUDY MODAL ────────────────────────────────────── */}
       <ProjectCaseStudyModal
@@ -838,7 +838,7 @@ export default function ProjectReel() {
             className={`px-2.5 py-1 rounded text-[0.625rem] font-bold transition-all cursor-pointer whitespace-nowrap border ${
               activeChapter === 0
                 ? "bg-[var(--color-primary)] text-white border-transparent"
-                : "bg-[#f1f3f5] text-[#57534e] border-transparent hover:bg-[#e9edf0]"
+                : "bg-[#eeece6] text-[#57534e] border-transparent hover:bg-[#e3ede7]"
             }`}
           >
             Cover
@@ -854,7 +854,7 @@ export default function ProjectReel() {
                 className={`px-2.5 py-1 rounded text-[0.625rem] font-bold transition-all cursor-pointer whitespace-nowrap border ${
                   isActive
                     ? "bg-[var(--color-primary)] text-white border-transparent"
-                    : "bg-[#f1f3f5] text-[#57534e] border-transparent hover:bg-[#e9edf0]"
+                    : "bg-[#eeece6] text-[#57534e] border-transparent hover:bg-[#e3ede7]"
                 }`}
                 title={p.name}
               >
@@ -886,17 +886,17 @@ export default function ProjectReel() {
               perspective: "2200px",
               perspectiveOrigin: "center center",
               boxShadow: isBookOpen
-                ? "-2px 0 0 #e7e9eb, -4px 0 0 #dfe3e6, 2px 0 0 #e7e9eb, 4px 0 0 #dfe3e6, 0 2px 0 #e5e7eb"
-                : "2px 0 0 #e7e9eb, 4px 0 0 #dfe3e6, 6px 0 0 #d8dde1, 0 2px 0 #e5e7eb",
+                ? "-2px 0 0 #e7e9eb, -4px 0 0 #dfe3e6, 2px 0 0 #e7e9eb, 4px 0 0 #dfe3e6, 0 2px 0 #dadbd4"
+                : "2px 0 0 #e7e9eb, 4px 0 0 #dfe3e6, 6px 0 0 #d8dde1, 0 2px 0 #dadbd4",
             }}
           >
             {/* ─── BASE LEFT PAGE (UNDERNEATH ALL LEFT LEAVES) ──── */}
             <div
-              className="absolute top-0 left-0 w-1/2 h-full rounded-l-md overflow-hidden bg-[#f5f6f7] border-r border-[#e5e7eb]"
+              className="absolute top-0 left-0 w-1/2 h-full rounded-l-md overflow-hidden bg-[#f5f6f7] border-r border-[#dadbd4]"
               style={{ zIndex: 1 }}
             >
               <div className="w-full h-full p-6 flex flex-col justify-between text-[#78716c] select-none">
-                <div className="pb-2 border-b border-[#e5e7eb] text-[0.6rem] flex justify-between">
+                <div className="pb-2 border-b border-[#dadbd4] text-[0.6rem] flex justify-between">
                   <span>Engineering notes</span>
                   <span>Md. Shakir Ahmed</span>
                 </div>
@@ -911,7 +911,7 @@ export default function ProjectReel() {
                     {projects.length} documented projects
                   </div>
                 </div>
-                <div className="pt-2 border-t border-[#e5e7eb] text-[0.55rem] flex justify-between text-[#a8a29e]">
+                <div className="pt-2 border-t border-[#dadbd4] text-[0.55rem] flex justify-between text-[#a8a29e]">
                   <span>Project index</span>
                 </div>
               </div>
@@ -1082,12 +1082,12 @@ export default function ProjectReel() {
             <div
               className="rounded-xl overflow-hidden"
               style={{
-                background: "#fafafa",
+                background: "var(--color-paper-raised)",
                 padding: "1.5rem 1.25rem",
-                border: "1px solid #e5e7eb",
+                border: "1px solid #dadbd4",
               }}
             >
-              <div className="flex items-center justify-between pb-2 border-b border-[#e5e7eb] text-xs text-[#78716c]">
+              <div className="flex items-center justify-between pb-2 border-b border-[#dadbd4] text-xs text-[#78716c]">
                 <span className="flex items-center gap-1.5 font-bold text-slate-600">
                   <span className="w-2 h-2 rounded-full bg-slate-400" />
                   Chapter {activeChapter} of {totalChapters}
@@ -1099,7 +1099,7 @@ export default function ProjectReel() {
 
               <div className="mt-3 flex items-center gap-2.5">
                 {projects[activeChapter - 1].logo && (
-                  <div className="relative w-10 h-10 rounded-lg overflow-hidden border border-[#e5e7eb] bg-white flex-shrink-0 p-1">
+                  <div className="relative w-10 h-10 rounded-lg overflow-hidden border border-[#dadbd4] bg-white flex-shrink-0 p-1">
                     <Image
                       src={getAssetPath(projects[activeChapter - 1].logo!)}
                       alt={`${projects[activeChapter - 1].shortName} Logo`}
@@ -1109,7 +1109,7 @@ export default function ProjectReel() {
                   </div>
                 )}
                 <div>
-                  <span className="text-[0.5625rem] text-slate-600 font-semibold px-2 py-0.5 rounded-full bg-[#f1f3f5] border border-transparent">
+                  <span className="text-[0.5625rem] text-slate-600 font-semibold px-2 py-0.5 rounded-full bg-[#eeece6] border border-transparent">
                     {projects[activeChapter - 1].role}
                   </span>
                   <h3 className="text-sm font-bold text-[#1c1917] mt-0.5 leading-snug">
@@ -1126,14 +1126,14 @@ export default function ProjectReel() {
                 {projects[activeChapter - 1].technologies.map((t) => (
                   <span
                     key={t}
-                    className="text-[0.5625rem] font-semibold px-1.5 py-0.5 rounded bg-[#f0e9d7] text-[#1c1917] border border-[#e5e7eb]"
+                    className="text-[0.5625rem] font-semibold px-1.5 py-0.5 rounded bg-[#f0e9d7] text-[#1c1917] border border-[#dadbd4]"
                   >
                     {t}
                   </span>
                 ))}
               </div>
 
-              <div className="mt-3.5 pt-2.5 border-t border-[#e5e7eb] space-y-2.5">
+              <div className="mt-3.5 pt-2.5 border-t border-[#dadbd4] space-y-2.5">
                 <div>
                   <span className="block text-[0.5625rem] font-bold text-[#78716c]">
                     Challenge
@@ -1164,7 +1164,7 @@ export default function ProjectReel() {
                 )}
               </div>
 
-              <div className="mt-4 pt-2.5 border-t border-[#e5e7eb] flex items-center justify-between">
+              <div className="mt-4 pt-2.5 border-t border-[#dadbd4] flex items-center justify-between">
                 <span className="text-[0.5625rem] text-slate-600 font-bold flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-slate-400" />
                   Architecture notes
@@ -1185,7 +1185,7 @@ export default function ProjectReel() {
           <button
             onClick={() => goToState(Math.max(0, activeChapter - 1))}
             disabled={activeChapter === 0}
-            className={`min-h-[38px] px-3 py-1.5 rounded-lg border border-[#e5e7eb] bg-[#f9fafb] hover:bg-[#e9edf0] transition-colors focus-visible:ring-2 focus-visible:ring-[#08698f] ${
+            className={`min-h-[38px] px-3 py-1.5 rounded-lg border border-[#dadbd4] bg-[#faf8f4] hover:bg-[#e3ede7] transition-colors focus-visible:ring-2 focus-visible:ring-[#306756] ${
               activeChapter === 0 ? "opacity-35 cursor-not-allowed" : "cursor-pointer"
             }`}
           >
@@ -1199,7 +1199,7 @@ export default function ProjectReel() {
           <button
             onClick={() => goToState(Math.min(totalChapters, activeChapter + 1))}
             disabled={activeChapter === totalChapters}
-            className={`min-h-[38px] px-3 py-1.5 rounded-lg border border-[#e5e7eb] bg-[#f9fafb] hover:bg-[#e9edf0] transition-colors focus-visible:ring-2 focus-visible:ring-[#08698f] ${
+            className={`min-h-[38px] px-3 py-1.5 rounded-lg border border-[#dadbd4] bg-[#faf8f4] hover:bg-[#e3ede7] transition-colors focus-visible:ring-2 focus-visible:ring-[#306756] ${
               activeChapter === totalChapters ? "opacity-35 cursor-not-allowed" : "cursor-pointer"
             }`}
           >
@@ -1216,8 +1216,8 @@ export default function ProjectReel() {
           disabled={activeChapter === 0}
           className={`flex items-center gap-2 h-9 px-3.5 rounded-lg border text-xs font-bold transition-all ${
             activeChapter === 0
-              ? "opacity-30 cursor-not-allowed border-[#e5e7eb] bg-[#f9fafb] text-[#a8a29e]"
-              : "cursor-pointer border-[#e5e7eb] bg-[#f9fafb] hover:bg-[#e9edf0] text-[#1c1917] hover:border-[#08698f]/40 focus-visible:ring-2 focus-visible:ring-[#08698f]"
+              ? "opacity-30 cursor-not-allowed border-[#dadbd4] bg-[#faf8f4] text-[#a8a29e]"
+              : "cursor-pointer border-[#dadbd4] bg-[#faf8f4] hover:bg-[#e3ede7] text-[#1c1917] hover:border-[#306756]/40 focus-visible:ring-2 focus-visible:ring-[#306756]"
           }`}
           aria-label={activeChapter === 1 ? "Close Cover" : "Previous Chapter"}
         >
@@ -1242,9 +1242,9 @@ export default function ProjectReel() {
           </div>
 
           {/* Clean Subtle Progress Line */}
-          <div className="w-36 h-1 rounded-full bg-[#e5e7eb] overflow-hidden mt-1.5">
+          <div className="w-36 h-1 rounded-full bg-[#dadbd4] overflow-hidden mt-1.5">
             <div
-              className="h-full bg-[#08698f] rounded-full transition-all duration-300"
+              className="h-full bg-[#306756] rounded-full transition-all duration-300"
               style={{
                 width: `${activeChapter === 0 ? 0 : (activeChapter / totalChapters) * 100}%`,
               }}
@@ -1258,8 +1258,8 @@ export default function ProjectReel() {
           disabled={activeChapter === totalChapters}
           className={`flex items-center gap-2 h-9 px-3.5 rounded-lg border text-xs font-bold transition-all ${
             activeChapter === totalChapters
-              ? "opacity-30 cursor-not-allowed border-[#e5e7eb] bg-[#f9fafb] text-[#a8a29e]"
-              : "cursor-pointer border-[#e5e7eb] bg-[#f9fafb] hover:bg-[#e9edf0] text-[#1c1917] hover:border-[#08698f]/40 focus-visible:ring-2 focus-visible:ring-[#08698f]"
+              ? "opacity-30 cursor-not-allowed border-[#dadbd4] bg-[#faf8f4] text-[#a8a29e]"
+              : "cursor-pointer border-[#dadbd4] bg-[#faf8f4] hover:bg-[#e3ede7] text-[#1c1917] hover:border-[#306756]/40 focus-visible:ring-2 focus-visible:ring-[#306756]"
           }`}
           aria-label={activeChapter === 0 ? "Open Monograph" : "Next Chapter"}
         >

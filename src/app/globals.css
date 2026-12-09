@@ -8,31 +8,31 @@
 
 /* ─── CSS Custom Properties (Design Tokens) ────────────── */
 :root {
-  /* ── Surface & Background Palette (WCAG 2.1 Compliant) ── */
-  --color-bg: #0a0b0e;
-  --color-surface: #0e1015;
-  --color-surface-elevated: #12141a;
-  --color-surface-modal: #0c0d12;
+  --color-bg: #191e21;
+  --color-surface: #20272a;
+  --color-surface-elevated: #273034;
+  --color-surface-modal: #20272a;
+  --color-paper: #f4f2ed;
+  --color-paper-raised: #faf8f4;
+  --color-paper-line: #dadbd4;
 
-  /* ── Text Hierarchy (All AAA against #0a0b0e) ── */
-  --color-text: #f4f5f7;              /* 17.8:1 — Primary titles & body */
-  --color-text-secondary: #c4c9d4;    /* 11.2:1 — Secondary body text */
-  --color-muted: #9da4b2;             /* 7.2:1  — Captions, subheaders */
-  --color-muted-dim: #858d9b;
+  --color-text: #f2f1ec;
+  --color-text-secondary: #c5cecb;
+  --color-muted: #a7b3b0;
+  --color-muted-dim: #91a09d;
 
-  /* ── Accent Palette (Harmonized, no chromatic glare) ── */
-  --color-primary: #7dd3fc;
-  --color-primary-ink: #10212e;
-  --color-primary-glow: rgba(125, 211, 252, 0.18);
-  --color-primary-subtle: rgba(56, 189, 248, 0.08);
-  --color-secondary: #a78bfa;
-  --color-secondary-glow: rgba(167, 139, 250, 0.25);
-  --color-cyan: #22d3ee;
-  --color-emerald: #34d399;
+  --color-primary: #8ec5b7;
+  --color-primary-ink: #162823;
+  --color-primary-glow: rgba(142, 197, 183, 0.12);
+  --color-primary-subtle: rgba(142, 197, 183, 0.11);
+  --color-secondary: var(--color-primary);
+  --color-secondary-glow: var(--color-primary-glow);
+  --color-cyan: var(--color-primary);
+  --color-emerald: var(--color-primary);
 
   /* ── Borders & Structural Lines ── */
   --color-border: rgba(255, 255, 255, 0.08);
-  --color-border-active: rgba(56, 189, 248, 0.25);
+  --color-border-active: rgba(142, 197, 183, 0.25);
   --color-border-glass: rgba(255, 255, 255, 0.06);
   --color-border-gradient-start: rgba(255, 255, 255, 0.12);
   --color-border-gradient-end: rgba(255, 255, 255, 0.02);
@@ -398,9 +398,9 @@ a {
 }
 
 .monograph-cover {
-  --color-primary: #7dd3fc;
-  --color-text-secondary: #d1d5db;
-  --color-muted-dim: #9ca3af;
+  --color-primary: #8ec5b7;
+  --color-text-secondary: #c5cecb;
+  --color-muted-dim: #a7b3b0;
 }
 
 .tech-chip {
@@ -570,52 +570,108 @@ button.tech-chip:focus-visible {
   }
 }
 
-/* About section full-width light background override */
-#about {
-  --color-text: #0f172a;
-  --color-text-secondary: #334155;
-  --color-muted: #64748b;
-  --color-muted-dim: #94a3b8;
-  --color-border: #e2e8f0;
-  --color-surface: #f8fafc;
-  --color-surface-elevated: #ffffff;
-  border-top-color: transparent;
-}
-
-#about p {
-  color: #334155 !important;
-}
-
-#about strong,
-#about b {
-  color: #0f172a !important;
-}
-
-/* Projects section full-width light background override */
+/* Light sections share the same warm paper surfaces and teal accent. */
+#about,
 #projects {
-  --color-text: #0f172a;
-  --color-text-secondary: #334155;
-  --color-muted: #64748b;
-  --color-muted-dim: #94a3b8;
-  --color-border: #e2e8f0;
-  --color-primary: #08698f;
-  --color-primary-ink: #ffffff;
-  --color-primary-subtle: #eef6fa;
-  --color-border-active: #abc9d9;
-  --color-surface: #f8fafc;
-  --color-surface-elevated: #ffffff;
-  --color-surface-modal: #ffffff;
-  --color-bg: #ffffff;
+  --color-bg: var(--color-paper);
+  --color-surface: #efede7;
+  --color-surface-elevated: var(--color-paper-raised);
+  --color-surface-modal: var(--color-paper-raised);
+  --color-text: #242e2e;
+  --color-text-secondary: #424e4d;
+  --color-muted: #53615f;
+  --color-muted-dim: #5e6c69;
+  --color-border: var(--color-paper-line);
+  --color-primary: #306756;
+  --color-primary-ink: #faf8f4;
+  --color-primary-subtle: #e3ede7;
+  --color-border-active: #a5c2b6;
   border-top-color: transparent;
 }
 
-#projects p {
-  color: #334155 !important;
+.technology-detail {
+  background: var(--color-surface);
+  padding: 0.75rem 1rem;
 }
 
-#projects strong,
-#projects b {
-  color: #0f172a !important;
+.technology-level {
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+}
+
+.technology-level-core {
+  color: var(--color-text);
+  font-size: 1rem;
+}
+
+.technology-chip {
+  padding: 0.375rem 0.75rem;
+}
+
+.technology-chip-core {
+  background: var(--color-primary-subtle);
+  color: var(--color-primary);
+  font-weight: 650;
+}
+
+.site-nav-shell {
+  background-color: var(--color-bg);
+}
+
+.project-technologies {
+  padding-top: 0.75rem;
+}
+
+.project-tech {
+  padding: 0.2rem 0.55rem;
+}
+
+.project-impact {
+  margin-top: 0.75rem;
+}
+
+.workflow-detail {
+  @apply py-6 px-4 sm:px-8;
+}
+
+.contact-card {
+  @apply p-5 sm:p-6 lg:p-7;
+}
+
+.contact-card :is(input, textarea) {
+  @apply px-4 py-2.5 sm:py-3;
+}
+
+.contact-card .action-primary {
+  @apply px-5.5 py-3;
+}
+
+.credential-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+  padding: 1rem 1.25rem;
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+}
+
+.credential-mark {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-primary-subtle);
+  color: var(--color-primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.credential-title {
+  font-size: 1rem;
+  line-height: 1.4;
 }
 
 #hero {

@@ -64,7 +64,7 @@ export default function TerminalSection() {
         break;
 
       case "stack":
-        response = `CORE STACK: ${techStack.map((t) => t.name).slice(0, 12).join(", ")}... and more.`;
+        response = `CORE STACK: ${techStack.filter((tech) => tech.level === "production").map((tech) => tech.name).join(", ")}.`;
         break;
 
       case "projects":

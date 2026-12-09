@@ -86,10 +86,10 @@ export default function SpatialNavigation({
         }`}
       >
         <div
-          className={`w-full max-w-7xl mx-auto flex items-center justify-between transition-all duration-500 ease-out ${
+          className={`w-full max-w-7xl mx-auto flex items-center justify-between site-nav-shell transition-[box-shadow,border-color] duration-200 ease-out ${
             scrolled
-              ? "px-4 sm:px-6 py-2.5 sm:py-3 rounded-2xl bg-[var(--color-bg)]/92 backdrop-blur-lg border border-[var(--color-border)] shadow-[0_8px_24px_-12px_rgba(0,0,0,0.5)]"
-              : "px-3 py-1.5 bg-transparent border border-transparent"
+              ? "px-4 sm:px-6 py-2.5 sm:py-3 rounded-2xl border border-[var(--color-border)] shadow-[0_6px_20px_-14px_rgba(0,0,0,0.45)]"
+              : "px-3 py-1.5 border border-transparent"
           }`}
         >
           {/* ─── LEFT: PERSONAL IDENTITY WITH STATUS ────────── */}
@@ -114,11 +114,11 @@ export default function SpatialNavigation({
             </div>
 
             {/* Identity & Sub-label with smooth roll swap */}
-            <div className="flex flex-col text-left font-mono leading-tight">
+            <div className="flex flex-col text-left leading-tight">
               <span className="text-sm sm:text-base text-[var(--color-text)] font-bold tracking-wider group-hover:text-[var(--color-primary)] transition-colors duration-200">
-                SHAKIR.AHMED
+                Shakir Ahmed
               </span>
-              <div className="relative h-[16px] overflow-hidden text-xs text-[var(--color-muted)] tracking-wider uppercase">
+              <div className="relative h-[16px] overflow-hidden text-xs text-[var(--color-muted)]">
                 <AnimatePresence mode="wait" initial={false}>
                   {brandHovered ? (
                     <motion.span
@@ -127,9 +127,9 @@ export default function SpatialNavigation({
                       animate={{ y: 0, opacity: 1 }}
                       exit={reducedMotion ? undefined : { y: -10, opacity: 0 }}
                       transition={{ duration: 0.18 }}
-                      className="block text-[#93C5FD] whitespace-nowrap font-medium"
+                      className="block text-[var(--color-text-secondary)] whitespace-nowrap font-medium"
                     >
-                      BACKEND ENGINEER · RAJSHAHI, BD
+                      Backend engineer · Rajshahi
                     </motion.span>
                   ) : (
                     <motion.span
@@ -140,7 +140,7 @@ export default function SpatialNavigation({
                       transition={{ duration: 0.18 }}
                       className="block whitespace-nowrap"
                     >
-                      BACKEND / SYSTEMS
+                      PHP & Laravel
                     </motion.span>
                   )}
                 </AnimatePresence>
@@ -182,10 +182,6 @@ export default function SpatialNavigation({
                           <motion.span
                             layoutId={reducedMotion ? undefined : "system-signal-dot"}
                             className="w-2.5 h-2.5 rounded-full bg-[var(--color-primary)]"
-                            style={{
-                              boxShadow:
-                                "0 0 10px #60A5FA, 0 0 18px rgba(59, 130, 246, 0.7)",
-                            }}
                             transition={{
                               type: "spring",
                               stiffness: 320,
@@ -233,18 +229,11 @@ export default function SpatialNavigation({
           <div className="pointer-events-auto flex items-center gap-2.5 sm:gap-3">
             {/* System Indicator: Signal Telemetry */}
             <div
-              className="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-md bg-[var(--color-surface)] border border-[var(--color-border)] font-mono text-xs tracking-wider text-[var(--color-muted)] group cursor-default select-none transition-colors hover:border-[var(--color-border-active)]"
-              title="System connection telemetry"
+              className="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-md border border-transparent text-xs text-[var(--color-muted)] group cursor-default select-none transition-colors hover:border-[var(--color-border-active)]"
+              title="Portfolio navigation"
             >
-              <span className="w-2 h-2 rounded-full bg-[var(--color-emerald)]  shrink-0" />
-              <div className="relative h-[16px] overflow-hidden w-[105px]">
-                <span className="block group-hover:-translate-y-full transition-transform duration-300 text-[var(--color-muted)]">
-                  SIGNAL ACTIVE
-                </span>
-                <span className="block group-hover:-translate-y-full transition-transform duration-300 text-[var(--color-emerald)] absolute top-full left-0 whitespace-nowrap font-medium">
-                  SCROLL TO TRACE
-                </span>
-              </div>
+              <span className="w-2 h-2 rounded-full bg-[var(--color-primary)] shrink-0" />
+              <span>Available for work</span>
             </div>
 
             {/* Compact Action: [ GH ↗ ] with subtle expansion */}
@@ -254,10 +243,10 @@ export default function SpatialNavigation({
               rel="noopener noreferrer"
               onMouseEnter={() => setGhHovered(true)}
               onMouseLeave={() => setGhHovered(false)}
-              className="group relative inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--color-surface)] border border-[var(--color-border)] hover:border-[rgba(255,255,255,0.35)] font-mono text-xs sm:text-[0.8125rem] text-[var(--color-text-secondary)] hover:text-[var(--color-text)] transition-all duration-300 focus-visible:ring-1 focus-visible:ring-[var(--color-primary)] outline-none overflow-hidden"
+              className="group relative inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg action-link border border-transparent text-xs sm:text-[0.8125rem] text-[var(--color-text-secondary)] hover:text-[var(--color-text)] transition-all duration-300 focus-visible:ring-1 focus-visible:ring-[var(--color-primary)] outline-none overflow-hidden"
               aria-label="View source on GitHub"
             >
-              <span className="text-[var(--color-muted-dim)]">[</span>
+
               <div className="relative h-[16px] flex items-center justify-center min-w-[46px] overflow-hidden">
                 <AnimatePresence mode="wait" initial={false}>
                   {ghHovered ? (
@@ -269,8 +258,8 @@ export default function SpatialNavigation({
                       transition={{ duration: 0.15 }}
                       className="flex items-center gap-1 text-[var(--color-text)] font-medium whitespace-nowrap"
                     >
-                      <span>SOURCE</span>
-                      <span className="text-[#60A5FA]">→</span>
+                      <span>GitHub</span>
+                      <span className="text-[var(--color-primary)]">→</span>
                     </motion.span>
                   ) : (
                     <motion.span
@@ -299,7 +288,7 @@ export default function SpatialNavigation({
                   )}
                 </AnimatePresence>
               </div>
-              <span className="text-[var(--color-muted-dim)]">]</span>
+
             </a>
 
             {/* Compact Action: [ CV ↓ ] with subtle expansion */}
@@ -308,10 +297,10 @@ export default function SpatialNavigation({
               download="MD.Shakir-Ahmed.pdf"
               onMouseEnter={() => setCvHovered(true)}
               onMouseLeave={() => setCvHovered(false)}
-              className="group relative inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--color-surface)] border border-[var(--color-border-active)] hover:border-[var(--color-primary)] font-mono text-xs sm:text-[0.8125rem] text-[var(--color-text)] transition-all duration-300 focus-visible:ring-1 focus-visible:ring-[var(--color-primary)] outline-none overflow-hidden"
+              className="group relative inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg action-link border border-transparent text-xs sm:text-[0.8125rem] text-[var(--color-text)] transition-all duration-300 focus-visible:ring-1 focus-visible:ring-[var(--color-primary)] outline-none overflow-hidden"
               aria-label="Download Curriculum Vitae PDF"
             >
-              <span className="text-[rgba(59,130,246,0.6)]">[</span>
+
               <div className="relative h-[16px] flex items-center justify-center min-w-[42px] overflow-hidden">
                 <AnimatePresence mode="wait" initial={false}>
                   {cvHovered ? (
@@ -321,9 +310,9 @@ export default function SpatialNavigation({
                       animate={{ y: 0, opacity: 1 }}
                       exit={reducedMotion ? undefined : { y: -10, opacity: 0 }}
                       transition={{ duration: 0.15 }}
-                      className="flex items-center gap-1 text-[#60A5FA] font-medium whitespace-nowrap"
+                      className="flex items-center gap-1 text-[var(--color-primary)] font-medium whitespace-nowrap"
                     >
-                      <span>RESUME</span>
+                      <span>Résumé</span>
                       <span>↓</span>
                     </motion.span>
                   ) : (
@@ -335,13 +324,13 @@ export default function SpatialNavigation({
                       transition={{ duration: 0.15 }}
                       className="flex items-center gap-1 whitespace-nowrap"
                     >
-                      <span className="text-[#60A5FA] font-medium">CV</span>
-                      <span className="text-[#60A5FA] text-xs">↓</span>
+                      <span className="text-[var(--color-primary)] font-medium">CV</span>
+                      <span className="text-[var(--color-primary)] text-xs">↓</span>
                     </motion.span>
                   )}
                 </AnimatePresence>
               </div>
-              <span className="text-[rgba(59,130,246,0.6)]">]</span>
+
             </a>
 
             {/* Mobile Hamburger Toggle Button */}
@@ -384,25 +373,25 @@ export default function SpatialNavigation({
             {/* Top Bar of Mobile Drawer */}
             <div className="flex items-center justify-between border-b border-[rgba(255,255,255,0.08)] pb-4">
               <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-[var(--color-primary)] shadow-[0_0_8px_var(--color-primary-glow)]" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[var(--color-primary)]" />
                 <span className="font-mono text-sm font-bold text-[var(--color-text)] tracking-widest uppercase">
-                  SHAKIR.AHMED // SYS_NAV
+                  Shakir Ahmed // SYS_NAV
                 </span>
               </div>
 
               <button
                 onClick={() => setMobileMenuOpen(false)}
-                className="font-mono text-xs text-[var(--color-muted)] hover:text-[var(--color-text)] px-3 py-1.5 rounded-lg bg-[#0A0A0E] border border-[rgba(255,255,255,0.1)] transition-colors"
+                className="font-mono text-xs text-[var(--color-muted)] hover:text-[var(--color-text)] px-3 py-1.5 rounded-lg bg-[var(--color-surface)] border border-[var(--color-border)] transition-colors"
                 aria-label="Close menu"
               >
-                [ ESC / ✕ ]
+                Close
               </button>
             </div>
 
             {/* Center: Vertical Connected Rail of Stages */}
             <div className="py-8 my-auto relative">
-              <span className="font-mono text-xs text-[var(--color-primary)] uppercase tracking-widest block mb-6 font-semibold">
-                // SYSTEM NAVIGATION
+              <span className="section-label text-xs block mb-6">
+                Navigation
               </span>
 
               {/* Vertical Continuous Rail Line */}
@@ -425,7 +414,7 @@ export default function SpatialNavigation({
                       <div className="relative flex items-center justify-center w-5 h-5 shrink-0 bg-[var(--color-bg)] rounded-full">
                         {isActive ? (
                           <div className="relative flex items-center justify-center">
-                            <span className="w-2.5 h-2.5 rounded-full bg-[var(--color-primary)] shadow-[0_0_12px_#3B82F6]" />
+                            <span className="w-2.5 h-2.5 rounded-full bg-[var(--color-primary)]" />
                             {!reducedMotion && (
                               <span className="absolute w-5 h-5 rounded-full bg-[var(--color-primary)]/30 animate-ping pointer-events-none" />
                             )}
@@ -439,7 +428,7 @@ export default function SpatialNavigation({
                       <div className="flex items-baseline gap-3">
                         <span
                           className={`font-mono text-xs ${
-                            isActive ? "text-[#60A5FA] font-bold" : "text-[var(--color-muted-dim)]"
+                            isActive ? "text-[var(--color-primary)] font-bold" : "text-[var(--color-muted-dim)]"
                           }`}
                         >
                           0{idx + 1}
@@ -469,7 +458,7 @@ export default function SpatialNavigation({
                 href={social.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-[#0A0A0E] border border-[rgba(255,255,255,0.1)] font-mono text-xs text-[var(--color-text)] hover:border-[var(--color-primary)] transition-colors"
+                className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-[var(--color-surface)] border border-[var(--color-border)] font-mono text-xs text-[var(--color-text)] hover:border-[var(--color-primary)] transition-colors"
               >
                 <span>GITHUB ↗</span>
               </a>

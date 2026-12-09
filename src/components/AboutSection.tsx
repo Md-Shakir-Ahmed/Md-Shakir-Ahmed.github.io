@@ -46,15 +46,15 @@ export default function AboutSection() {
   ];
 
   const focusAreas = [
-    "Applied Machine Learning & Model Deployment",
-    "High-Throughput RESTful APIs",
-    "Relational Schema Optimization",
-    "Keycloak & OAuth 2.0 / OIDC SSO",
-    "Distributed Microservice Topologies",
+    "PHP & Laravel in production",
+    "MySQL schema design and query optimization",
+    "REST APIs and business workflows",
+    "Authentication, SSO, and API integrations",
+    "Applied ML projects with Python and FastAPI",
   ];
 
   return (
-    <div ref={sectionRef} className="w-full" style={{ background: "#ffffff", color: "#0f172a" }}>
+    <div ref={sectionRef} className="w-full" style={{ background: "var(--color-paper)", color: "#0f172a" }}>
       {/* Section Stage Label */}
       <div
         ref={chipRef}
@@ -112,8 +112,8 @@ export default function AboutSection() {
           style={{ opacity: 0, color: "#334155" }}
         >
           <p style={{ color: "#0f172a", fontWeight: 500, fontSize: "1.125rem", lineHeight: 1.7 }}>
-            I am a <strong style={{ color: "#0f172a", fontWeight: 700 }}>software engineer focused on applied AI and machine learning</strong>.
-            I bring my backend experience to building data pipelines, evaluating predictive models, and serving them through APIs.
+            I’m a <strong style={{ color: "#0f172a", fontWeight: 700 }}>backend software engineer specializing in PHP and Laravel</strong>.
+            I build and maintain production APIs, relational databases, and business workflows for enterprise and government platforms.
           </p>
 
           <p style={{ color: "#334155", lineHeight: 1.75 }}>
@@ -126,9 +126,7 @@ export default function AboutSection() {
           </p>
 
           <p style={{ color: "#334155", lineHeight: 1.75 }}>
-            My engineering philosophy is rooted in algorithmic rigor — over 300+
-            problems solved on Codeforces, URI, and UVa. I treat code as state
-            machines that must guarantee correctness and data integrity.
+            I’m now extending that foundation through applied machine learning projects. I use Python to prepare data and evaluate models, and FastAPI to make predictions available through an API.
           </p>
         </div>
 

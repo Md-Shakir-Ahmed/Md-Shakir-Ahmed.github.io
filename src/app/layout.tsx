@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     "API Infrastructure",
     "Laravel Developer",
     "PHP Developer",
-    "FastAPI Developer",
+    "Applied Machine Learning Projects",
     "SaaS Developer",
     "Identity SSO",
     "Microservices",
@@ -81,7 +81,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                   "@id": "#shakir",
                   name: "Md. Shakir Ahmed",
                   image: "https://md-shakir-ahmed.github.io/portfolio/shakir-ahmed.png",
-                  jobTitle: "Software Engineer",
+                  jobTitle: "Backend Software Engineer",
                   description: identity.summary,
                   address: {
                     "@type": "PostalAddress",

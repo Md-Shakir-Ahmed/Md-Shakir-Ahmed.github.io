@@ -84,10 +84,7 @@ export default function Home() {
         />
 
         {/* ─── The Guide Signal (Living Request Packet) ────── */}
-        <GuideSignal
-          activeStage={activeStage}
-          scrollProgress={scrollProgress}
-        />
+        <GuideSignal />
 
         {/* ─── Returning Visitor Memory System ─────────────── */}
         <MemoryBanner />
@@ -98,7 +95,7 @@ export default function Home() {
           <HeroSection onEnterSystem={handleEnterSystem} />
 
           {/* 02 // API — Engineering Identity & Mindset */}
-          <div style={{ background: "#ffffff", width: "100%" }}>
+          <div style={{ background: "var(--color-paper)", width: "100%" }}>
           <section
             id="about"
             className="system-section"
@@ -119,7 +116,7 @@ export default function Home() {
           </section>
 
           {/* 04 // DATA — Project Graph & Reel */}
-          <div style={{ background: "#ffffff", width: "100%" }}>
+          <div style={{ background: "var(--color-paper)", width: "100%" }}>
             <section
               id="projects"
               className="system-section"
@@ -152,10 +149,10 @@ export default function Home() {
         </main>
 
         {/* ─── Minimal Telemetry Footer ────────────────────── */}
-        <footer className="w-full py-10 pb-16 sm:py-12 px-4 sm:px-6 md:px-8 border-t border-[var(--color-border)] bg-[var(--color-bg)] text-xs font-mono text-[var(--color-muted-dim)] relative z-20">
+        <footer className="w-full py-10 pb-16 sm:py-12 px-4 sm:px-6 md:px-8 border-t border-[var(--color-border)] bg-[var(--color-bg)] text-xs text-[var(--color-muted-dim)] relative z-20">
           <div className="w-full max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-2">
-              <div className="w-1.5 h-1.5 rounded-full bg-[var(--color-emerald)] shadow-[0_0_6px_rgba(52,211,153,0.6)]" />
+              <div className="w-1.5 h-1.5 rounded-full bg-[var(--color-primary)]" />
               <span className="text-[var(--color-text)] font-medium">
                 {identity.name}
               </span>
@@ -164,15 +161,15 @@ export default function Home() {
             </div>
             <div className="flex items-center gap-4 text-[var(--color-muted)]">
               <a href={`mailto:${social.email}`} className="hover:text-[var(--color-text)] transition-colors duration-200">
-                EMAIL
+                Email
               </a>
               <span>·</span>
               <a href={social.github} target="_blank" rel="noreferrer" className="hover:text-[var(--color-text)] transition-colors duration-200">
-                GITHUB
+                GitHub
               </a>
               <span>·</span>
               <a href={social.linkedin} target="_blank" rel="noreferrer" className="hover:text-[var(--color-text)] transition-colors duration-200">
-                LINKEDIN
+                LinkedIn
               </a>
               <span>·</span>
               <a href={getAssetPath(social.cvDownloadUrl)} download="MD.Shakir-Ahmed.pdf" className="text-[var(--color-primary)] hover:underline">
