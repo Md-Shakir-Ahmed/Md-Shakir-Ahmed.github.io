@@ -73,29 +73,7 @@ export default function ProjectCaseStudyModal({
           <div className="flex items-start justify-between pb-4 mb-6 border-b border-slate-200 gap-4">
             <div>
               <div className="flex flex-wrap items-center gap-2 mb-2">
-                <span
-                  style={{
-                    fontFamily: "var(--font-mono)",
-                    fontSize: "0.6875rem",
-                    letterSpacing: "0.12em",
-                    color: "#059669",
-                    fontWeight: 700,
-                  }}
-                >
-                  SYSTEM_RECORD // {project.id.toUpperCase()}
-                </span>
-
-                {project.confidential && (
-                  <span className="px-2 py-0.5 rounded text-[0.625rem] font-mono bg-amber-50 text-amber-800 border border-amber-200 font-semibold">
-                    {project.categoryLabel}
-                  </span>
-                )}
-
-                {!project.confidential && (
-                  <span className="px-2 py-0.5 rounded text-[0.625rem] font-mono bg-blue-50 text-blue-800 border border-blue-200 font-semibold">
-                    {project.categoryLabel}
-                  </span>
-                )}
+                <span className="section-label text-xs">{project.categoryLabel}</span>
               </div>
 
               <div className="flex items-center gap-5">
@@ -121,11 +99,9 @@ export default function ProjectCaseStudyModal({
 
             <button
               onClick={onClose}
-              className="px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs text-slate-700 transition-all cursor-pointer font-semibold"
-              style={{ fontFamily: "var(--font-mono)" }}
-              aria-label="Close record"
+              className="action-link px-3 py-1.5 rounded-lg border border-transparent text-xs"
             >
-              [ ESC / CLOSE ]
+              Close
             </button>
           </div>
 
@@ -137,12 +113,11 @@ export default function ProjectCaseStudyModal({
           {/* Case Study Sections */}
           <div className="space-y-6 text-sm">
             {/* Role */}
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div className="p-4 rounded-xl bg-slate-50 border border-transparent">
               <span
-                className="block text-slate-500 mb-1 font-mono text-xs uppercase font-semibold"
-                style={{ letterSpacing: "0.08em" }}
+                className="section-label block mb-1 text-xs"
               >
-                01 // Role & Responsibility
+                My role
               </span>
               <p className="text-slate-800 font-medium">
                 {project.role}
@@ -153,7 +128,7 @@ export default function ProjectCaseStudyModal({
               {project.links && (
                 <div className="mt-3 flex flex-wrap gap-4">
                   {project.links.map(({ href, label }) => (
-                    <a key={href} href={href} className="font-semibold text-emerald-800 underline underline-offset-4">
+                    <a key={href} href={href} className="action-link">
                       {label}
                     </a>
                   ))}
@@ -162,12 +137,11 @@ export default function ProjectCaseStudyModal({
             </div>
 
             {/* Problem */}
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div className="p-4 rounded-xl bg-slate-50 border border-transparent">
               <span
-                className="block text-slate-500 mb-1 font-mono text-xs uppercase font-semibold"
-                style={{ letterSpacing: "0.08em" }}
+                className="section-label block mb-1 text-xs"
               >
-                02 // The Problem
+                Problem
               </span>
               <p className="text-slate-700 leading-relaxed">
                 {project.problem}
@@ -175,12 +149,11 @@ export default function ProjectCaseStudyModal({
             </div>
 
             {/* Architecture */}
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div className="p-4 rounded-xl bg-slate-50 border border-transparent">
               <span
-                className="block text-slate-500 mb-1 font-mono text-xs uppercase font-semibold"
-                style={{ letterSpacing: "0.08em" }}
+                className="section-label block mb-1 text-xs"
               >
-                03 // System Architecture
+                Architecture
               </span>
               <p className="text-slate-700 leading-relaxed">
                 {project.architecture}
@@ -188,18 +161,17 @@ export default function ProjectCaseStudyModal({
             </div>
 
             {/* Technologies */}
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div className="p-4 rounded-xl bg-slate-50 border border-transparent">
               <span
-                className="block text-slate-500 mb-2 font-mono text-xs uppercase font-semibold"
-                style={{ letterSpacing: "0.08em" }}
+                className="section-label block mb-2 text-xs"
               >
-                04 // Core Technologies
+                Technologies
               </span>
               <div className="flex flex-wrap gap-2">
                 {project.technologies.map((t) => (
                   <span
                     key={t}
-                    className="px-2.5 py-1 rounded bg-white border border-slate-200 text-xs text-emerald-800 font-mono font-semibold"
+                    className="tech-chip px-2.5 py-1 rounded border border-transparent text-xs"
                   >
                     {t}
                   </span>
@@ -209,24 +181,22 @@ export default function ProjectCaseStudyModal({
 
             {/* Challenge & Outcome */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div className="p-4 rounded-xl bg-slate-50 border border-transparent">
                 <span
-                  className="block text-slate-500 mb-1 font-mono text-xs uppercase font-semibold"
-                  style={{ letterSpacing: "0.08em" }}
+                  className="section-label block mb-1 text-xs"
                 >
-                  05 // Engineering Challenge
+                  Challenge
                 </span>
                 <p className="text-slate-700 text-xs leading-relaxed">
                   {project.challenge}
                 </p>
               </div>
 
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div className="p-4 rounded-xl bg-slate-50 border border-transparent">
                 <span
-                  className="block text-slate-500 mb-1 font-mono text-xs uppercase font-semibold"
-                  style={{ letterSpacing: "0.08em" }}
+                  className="section-label block mb-1 text-xs"
                 >
-                  06 // Operational Outcome
+                  Outcome
                 </span>
                 <p className="text-slate-700 text-xs leading-relaxed">
                   {project.outcome}

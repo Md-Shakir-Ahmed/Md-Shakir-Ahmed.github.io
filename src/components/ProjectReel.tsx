@@ -47,8 +47,8 @@ const projectDossiers: Record<string, ProjectDossierData> = {
     ],
     connectors: ["Submit & Validate", "Commit Audit"],
     invariant: "State machine guarantees deterministic transitions across institutional review tiers.",
-    fieldNoteLeft: "✎ Architecture Invariant: Approval transitions are deterministic to prevent race conditions.",
-    fieldNoteRight: "✎ Technical Result: Centralized licensing workflows established end-to-end departmental auditability.",
+    fieldNoteLeft: "Architecture Invariant: Approval transitions are deterministic to prevent race conditions.",
+    fieldNoteRight: "Technical Result: Centralized licensing workflows established end-to-end departmental auditability.",
     tradeOff: "Prioritized strict relational transaction isolation over eventual consistency to guarantee regulatory audit trails.",
   },
   "brcp-wenp": {
@@ -60,8 +60,8 @@ const projectDossiers: Record<string, ProjectDossierData> = {
     ],
     connectors: ["Authenticated APIs", "Match & Route"],
     invariant: "Directory query caching preserves access across varying regional network conditions.",
-    fieldNoteLeft: "✎ Key Consideration: Directory queries are cached to ensure continuity under variable connectivity.",
-    fieldNoteRight: "✎ Technical Result: Structured directory search provides verified commercial linkages across hub locations.",
+    fieldNoteLeft: "Key Consideration: Directory queries are cached to ensure continuity under variable connectivity.",
+    fieldNoteRight: "Technical Result: Structured directory search provides verified commercial linkages across hub locations.",
     tradeOff: "Normalized relational storage paired with directory caching to maintain responsiveness across regional networks.",
   },
   ebs: {
@@ -73,8 +73,8 @@ const projectDossiers: Record<string, ProjectDossierData> = {
     ],
     connectors: ["Atomic Commits", "Async Sync"],
     invariant: "Analytical reporting is decoupled from live transactional ledgers to eliminate locks.",
-    fieldNoteLeft: "✎ Optimization Note: Multi-table relational joins refactored to eliminate lock contention on core ledgers.",
-    fieldNoteRight: "✎ Technical Result: Consolidated enterprise reporting with atomic consistency across accounting workflows.",
+    fieldNoteLeft: "Optimization Note: Multi-table relational joins refactored to eliminate lock contention on core ledgers.",
+    fieldNoteRight: "Technical Result: Consolidated enterprise reporting with atomic consistency across accounting workflows.",
     tradeOff: "Separated read-heavy financial reporting queries from write-heavy atomic transactions using indexed read replicas.",
   },
   queuepro: {
@@ -86,8 +86,8 @@ const projectDossiers: Record<string, ProjectDossierData> = {
     ],
     connectors: ["Atomic Increment", "Route Counter"],
     invariant: "In-memory token sequencing eliminates state drift between concurrent counter operators.",
-    fieldNoteLeft: "✎ Concurrency Rule: Token allocation is atomic—two service counters never receive the same token.",
-    fieldNoteRight: "✎ Technical Result: Real-time counter synchronization eliminates queue state drift across all operator desks.",
+    fieldNoteLeft: "Concurrency Rule: Token allocation is atomic—two service counters never receive the same token.",
+    fieldNoteRight: "Technical Result: Real-time counter synchronization eliminates queue state drift across all operator desks.",
     tradeOff: "Utilized in-memory atomic token sequencing rather than polling to prevent desynchronization during customer arrival bursts.",
   },
   cricgeo: {
@@ -99,8 +99,8 @@ const projectDossiers: Record<string, ProjectDossierData> = {
     ],
     connectors: ["Vector Transform", "Spatial Query"],
     invariant: "Custom coordinate schemas optimized for micro-matchup queries rather than static tables.",
-    fieldNoteLeft: "✎ Spatial Modeling: Raw ball delivery vectors mapped to normalized coordinates for matchup analysis.",
-    fieldNoteRight: "✎ Technical Result: Indexed spatial queries power interactive visual pitch heatmaps and tactical breakdowns.",
+    fieldNoteLeft: "Spatial Modeling: Raw ball delivery vectors mapped to normalized coordinates for matchup analysis.",
+    fieldNoteRight: "Technical Result: Indexed spatial queries power interactive visual pitch heatmaps and tactical breakdowns.",
     tradeOff: "Custom spatial coordinate schemas optimized for rapid trajectory lookups rather than static summary tables.",
   },
   identicore: {
@@ -112,8 +112,8 @@ const projectDossiers: Record<string, ProjectDossierData> = {
     ],
     connectors: ["Cryptographic Claims", "Enforce RBAC"],
     invariant: "Stateless token verification at service boundaries paired with centralized revocation.",
-    fieldNoteLeft: "✎ Security Policy: Microservices verify RS256 token claims locally without repetitive auth roundtrips.",
-    fieldNoteRight: "✎ Technical Result: Unified Single Sign-On eliminates auth logic duplication across distributed services.",
+    fieldNoteLeft: "Security Policy: Microservices verify RS256 token claims locally without repetitive auth roundtrips.",
+    fieldNoteRight: "Technical Result: Unified Single Sign-On eliminates auth logic duplication across distributed services.",
     tradeOff: "Stateless cryptographic JWT verification at service boundaries paired with centralized token revocation.",
   },
   "applied-ml-pipeline": {
@@ -125,8 +125,8 @@ const projectDossiers: Record<string, ProjectDossierData> = {
     ],
     connectors: ["Validated Transform", "Deliver Inference"],
     invariant: "Feature transformation code matches offline training pipelines byte-for-byte to prevent drift.",
-    fieldNoteLeft: "✎ Production Invariant: Preprocessing transformations remain identical between models and API services.",
-    fieldNoteRight: "✎ Technical Result: Containerized inference pipelines deliver real-time analytical outputs to backend endpoints.",
+    fieldNoteLeft: "Production Invariant: Preprocessing transformations remain identical between models and API services.",
+    fieldNoteRight: "Technical Result: Containerized inference pipelines deliver real-time analytical outputs to backend endpoints.",
     tradeOff: "Decoupled FastAPI inference microservice from core web processes to allow independent resource allocation.",
   },
 };
@@ -134,15 +134,11 @@ const projectDossiers: Record<string, ProjectDossierData> = {
 // ─── READABLE RESPONSIVE ARCHITECTURE DIAGRAM COMPONENT ───────────
 function ArchitectureDiagram({ dossier }: { dossier: ProjectDossierData }) {
   return (
-    <div className="w-full my-2.5 p-3 rounded-lg bg-[#f5f0e4] border border-[#ded5bf] select-none">
+    <div className="w-full my-2.5 p-3 rounded-lg bg-[#f0f2f4] border border-transparent select-none">
       {/* Schematic Header */}
-      <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#e5decb] text-[0.5625rem] font-mono">
-        <span className="font-bold text-[#44403c] uppercase tracking-wider flex items-center gap-1.5">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#047857]" />
-          <span>// {dossier.flowTitle}</span>
-        </span>
-        <span className="text-[#047857] font-semibold tracking-widest text-[0.5rem] bg-[#ecfdf5] px-1.5 py-0.5 rounded border border-[#a7f3d0]">
-          IMPLEMENTED TOPOLOGY
+      <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#e5e7eb] text-[0.5625rem]">
+        <span className="font-bold text-[#44403c] flex items-center gap-1.5">
+          {dossier.flowTitle}
         </span>
       </div>
 
@@ -151,22 +147,22 @@ function ArchitectureDiagram({ dossier }: { dossier: ProjectDossierData }) {
         {dossier.nodes.map((node, idx) => (
           <div key={node.title} className="flex items-center flex-1 min-w-0">
             {/* Node Card */}
-            <div className="flex-1 min-w-0 px-2 py-1.5 rounded bg-[#fdfbf7] border border-[#dcd4be] shadow-[0_1px_2px_rgba(0,0,0,0.03)] text-center">
-              <span className="block font-mono text-[0.625rem] font-bold text-[#1c1917] truncate leading-tight">
+            <div className="flex-1 min-w-0 px-2 py-1.5 rounded bg-[#f9fafb] border border-transparent text-center">
+              <span className="block text-[0.625rem] font-bold text-[#1c1917] truncate leading-tight">
                 {node.title}
               </span>
-              <span className="block font-mono text-[0.5rem] text-[#78716c] truncate mt-0.5">
+              <span className="block text-[0.5rem] text-[#78716c] truncate mt-0.5">
                 {node.sub}
               </span>
             </div>
 
             {/* Directional Connector Arrow */}
             {idx < 2 && (
-              <div className="flex flex-col items-center px-1 flex-shrink-0 text-[#047857]">
-                <span className="text-[0.45rem] font-mono font-semibold uppercase tracking-tighter truncate max-w-[55px] text-center mb-0.5 text-[#57534e]">
+              <div className="flex flex-col items-center px-1 flex-shrink-0 text-slate-600">
+                <span className="text-[0.45rem] font-semibold tracking-tighter truncate max-w-[55px] text-center mb-0.5 text-[#57534e]">
                   {dossier.connectors[idx]}
                 </span>
-                <svg className="w-3.5 h-2 text-[#047857]" viewBox="0 0 14 8" fill="none">
+                <svg className="w-3.5 h-2 text-slate-600" viewBox="0 0 14 8" fill="none">
                   <path d="M0 4H12M12 4L8.5 1M12 4L8.5 7" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </div>
@@ -176,7 +172,7 @@ function ArchitectureDiagram({ dossier }: { dossier: ProjectDossierData }) {
       </div>
 
       {/* Invariant Note */}
-      <div className="mt-2 pt-1.5 border-t border-[#e5decb] flex items-center gap-1.5 text-[0.5625rem] font-mono text-[#57534e]">
+      <div className="mt-2 pt-1.5 border-t border-[#e5e7eb] flex items-center gap-1.5 text-[0.5625rem] text-[#57534e]">
         <span className="font-bold text-[#1c1917] flex-shrink-0">Invariant:</span>
         <span className="truncate">{dossier.invariant}</span>
       </div>
@@ -201,8 +197,8 @@ function LeftPage({ project, pageNumber, chapterIndex }: LeftPageProps) {
     ],
     connectors: ["Send Request", "Execute Query"],
     invariant: "System guarantees data integrity across transaction boundaries.",
-    fieldNoteLeft: "✎ Architectural observation: Validated backend pipeline.",
-    fieldNoteRight: "✎ Technical result: Verified implementation.",
+    fieldNoteLeft: "Architectural observation: Validated backend pipeline.",
+    fieldNoteRight: "Technical result: Verified implementation.",
     tradeOff: "Optimized for high-throughput reliability.",
   };
 
@@ -210,9 +206,9 @@ function LeftPage({ project, pageNumber, chapterIndex }: LeftPageProps) {
     <div
       className="relative w-full h-full flex flex-col justify-between select-none"
       style={{
-        background: "linear-gradient(135deg, #fcfaf6 0%, #f6f1e6 100%)",
+        background: "#fafafa",
         padding: "1.75rem 2.25rem 1.5rem 2rem",
-        borderRight: "1px solid #e5dcce",
+        borderRight: "1px solid #e5e7eb",
         boxShadow: "inset -10px 0 18px -8px rgba(0, 0, 0, 0.05)",
       }}
     >
@@ -220,19 +216,19 @@ function LeftPage({ project, pageNumber, chapterIndex }: LeftPageProps) {
       <div
         className="pointer-events-none absolute top-0 right-0 bottom-0 w-8 z-20"
         style={{
-          background: "linear-gradient(to left, rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0))",
+          background: "linear-gradient(to left, rgba(0, 0, 0, 0.04), rgba(0, 0, 0, 0))",
         }}
       />
 
       {/* Top Folio Header */}
       <div>
-        <div className="flex items-center justify-between pb-2 border-b border-[#e2d8c3] text-[0.625rem] font-mono tracking-wider text-[#78716c]">
+        <div className="flex items-center justify-between pb-2 border-b border-[#e5e7eb] text-[0.625rem] text-[#78716c]">
           <span className="flex items-center gap-1.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 inline-block" />
-            <span>THE ENGINEERING MONOGRAPH // VOL. 04</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-slate-400 inline-block" />
+            <span>Project monograph</span>
           </span>
-          <span className="font-bold text-[#047857] uppercase tracking-widest">
-            CHAPTER 0{chapterIndex + 1}
+          <span className="font-bold text-slate-600">
+            Chapter {chapterIndex + 1}
           </span>
           <span className="font-bold text-[#1c1917]">P. 0{pageNumber}</span>
         </div>
@@ -241,7 +237,7 @@ function LeftPage({ project, pageNumber, chapterIndex }: LeftPageProps) {
         <div className="mt-3 flex items-center gap-3">
           {project.logo && (
             <div
-              className="relative w-11 h-11 rounded-lg overflow-hidden border border-[#ded5bf] bg-white flex-shrink-0 shadow-sm"
+              className="relative w-11 h-11 rounded-lg overflow-hidden border border-[#e5e7eb] bg-white flex-shrink-0"
               style={{ padding: "0.15rem" }}
             >
               <Image
@@ -255,22 +251,22 @@ function LeftPage({ project, pageNumber, chapterIndex }: LeftPageProps) {
           <div>
             <span
               style={{
-                fontFamily: "var(--font-mono)",
+                fontFamily: "var(--font-body)",
                 fontSize: "0.5625rem",
-                color: "#047857",
+                color: "#08698f",
                 padding: "0.1rem 0.5rem",
-                border: "1px solid #a7f3d0",
+                border: "1px solid transparent",
                 borderRadius: "9999px",
-                background: "#ecfdf5",
+                background: "#f1f3f5",
                 fontWeight: 700,
                 letterSpacing: "0.08em",
                 display: "inline-block",
               }}
             >
-              SPEC NO. 0{chapterIndex + 1} // {project.category.toUpperCase()}
+              {project.category}
             </span>
-            <div className="text-[0.625rem] font-mono text-[#78716c] mt-0.5">
-              DISCIPLINE: {project.categoryLabel}
+            <div className="text-[0.625rem] text-[#78716c] mt-0.5">
+              {project.categoryLabel}
             </div>
           </div>
         </div>
@@ -298,19 +294,19 @@ function LeftPage({ project, pageNumber, chapterIndex }: LeftPageProps) {
         <ArchitectureDiagram dossier={dossier} />
 
         {/* Handwritten Style Margin Observation */}
-        <div className="mt-2 flex items-start gap-1 text-[0.625rem] font-mono italic text-[#047857] bg-[#ecfdf5]/70 px-2 py-1 rounded border-l-2 border-[#10b981]">
+        <div className="mt-2 flex items-start gap-1 text-[0.625rem] text-slate-600 bg-[#f1f3f5]/70 px-2 py-1 rounded border-l-2 border-transparent">
           <span>{dossier.fieldNoteLeft}</span>
         </div>
       </div>
 
       {/* Footer Area: Authorized Tech Stack & Role */}
-      <div className="mt-auto pt-2.5 border-t border-[#e2d8c3]">
-        <div className="flex items-center justify-between gap-2 mb-1.5 text-[0.5625rem] font-mono text-[#78716c]">
-          <span className="uppercase font-bold text-[#44403c]">
-            // Authorized System Stack
+      <div className="mt-auto pt-2.5 border-t border-[#e5e7eb]">
+        <div className="flex items-center justify-between gap-2 mb-1.5 text-[0.5625rem] text-[#78716c]">
+          <span className="font-semibold text-[#44403c]">
+            Technologies
           </span>
           <span className="truncate max-w-[60%]">
-            ROLE: {project.role}
+            {project.role}
           </span>
         </div>
 
@@ -319,11 +315,11 @@ function LeftPage({ project, pageNumber, chapterIndex }: LeftPageProps) {
             <span
               key={tech}
               style={{
-                fontFamily: "var(--font-mono)",
+                fontFamily: "var(--font-body)",
                 fontSize: "0.5625rem",
                 color: "#1c1917",
-                background: "#ede5d4",
-                border: "1px solid #ded5bf",
+                background: "#eef0f2",
+                border: "1px solid transparent",
                 padding: "0.15rem 0.45rem",
                 borderRadius: "0.2rem",
                 fontWeight: 600,
@@ -352,7 +348,7 @@ function RightPage({ project, pageNumber, onInspect }: RightPageProps) {
     connectors: ["", ""],
     invariant: "",
     fieldNoteLeft: "",
-    fieldNoteRight: "✎ Technical result: Verified implementation.",
+    fieldNoteRight: "Technical result: Verified implementation.",
     tradeOff: "Optimized for high-throughput reliability.",
   };
 
@@ -360,9 +356,9 @@ function RightPage({ project, pageNumber, onInspect }: RightPageProps) {
     <div
       className="relative w-full h-full flex flex-col justify-between select-none"
       style={{
-        background: "linear-gradient(135deg, #fcfaf6 0%, #f6f1e6 100%)",
+        background: "#fafafa",
         padding: "1.75rem 2rem 1.5rem 2.25rem",
-        borderLeft: "1px solid #e5dcce",
+        borderLeft: "1px solid #e5e7eb",
         boxShadow: "inset 10px 0 18px -8px rgba(0, 0, 0, 0.05)",
       }}
     >
@@ -370,23 +366,23 @@ function RightPage({ project, pageNumber, onInspect }: RightPageProps) {
       <div
         className="pointer-events-none absolute top-0 left-0 bottom-0 w-8 z-20"
         style={{
-          background: "linear-gradient(to right, rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0))",
+          background: "linear-gradient(to right, rgba(0, 0, 0, 0.04), rgba(0, 0, 0, 0))",
         }}
       />
 
       {/* Top Folio Header */}
       <div>
-        <div className="flex items-center justify-between pb-2 border-b border-[#e2d8c3] text-[0.625rem] font-mono tracking-wider text-[#78716c]">
-          <span className="uppercase font-semibold text-[#0f766e]">
-            SYSTEM BLUEPRINT &amp; AUDIT TRAIL
+        <div className="flex items-center justify-between pb-2 border-b border-[#e5e7eb] text-[0.625rem] text-[#78716c]">
+          <span className="font-semibold text-slate-600">
+            Case study
           </span>
           <span className="font-bold text-[#1c1917]">P. 0{pageNumber}</span>
         </div>
 
         {/* Section 1: The Architectural Challenge (Natural wrap, no line-clamp!) */}
         <div className="mt-3">
-          <span className="block font-mono text-[0.5625rem] uppercase tracking-wider text-[#78716c] font-bold mb-1">
-            01 // The Architectural Challenge
+          <span className="block text-[0.5625rem] text-[#78716c] font-bold mb-1">
+            Challenge
           </span>
           <p className="text-[0.8125rem] leading-relaxed text-[#292524]">
             {project.problem}
@@ -395,14 +391,14 @@ function RightPage({ project, pageNumber, onInspect }: RightPageProps) {
 
         {/* Section 2: Implemented Architecture (Natural wrap, no line-clamp!) */}
         <div className="mt-3">
-          <span className="block font-mono text-[0.5625rem] uppercase tracking-wider text-[#047857] font-bold mb-1">
-            02 // Implemented Architecture &amp; Decisions
+          <span className="block text-[0.5625rem] text-slate-600 font-bold mb-1">
+            Architecture
           </span>
           <p className="text-[0.8125rem] leading-relaxed text-[#292524]">
             {project.architecture}
           </p>
-          <div className="mt-1.5 text-[0.6875rem] font-mono text-[#44403c] bg-[#f4eee1] p-2 rounded border border-[#ded5bf]">
-            <span className="font-bold text-[#1c1917]">Trade-off Analysis: </span>
+          <div className="mt-1.5 text-[0.6875rem] text-[#44403c] bg-[#f1f3f5] p-2 rounded border border-[#e5e7eb]">
+            <span className="font-bold text-[#1c1917]">Trade-off: </span>
             <span>{dossier.tradeOff}</span>
           </div>
         </div>
@@ -410,8 +406,8 @@ function RightPage({ project, pageNumber, onInspect }: RightPageProps) {
         {/* Section 3: Verifiable Outcome (Natural wrap, no line-clamp!) */}
         {project.outcome && (
           <div className="mt-3">
-            <span className="block font-mono text-[0.5625rem] uppercase tracking-wider text-[#0f766e] font-bold mb-1">
-              03 // Verifiable Production Outcome
+            <span className="block text-[0.5625rem] text-slate-600 font-bold mb-1">
+              Outcome
             </span>
             <p className="text-[0.8125rem] leading-relaxed text-[#292524]">
               {project.outcome}
@@ -420,37 +416,37 @@ function RightPage({ project, pageNumber, onInspect }: RightPageProps) {
         )}
 
         {/* Handwritten Margin Observation Right */}
-        <div className="mt-2.5 flex items-start gap-1 text-[0.625rem] font-mono italic text-[#b45309] bg-[#fffbeb] px-2 py-1 rounded border-l-2 border-[#f59e0b]">
+        <div className="mt-2.5 flex items-start gap-1 text-[0.625rem] text-slate-600 bg-[#f1f3f5] px-2 py-1 rounded border-l-2 border-transparent">
           <span>{dossier.fieldNoteRight}</span>
         </div>
       </div>
 
       {/* Footer Area: Verification Seal & Action */}
-      <div className="mt-auto pt-2.5 border-t border-[#e2d8c3] flex items-center justify-between gap-3">
+      <div className="mt-auto pt-2.5 border-t border-[#e5e7eb] flex items-center justify-between gap-3">
         <div
           style={{
             display: "inline-flex",
             alignItems: "center",
             gap: "0.35rem",
             padding: "0.2rem 0.55rem",
-            background: "#ecfdf5",
-            border: "1px solid #a7f3d0",
+            background: "#f1f3f5",
+            border: "1px solid transparent",
             borderRadius: "0.25rem",
-            color: "#047857",
-            fontFamily: "var(--font-mono)",
+            color: "#08698f",
+            fontFamily: "var(--font-body)",
             fontSize: "0.5625rem",
             fontWeight: 700,
           }}
         >
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse" />
-          <span>VERIFIED ARCHITECTURE</span>
+          <span className="w-1.5 h-1.5 rounded-full bg-slate-400" />
+          <span>Architecture notes</span>
         </div>
 
         <button
           onClick={() => onInspect(project)}
-          className="group flex items-center gap-1.5 px-3 py-1.5 rounded text-[0.6875rem] font-mono font-bold text-[#1c1917] bg-[#ede5d4] hover:bg-[#047857] hover:text-white border border-[#ded5bf] hover:border-[#047857] transition-all cursor-pointer shadow-sm focus-visible:ring-2 focus-visible:ring-[#047857]"
+          className="action-link group flex items-center gap-1.5 px-3 py-1.5 rounded border border-transparent text-[0.6875rem]"
         >
-          <span>Inspect Case Study</span>
+          <span>View case study</span>
           <span className="group-hover:translate-x-0.5 transition-transform">↗</span>
         </button>
       </div>
@@ -458,7 +454,7 @@ function RightPage({ project, pageNumber, onInspect }: RightPageProps) {
   );
 }
 
-// ─── FRONT COVER (RECTO): CLOSED HARDCOVER NOTEBOOK ────────────────
+// ─── FRONT COVER (RECTO): CLOSED Cover NOTEBOOK ────────────────
 interface FrontCoverProps {
   onOpenClick?: () => void;
 }
@@ -466,80 +462,57 @@ interface FrontCoverProps {
 function FrontCover({ onOpenClick }: FrontCoverProps) {
   return (
     <div
-      className="relative w-full h-full select-none rounded-r-lg overflow-hidden flex flex-col justify-between"
+      className="monograph-cover relative w-full h-full select-none rounded-r-lg overflow-hidden flex flex-col justify-between"
       style={{
-        background: "radial-gradient(circle at 45% 35%, #27272a 0%, #18181b 75%, #09090b 100%)",
+        background: "#20242a",
         padding: "2.5rem 2.25rem 2.25rem 2.5rem",
         boxShadow:
-          "inset -8px 0 20px rgba(0, 0, 0, 0.6), inset 0 1px 2px rgba(255, 255, 255, 0.12)",
+          "inset -4px 0 12px rgba(0, 0, 0, 0.18)",
       }}
     >
-      {/* Decorative Embossed Gold Foil Border */}
-      <div
-        className="pointer-events-none absolute inset-2.5 rounded-md border border-[#d97706]/35"
-        style={{
-          boxShadow: "inset 0 0 0 1px rgba(217, 119, 6, 0.12)",
-        }}
-      />
-
-      {/* Left Spine Leather Strip Overlay with Stitch Rivets */}
-      <div
-        className="pointer-events-none absolute top-0 left-0 bottom-0 w-6 flex flex-col justify-between py-6 items-center"
-        style={{
-          background: "linear-gradient(to right, #09090b 0%, #18181b 70%, rgba(24, 24, 27, 0) 100%)",
-          borderRight: "1px solid rgba(217, 119, 6, 0.15)",
-        }}
-      >
-        <span className="w-1 h-2.5 rounded-full bg-[#d97706]/70 shadow-sm" />
-        <span className="w-1 h-2.5 rounded-full bg-[#d97706]/70 shadow-sm" />
-        <span className="w-1 h-2.5 rounded-full bg-[#d97706]/70 shadow-sm" />
-        <span className="w-1 h-2.5 rounded-full bg-[#d97706]/70 shadow-sm" />
-      </div>
-
       {/* Top Foil Insignia */}
       <div className="relative z-10 pl-3">
-        <div className="flex items-center justify-between text-[0.625rem] font-mono tracking-widest text-[#d97706]">
+        <div className="flex items-center justify-between text-[0.625rem] text-slate-400">
           <span className="font-bold flex items-center gap-1.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#d97706] inline-block shadow-[0_0_6px_#d97706]" />
-            VOL. 04 // ENGINEERING ARCHIVE
+            <span className="w-1.5 h-1.5 rounded-full bg-slate-500 inline-block " />
+            Selected work
           </span>
-          <span className="text-[#a8a29e] tracking-wider text-[0.5625rem]">
-            TECHNICAL RECORD
+          <span className="text-[#a8a29e] text-[0.5625rem]">
+            Project archive
           </span>
         </div>
-        <div className="w-10 h-0.5 bg-[#d97706]/40 mt-1.5" />
+        <div className="w-10 h-0.5 bg-slate-500/40 mt-1.5" />
       </div>
 
       {/* Center Title & Monograph Identity */}
       <div className="relative z-10 pl-3 my-auto">
-        <span className="block font-mono text-[0.625rem] uppercase tracking-[0.2em] text-[#a8a29e] mb-1 font-semibold">
-          Selected Engineering Works
+        <span className="block text-[0.625rem] tracking-[0.2em] text-[#a8a29e] mb-1 font-semibold">
+          Case studies
         </span>
 
-        <h1
+        <h3
           style={{
             fontFamily: "var(--font-display)",
             fontSize: "clamp(1.4rem, 2.1vw, 1.85rem)",
             fontWeight: 800,
-            letterSpacing: "0.04em",
+            letterSpacing: "-0.02em",
             color: "#f5f5f4",
             lineHeight: 1.2,
-            textShadow: "0 2px 4px rgba(0, 0, 0, 0.8)",
           }}
         >
-          THE ENGINEERING MONOGRAPH
-        </h1>
+          The Engineering Monograph
+        </h3>
 
         {/* Technical Diamond Separator */}
         <div className="flex items-center gap-2.5 my-3">
-          <div className="h-px flex-1 bg-gradient-to-r from-[#d97706]/40 to-transparent" />
-          <span className="text-[#d97706] text-[0.625rem]">◈</span>
-          <div className="h-px flex-1 bg-gradient-to-l from-[#d97706]/40 to-transparent" />
+          <div className="h-px flex-1 bg-gradient-to-r from-slate-500/40 to-transparent" />
+          <span className="text-slate-400 text-[0.625rem]">◈</span>
+          <div className="h-px flex-1 bg-gradient-to-l from-slate-500/40 to-transparent" />
         </div>
 
         {/* Subtitle */}
         <p
-          className="text-[0.8125rem] leading-relaxed text-[#a8a29e] italic max-w-sm"
+          className="text-[0.8125rem] leading-relaxed text-[#a8a29e] max-w-sm"
           style={{ fontFamily: "var(--font-sans)" }}
         >
           &ldquo;A record of systems, decisions, and the engineering behind them.&rdquo;
@@ -547,43 +520,36 @@ function FrontCover({ onOpenClick }: FrontCoverProps) {
 
         {/* Author Signature Line */}
         <div className="mt-4 pt-2.5 border-t border-white/10">
-          <span className="block font-mono text-[0.75rem] font-bold text-[#f59e0b] tracking-wider">
-            MD. SHAKIR AHMED
+          <span className="block text-[0.75rem] font-bold text-slate-300">
+            Md. Shakir Ahmed
           </span>
-          <span className="block font-mono text-[0.5625rem] text-[#78716c] mt-0.5">
+          <span className="block text-[0.5625rem] text-slate-400 mt-0.5">
             Software Engineer • Systems &amp; Backend Architecture
           </span>
-          <span className="block font-mono text-[0.5rem] text-[#52525b] mt-0.5">
+          <span className="block text-[0.5rem] text-slate-400 mt-0.5">
             Varendra University • Business Automation Limited
           </span>
         </div>
       </div>
 
       {/* Bottom Insignia & Scroll Hint */}
-      <div className="relative z-10 pl-3 pt-3 border-t border-white/10 flex items-center justify-between text-[0.5625rem] font-mono text-[#78716c]">
+      <div className="relative z-10 pl-3 pt-3 border-t border-white/10 flex items-center justify-between text-[0.5625rem] text-[#78716c]">
         <div>
           <span className="block text-[#a8a29e] font-semibold">
-            7 PRODUCTION CASE STUDIES
+            {projects.length} case studies
           </span>
-          <span className="text-[#52525b]">BTRC • WENP • EBS • QUEUEPRO • CRICGEO • IDENTICORE • ML</span>
+
         </div>
 
         <button
           onClick={onOpenClick}
-          className="flex items-center gap-1 text-[#d97706] hover:text-[#f59e0b] cursor-pointer transition-colors focus-visible:ring-1 focus-visible:ring-[#d97706]"
+          className="action-link flex items-center gap-1"
         >
-          <span>Scroll to open</span>
-          <span className="animate-bounce">↓</span>
+          <span>Open monograph</span>
+          <span aria-hidden="true">↓</span>
         </button>
       </div>
 
-      {/* Hanging Emerald Bookmark Ribbon */}
-      <div
-        className="pointer-events-none absolute -bottom-2.5 right-10 w-3.5 h-6 bg-emerald-700 shadow-sm"
-        style={{
-          clipPath: "polygon(0 0, 100% 0, 100% 100%, 50% 75%, 0 100%)",
-        }}
-      />
     </div>
   );
 }
@@ -596,17 +562,19 @@ export default function ProjectReel() {
   const pageLeavesRefs = useRef<(HTMLDivElement | null)[]>([]);
   const scrollTriggerInstance = useRef<ScrollTrigger | null>(null);
 
-  const [activeChapter, setActiveChapter] = useState(0); // 0 = Closed Book, 1..7 = Chapters 1..7
+  const [activeChapter, setActiveChapter] = useState(0);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [isBookOpen, setIsBookOpen] = useState(false);
 
-  // Chapters: projects length (7)
   const totalChapters = projects.length;
 
   // Function to smoothly navigate to a specific chapter/state
   const goToState = useCallback((targetChapter: number) => {
-    if (!scrollTriggerInstance.current) return;
     const st = scrollTriggerInstance.current;
+    if (!st) {
+      setActiveChapter(targetChapter);
+      return;
+    }
     const scrollRange = st.end - st.start;
 
     const coverTurnDuration = 1.2;
@@ -618,7 +586,7 @@ export default function ProjectReel() {
 
     let targetTime = 0;
     if (targetChapter === 0) {
-      targetTime = 0; // Closed Cover
+      targetTime = 0; // Cover
     } else if (targetChapter === 1) {
       targetTime = coverTurnDuration + coverPause / 2; // Chapter 1 Open
     } else {
@@ -856,23 +824,21 @@ export default function ProjectReel() {
       {/* ─── TOP DIRECT CHAPTER NAVIGATION RIBBON ────────────────── */}
       <div className="w-full max-w-5xl mx-auto mb-3.5 flex flex-col md:flex-row md:items-center justify-between gap-2.5">
         <div className="flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-          <span className="font-mono text-xs font-bold text-[#047857] uppercase tracking-widest">
+          <span className="w-2 h-2 rounded-full bg-slate-400" />
+          <span className="text-xs font-bold text-slate-600">
             The Engineering Monograph
           </span>
-          <span className="text-[0.6875rem] font-mono text-[#a8a29e] hidden sm:inline">
-            • Archival Engineering Volume 04
-          </span>
+
         </div>
 
         {/* Primary Direct Chapter Navigation Chips */}
         <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 md:pb-0 scrollbar-none">
           <button
             onClick={() => goToState(0)}
-            className={`px-2.5 py-1 rounded font-mono text-[0.625rem] font-bold uppercase transition-all cursor-pointer whitespace-nowrap border ${
+            className={`px-2.5 py-1 rounded text-[0.625rem] font-bold transition-all cursor-pointer whitespace-nowrap border ${
               activeChapter === 0
-                ? "bg-[#18181b] text-amber-400 border-amber-500/50 shadow-sm"
-                : "bg-[#f5f1e6] text-[#57534e] border-[#ded5bf] hover:bg-[#ede5d0]"
+                ? "bg-[var(--color-primary)] text-white border-transparent"
+                : "bg-[#f1f3f5] text-[#57534e] border-transparent hover:bg-[#e9edf0]"
             }`}
           >
             Cover
@@ -885,21 +851,21 @@ export default function ProjectReel() {
               <button
                 key={p.id}
                 onClick={() => goToState(chNum)}
-                className={`px-2.5 py-1 rounded font-mono text-[0.625rem] font-bold uppercase transition-all cursor-pointer whitespace-nowrap border ${
+                className={`px-2.5 py-1 rounded text-[0.625rem] font-bold transition-all cursor-pointer whitespace-nowrap border ${
                   isActive
-                    ? "bg-[#047857] text-white border-[#047857] shadow-sm"
-                    : "bg-[#f5f1e6] text-[#57534e] border-[#ded5bf] hover:bg-[#ede5d0]"
+                    ? "bg-[var(--color-primary)] text-white border-transparent"
+                    : "bg-[#f1f3f5] text-[#57534e] border-transparent hover:bg-[#e9edf0]"
                 }`}
                 title={p.name}
               >
-                0{chNum} {p.shortName}
+                {chNum} {p.shortName}
               </button>
             );
           })}
         </div>
       </div>
 
-      {/* ─── DESKTOP 3D HARDCOVER NOTEBOOK SPREAD (min-width: 1024px) ─── */}
+      {/* ─── DESKTOP 3D Cover NOTEBOOK SPREAD (min-width: 1024px) ─── */}
       <div className="hidden lg:flex justify-center items-center w-full max-w-5xl">
         {/* Desk Surface & Book Casing with Soft, Refined Ambient Shadow */}
         <div
@@ -907,7 +873,7 @@ export default function ProjectReel() {
           className="relative w-full rounded-xl p-2 bg-[#1c1917]"
           style={{
             boxShadow:
-              "0 14px 30px -8px rgba(15, 23, 42, 0.15), 0 2px 8px -2px rgba(15, 23, 42, 0.06), 0 0 0 1px rgba(28, 25, 23, 0.06)",
+              "0 8px 24px -14px rgba(15, 23, 42, 0.22)",
             willChange: "transform",
             transition: "box-shadow 0.3s ease",
           }}
@@ -920,34 +886,33 @@ export default function ProjectReel() {
               perspective: "2200px",
               perspectiveOrigin: "center center",
               boxShadow: isBookOpen
-                ? "-2px 0 0 #ece4d2, -4px 0 0 #dfd6c2, 2px 0 0 #ece4d2, 4px 0 0 #dfd6c2, 0 2px 0 #ded5bf"
-                : "2px 0 0 #ece4d2, 4px 0 0 #dfd6c2, 6px 0 0 #d4cab4, 0 2px 0 #ded5bf",
+                ? "-2px 0 0 #e7e9eb, -4px 0 0 #dfe3e6, 2px 0 0 #e7e9eb, 4px 0 0 #dfe3e6, 0 2px 0 #e5e7eb"
+                : "2px 0 0 #e7e9eb, 4px 0 0 #dfe3e6, 6px 0 0 #d8dde1, 0 2px 0 #e5e7eb",
             }}
           >
             {/* ─── BASE LEFT PAGE (UNDERNEATH ALL LEFT LEAVES) ──── */}
             <div
-              className="absolute top-0 left-0 w-1/2 h-full rounded-l-md overflow-hidden bg-[#f4efe4] border-r border-[#ded5bf]"
+              className="absolute top-0 left-0 w-1/2 h-full rounded-l-md overflow-hidden bg-[#f5f6f7] border-r border-[#e5e7eb]"
               style={{ zIndex: 1 }}
             >
-              <div className="w-full h-full p-6 flex flex-col justify-between text-[#78716c] font-mono select-none">
-                <div className="pb-2 border-b border-[#ded5bf] text-[0.6rem] flex justify-between">
-                  <span>EX LIBRIS // TECHNICAL ENDPAPERS</span>
-                  <span>MD. SHAKIR AHMED</span>
+              <div className="w-full h-full p-6 flex flex-col justify-between text-[#78716c] select-none">
+                <div className="pb-2 border-b border-[#e5e7eb] text-[0.6rem] flex justify-between">
+                  <span>Engineering notes</span>
+                  <span>Md. Shakir Ahmed</span>
                 </div>
                 <div className="my-auto space-y-2 opacity-85">
-                  <span className="block text-xs font-bold text-[#1c1917] tracking-widest uppercase">
+                  <span className="block text-xs font-bold text-[#1c1917]">
                     The Engineering Monograph
                   </span>
                   <p className="text-[0.75rem] leading-relaxed text-[#44403c]">
                     Architectural documentation covering distributed transaction management, zero-trust SSO topology, high-throughput microservices, and applied predictive machine learning.
                   </p>
-                  <div className="pt-1.5 text-[0.625rem] text-[#047857] font-semibold">
-                    ✔ 7 Production Platforms Audited &amp; Documented
+                  <div className="pt-1.5 text-[0.625rem] text-slate-600 font-semibold">
+                    {projects.length} documented projects
                   </div>
                 </div>
-                <div className="pt-2 border-t border-[#ded5bf] text-[0.55rem] flex justify-between text-[#a8a29e]">
-                  <span>ARCHIVAL BINDING VOL. 04</span>
-                  <span>VERIFIED CODE REPOSITORY</span>
+                <div className="pt-2 border-t border-[#e5e7eb] text-[0.55rem] flex justify-between text-[#a8a29e]">
+                  <span>Project index</span>
                 </div>
               </div>
             </div>
@@ -1092,10 +1057,10 @@ export default function ProjectReel() {
                 borderRight: "1px solid rgba(0,0,0,0.08)",
               }}
             >
-              <span className="w-1 h-2 rounded-full bg-[#b45309] opacity-75 shadow-sm" />
-              <span className="w-1 h-2 rounded-full bg-[#b45309] opacity-75 shadow-sm" />
-              <span className="w-1 h-2 rounded-full bg-[#b45309] opacity-75 shadow-sm" />
-              <span className="w-1 h-2 rounded-full bg-[#b45309] opacity-75 shadow-sm" />
+              <span className="w-1 h-2 rounded-full bg-slate-500 opacity-75" />
+              <span className="w-1 h-2 rounded-full bg-slate-500 opacity-75" />
+              <span className="w-1 h-2 rounded-full bg-slate-500 opacity-75" />
+              <span className="w-1 h-2 rounded-full bg-slate-500 opacity-75" />
             </div>
           </div>
         </div>
@@ -1104,9 +1069,9 @@ export default function ProjectReel() {
       {/* ─── MOBILE & TABLET VIEW (< 1024px) ─────────────────────── */}
       <div className="flex lg:hidden flex-col w-full max-w-xl mx-auto gap-3.5">
         <div
-          className="relative rounded-2xl bg-[#1c1917] p-2 shadow-xl"
+          className="relative rounded-2xl bg-[#1c1917] p-2"
           style={{
-            boxShadow: "0 14px 30px -8px rgba(0, 0, 0, 0.25)",
+            boxShadow: "0 8px 24px -14px rgba(15, 23, 42, 0.22)",
           }}
         >
           {activeChapter === 0 ? (
@@ -1117,24 +1082,24 @@ export default function ProjectReel() {
             <div
               className="rounded-xl overflow-hidden"
               style={{
-                background: "linear-gradient(135deg, #fcfaf6 0%, #f6f1e6 100%)",
+                background: "#fafafa",
                 padding: "1.5rem 1.25rem",
-                border: "1px solid #e7dfcc",
+                border: "1px solid #e5e7eb",
               }}
             >
-              <div className="flex items-center justify-between pb-2 border-b border-[#e5decb] text-xs font-mono text-[#78716c]">
-                <span className="flex items-center gap-1.5 font-bold text-[#047857]">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                  CHAPTER 0{activeChapter} OF 0{totalChapters}
+              <div className="flex items-center justify-between pb-2 border-b border-[#e5e7eb] text-xs text-[#78716c]">
+                <span className="flex items-center gap-1.5 font-bold text-slate-600">
+                  <span className="w-2 h-2 rounded-full bg-slate-400" />
+                  Chapter {activeChapter} of {totalChapters}
                 </span>
                 <span className="font-bold text-[#1c1917]">
-                  {projects[activeChapter - 1].category.toUpperCase()}
+                  {projects[activeChapter - 1].category}
                 </span>
               </div>
 
               <div className="mt-3 flex items-center gap-2.5">
                 {projects[activeChapter - 1].logo && (
-                  <div className="relative w-10 h-10 rounded-lg overflow-hidden border border-[#ded5bf] bg-white flex-shrink-0 p-1">
+                  <div className="relative w-10 h-10 rounded-lg overflow-hidden border border-[#e5e7eb] bg-white flex-shrink-0 p-1">
                     <Image
                       src={getAssetPath(projects[activeChapter - 1].logo!)}
                       alt={`${projects[activeChapter - 1].shortName} Logo`}
@@ -1144,8 +1109,8 @@ export default function ProjectReel() {
                   </div>
                 )}
                 <div>
-                  <span className="font-mono text-[0.5625rem] text-[#047857] font-bold px-2 py-0.5 rounded-full bg-[#ecfdf5] border border-[#a7f3d0]">
-                    SPECIFICATION 0{activeChapter}
+                  <span className="text-[0.5625rem] text-slate-600 font-semibold px-2 py-0.5 rounded-full bg-[#f1f3f5] border border-transparent">
+                    {projects[activeChapter - 1].role}
                   </span>
                   <h3 className="text-sm font-bold text-[#1c1917] mt-0.5 leading-snug">
                     {projects[activeChapter - 1].name}
@@ -1161,17 +1126,17 @@ export default function ProjectReel() {
                 {projects[activeChapter - 1].technologies.map((t) => (
                   <span
                     key={t}
-                    className="font-mono text-[0.5625rem] font-semibold px-1.5 py-0.5 rounded bg-[#f0e9d7] text-[#1c1917] border border-[#ded5bf]"
+                    className="text-[0.5625rem] font-semibold px-1.5 py-0.5 rounded bg-[#f0e9d7] text-[#1c1917] border border-[#e5e7eb]"
                   >
                     {t}
                   </span>
                 ))}
               </div>
 
-              <div className="mt-3.5 pt-2.5 border-t border-[#e5decb] space-y-2.5">
+              <div className="mt-3.5 pt-2.5 border-t border-[#e5e7eb] space-y-2.5">
                 <div>
-                  <span className="block font-mono text-[0.5625rem] font-bold text-[#78716c] uppercase">
-                    01 // Architectural Challenge
+                  <span className="block text-[0.5625rem] font-bold text-[#78716c]">
+                    Challenge
                   </span>
                   <p className="text-xs text-[#292524] mt-0.5 leading-relaxed">
                     {projects[activeChapter - 1].problem}
@@ -1179,8 +1144,8 @@ export default function ProjectReel() {
                 </div>
 
                 <div>
-                  <span className="block font-mono text-[0.5625rem] font-bold text-[#047857] uppercase">
-                    02 // Implemented Architecture
+                  <span className="block text-[0.5625rem] font-bold text-slate-600">
+                    Architecture
                   </span>
                   <p className="text-xs text-[#292524] mt-0.5 leading-relaxed">
                     {projects[activeChapter - 1].architecture}
@@ -1189,8 +1154,8 @@ export default function ProjectReel() {
 
                 {projects[activeChapter - 1].outcome && (
                   <div>
-                    <span className="block font-mono text-[0.5625rem] font-bold text-[#0f766e] uppercase">
-                      03 // Verifiable Outcome
+                    <span className="block text-[0.5625rem] font-bold text-slate-600">
+                      Outcome
                     </span>
                     <p className="text-xs text-[#292524] mt-0.5 leading-relaxed">
                       {projects[activeChapter - 1].outcome}
@@ -1199,28 +1164,28 @@ export default function ProjectReel() {
                 )}
               </div>
 
-              <div className="mt-4 pt-2.5 border-t border-[#e5decb] flex items-center justify-between">
-                <span className="font-mono text-[0.5625rem] text-[#047857] font-bold flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />
-                  VERIFIED ARCHITECTURE
+              <div className="mt-4 pt-2.5 border-t border-[#e5e7eb] flex items-center justify-between">
+                <span className="text-[0.5625rem] text-slate-600 font-bold flex items-center gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-slate-400" />
+                  Architecture notes
                 </span>
 
                 <button
                   onClick={() => setSelectedProject(projects[activeChapter - 1])}
-                  className="px-3 py-1.5 rounded text-xs font-mono font-bold bg-[#047857] text-white hover:bg-[#065f46] transition-colors focus-visible:ring-2 focus-visible:ring-[#047857]"
+                  className="action-link px-3 py-1.5 rounded text-xs"
                 >
-                  Inspect Case Study ↗
+                  View case study ↗
                 </button>
               </div>
             </div>
           )}
         </div>
 
-        <div className="flex items-center justify-between px-2 text-xs font-mono font-bold text-[#78716c]">
+        <div className="flex items-center justify-between px-2 text-xs font-bold text-[#78716c]">
           <button
             onClick={() => goToState(Math.max(0, activeChapter - 1))}
             disabled={activeChapter === 0}
-            className={`min-h-[38px] px-3 py-1.5 rounded-lg border border-[#ded5bf] bg-[#fdfbf7] hover:bg-[#ede5d0] transition-colors focus-visible:ring-2 focus-visible:ring-[#047857] ${
+            className={`min-h-[38px] px-3 py-1.5 rounded-lg border border-[#e5e7eb] bg-[#f9fafb] hover:bg-[#e9edf0] transition-colors focus-visible:ring-2 focus-visible:ring-[#08698f] ${
               activeChapter === 0 ? "opacity-35 cursor-not-allowed" : "cursor-pointer"
             }`}
           >
@@ -1228,13 +1193,13 @@ export default function ProjectReel() {
           </button>
 
           <span className="text-center">
-            {activeChapter === 0 ? "Closed Cover" : `Ch 0${activeChapter} / 0${totalChapters}`}
+            {activeChapter === 0 ? "Cover" : `Ch 0${activeChapter} / 0${totalChapters}`}
           </span>
 
           <button
             onClick={() => goToState(Math.min(totalChapters, activeChapter + 1))}
             disabled={activeChapter === totalChapters}
-            className={`min-h-[38px] px-3 py-1.5 rounded-lg border border-[#ded5bf] bg-[#fdfbf7] hover:bg-[#ede5d0] transition-colors focus-visible:ring-2 focus-visible:ring-[#047857] ${
+            className={`min-h-[38px] px-3 py-1.5 rounded-lg border border-[#e5e7eb] bg-[#f9fafb] hover:bg-[#e9edf0] transition-colors focus-visible:ring-2 focus-visible:ring-[#08698f] ${
               activeChapter === totalChapters ? "opacity-35 cursor-not-allowed" : "cursor-pointer"
             }`}
           >
@@ -1249,10 +1214,10 @@ export default function ProjectReel() {
         <button
           onClick={() => goToState(Math.max(0, activeChapter - 1))}
           disabled={activeChapter === 0}
-          className={`flex items-center gap-2 h-9 px-3.5 rounded-lg border font-mono text-xs font-bold transition-all ${
+          className={`flex items-center gap-2 h-9 px-3.5 rounded-lg border text-xs font-bold transition-all ${
             activeChapter === 0
-              ? "opacity-30 cursor-not-allowed border-[#e5decb] bg-[#fbf9f4] text-[#a8a29e]"
-              : "cursor-pointer border-[#ded5bf] bg-[#fdfbf7] hover:bg-[#ede5d0] text-[#1c1917] shadow-sm hover:border-[#047857]/40 focus-visible:ring-2 focus-visible:ring-[#047857]"
+              ? "opacity-30 cursor-not-allowed border-[#e5e7eb] bg-[#f9fafb] text-[#a8a29e]"
+              : "cursor-pointer border-[#e5e7eb] bg-[#f9fafb] hover:bg-[#e9edf0] text-[#1c1917] hover:border-[#08698f]/40 focus-visible:ring-2 focus-visible:ring-[#08698f]"
           }`}
           aria-label={activeChapter === 1 ? "Close Cover" : "Previous Chapter"}
         >
@@ -1263,9 +1228,9 @@ export default function ProjectReel() {
         {/* Center: Clean Active Chapter Status with Subtle Progress Line */}
         <div className="flex flex-col items-center text-center">
           <div className="flex items-center gap-2 text-[0.8125rem]">
-            <span className="font-mono text-[0.6875rem] font-bold text-[#047857] uppercase tracking-wider">
+            <span className="text-[0.6875rem] font-bold text-slate-600">
               {activeChapter === 0
-                ? "HARDCOVER"
+                ? "Cover"
                 : `CH 0${activeChapter}`}
             </span>
             <span className="text-[#a8a29e]">•</span>
@@ -1277,9 +1242,9 @@ export default function ProjectReel() {
           </div>
 
           {/* Clean Subtle Progress Line */}
-          <div className="w-36 h-1 rounded-full bg-[#e5decb] overflow-hidden mt-1.5">
+          <div className="w-36 h-1 rounded-full bg-[#e5e7eb] overflow-hidden mt-1.5">
             <div
-              className="h-full bg-[#047857] rounded-full transition-all duration-300"
+              className="h-full bg-[#08698f] rounded-full transition-all duration-300"
               style={{
                 width: `${activeChapter === 0 ? 0 : (activeChapter / totalChapters) * 100}%`,
               }}
@@ -1291,10 +1256,10 @@ export default function ProjectReel() {
         <button
           onClick={() => goToState(Math.min(totalChapters, activeChapter + 1))}
           disabled={activeChapter === totalChapters}
-          className={`flex items-center gap-2 h-9 px-3.5 rounded-lg border font-mono text-xs font-bold transition-all ${
+          className={`flex items-center gap-2 h-9 px-3.5 rounded-lg border text-xs font-bold transition-all ${
             activeChapter === totalChapters
-              ? "opacity-30 cursor-not-allowed border-[#e5decb] bg-[#fbf9f4] text-[#a8a29e]"
-              : "cursor-pointer border-[#ded5bf] bg-[#fdfbf7] hover:bg-[#ede5d0] text-[#1c1917] shadow-sm hover:border-[#047857]/40 focus-visible:ring-2 focus-visible:ring-[#047857]"
+              ? "opacity-30 cursor-not-allowed border-[#e5e7eb] bg-[#f9fafb] text-[#a8a29e]"
+              : "cursor-pointer border-[#e5e7eb] bg-[#f9fafb] hover:bg-[#e9edf0] text-[#1c1917] hover:border-[#08698f]/40 focus-visible:ring-2 focus-visible:ring-[#08698f]"
           }`}
           aria-label={activeChapter === 0 ? "Open Monograph" : "Next Chapter"}
         >

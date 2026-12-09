@@ -88,7 +88,7 @@ export default function SpatialNavigation({
         <div
           className={`w-full max-w-7xl mx-auto flex items-center justify-between transition-all duration-500 ease-out ${
             scrolled
-              ? "px-4 sm:px-6 py-2.5 sm:py-3 rounded-2xl bg-[var(--color-bg)]/92 backdrop-blur-lg border border-[var(--color-border)] shadow-[0_12px_40px_rgba(0,0,0,0.7)]"
+              ? "px-4 sm:px-6 py-2.5 sm:py-3 rounded-2xl bg-[var(--color-bg)]/92 backdrop-blur-lg border border-[var(--color-border)] shadow-[0_8px_24px_-12px_rgba(0,0,0,0.5)]"
               : "px-3 py-1.5 bg-transparent border border-transparent"
           }`}
         >
@@ -107,7 +107,7 @@ export default function SpatialNavigation({
           >
             {/* Live Status Indicator Dot */}
             <div className="relative flex items-center justify-center shrink-0">
-              <span className="w-2.5 h-2.5 rounded-full bg-[var(--color-primary)] shadow-[0_0_10px_var(--color-primary-glow)]" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[var(--color-primary)]" />
               {!reducedMotion && (
                 <span className="absolute w-4 h-4 rounded-full bg-[var(--color-primary)]/30 animate-ping pointer-events-none" />
               )}
@@ -150,7 +150,7 @@ export default function SpatialNavigation({
 
           {/* ─── CENTER: SYSTEM NAVIGATION RAIL (DESKTOP) ──── */}
           <nav
-            className="hidden md:flex pointer-events-auto items-center px-3 sm:px-4 py-1.5 rounded-full bg-[var(--color-bg)]/92 border border-[var(--color-border)] shadow-inner relative"
+            className="hidden md:flex pointer-events-auto items-center px-3 sm:px-4 py-1.5 rounded-full bg-[var(--color-bg)]/92 border border-[var(--color-border)] relative"
             aria-label="System Navigation Rail"
           >
             {/* The physical horizontal bus wire running behind all nodes */}
@@ -204,7 +204,7 @@ export default function SpatialNavigation({
                       {isActive && (
                         <motion.div
                           layoutId={reducedMotion ? undefined : "system-signal-pill"}
-                          className="absolute inset-0 rounded-full bg-[rgba(59,130,246,0.12)] border border-[rgba(59,130,246,0.38)] -z-10 shadow-[0_0_15px_rgba(59,130,246,0.18)]"
+                          className="absolute inset-0 rounded-full bg-[var(--color-primary-subtle)] border border-transparent -z-10"
                           transition={{
                             type: "spring",
                             stiffness: 320,
@@ -236,7 +236,7 @@ export default function SpatialNavigation({
               className="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-md bg-[var(--color-surface)] border border-[var(--color-border)] font-mono text-xs tracking-wider text-[var(--color-muted)] group cursor-default select-none transition-colors hover:border-[var(--color-border-active)]"
               title="System connection telemetry"
             >
-              <span className="w-2 h-2 rounded-full bg-[var(--color-emerald)] shadow-[0_0_8px_rgba(52,211,153,0.8)] animate-pulse shrink-0" />
+              <span className="w-2 h-2 rounded-full bg-[var(--color-emerald)]  shrink-0" />
               <div className="relative h-[16px] overflow-hidden w-[105px]">
                 <span className="block group-hover:-translate-y-full transition-transform duration-300 text-[var(--color-muted)]">
                   SIGNAL ACTIVE
@@ -308,7 +308,7 @@ export default function SpatialNavigation({
               download="MD.Shakir-Ahmed.pdf"
               onMouseEnter={() => setCvHovered(true)}
               onMouseLeave={() => setCvHovered(false)}
-              className="group relative inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--color-surface)] border border-[var(--color-border-active)] hover:border-[var(--color-primary)] font-mono text-xs sm:text-[0.8125rem] text-[var(--color-text)] transition-all duration-300 hover:shadow-[0_0_18px_rgba(56,189,248,0.3)] focus-visible:ring-1 focus-visible:ring-[var(--color-primary)] outline-none overflow-hidden"
+              className="group relative inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--color-surface)] border border-[var(--color-border-active)] hover:border-[var(--color-primary)] font-mono text-xs sm:text-[0.8125rem] text-[var(--color-text)] transition-all duration-300 focus-visible:ring-1 focus-visible:ring-[var(--color-primary)] outline-none overflow-hidden"
               aria-label="Download Curriculum Vitae PDF"
             >
               <span className="text-[rgba(59,130,246,0.6)]">[</span>
@@ -477,7 +477,7 @@ export default function SpatialNavigation({
               <a
                 href={getAssetPath(social.cvDownloadUrl)}
                 download="MD.Shakir-Ahmed.pdf"
-                className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-[var(--color-primary)] text-[var(--color-text)] font-mono text-xs font-semibold hover:shadow-[0_0_20px_rgba(59,130,246,0.4)] transition-all"
+                className="w-full flex items-center justify-center gap-2 py-3 rounded-xl action-primary text-xs"
               >
                 <span>DOWNLOAD CV ↓</span>
               </a>

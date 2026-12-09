@@ -56,7 +56,7 @@ export const pipelineSteps: PipelineStep[] = [
   {
     id: "understand",
     number: "01",
-    title: "UNDERSTAND",
+    title: "Understand",
     summary: "Domain decomposition & requirements modeling",
     description:
       "Deconstruct business logic, user workflows, edge cases, data lifecycles, and performance constraints into rigorous API contracts and domain models before writing a line of code.",
@@ -65,7 +65,7 @@ export const pipelineSteps: PipelineStep[] = [
   {
     id: "architect",
     number: "02",
-    title: "ARCHITECT",
+    title: "Architect",
     summary: "Schema design, auth topology & system boundaries",
     description:
       "Formulate normalized and indexed database schemas, define microservice/module boundaries, design centralized authentication gateways (Keycloak/OIDC), and specify caching strategies.",
@@ -74,7 +74,7 @@ export const pipelineSteps: PipelineStep[] = [
   {
     id: "build",
     number: "03",
-    title: "BUILD",
+    title: "Build",
     summary: "Clean implementation with strict integrity",
     description:
       "Write type-safe, maintainable backend services with comprehensive input validation, relational integrity guarantees, error handling middleware, and query optimization.",
@@ -83,7 +83,7 @@ export const pipelineSteps: PipelineStep[] = [
   {
     id: "integrate",
     number: "04",
-    title: "INTEGRATE",
+    title: "Integrate",
     summary: "Service composition & end-to-end verification",
     description:
       "Orchestrate external API gateways, third-party payment/messaging providers, single sign-on flows, and test inter-service communication under varied latency and load profiles.",
@@ -92,7 +92,7 @@ export const pipelineSteps: PipelineStep[] = [
   {
     id: "deploy",
     number: "05",
-    title: "DEPLOY",
+    title: "Deploy",
     summary: "Containerization, telemetry & resilient runtime",
     description:
       "Containerize microservices with Docker, configure Nginx reverse proxies, establish structured JSON logging, set up health probes, and ensure zero-downtime execution.",

@@ -66,18 +66,7 @@ export default function IdentiCoreArchitecture() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 mb-8 border-b border-[var(--color-border)] gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1.5">
-            <span className="w-2 h-2 rounded-full bg-[var(--color-primary)] shadow-[0_0_8px_var(--color-primary-glow)]" />
-            <span
-              style={{
-                fontFamily: "var(--font-mono)",
-                fontSize: "0.6875rem",
-                letterSpacing: "0.12em",
-                color: "var(--color-primary)",
-                textTransform: "uppercase",
-              }}
-            >
-              ARCHITECTURE DEEP-DIVE // ZERO-TRUST IDENTITY
-            </span>
+            <span className="section-label text-xs">Architecture case study</span>
           </div>
           <h3
             className="text-2xl text-[var(--color-text)]"
@@ -90,47 +79,41 @@ export default function IdentiCoreArchitecture() {
         <div className="flex items-center gap-3">
           <button
             onClick={() => setShowTokenPayload(!showTokenPayload)}
-            className="px-3 py-1.5 rounded border border-[var(--color-border)] bg-[var(--color-surface-elevated)] hover:border-[var(--color-muted)] text-xs text-[var(--color-text-secondary)] transition-all cursor-pointer"
-            style={{ fontFamily: "var(--font-mono)", fontSize: "0.6875rem" }}
+            aria-expanded={showTokenPayload}
+            aria-controls="identicore-jwt-claims"
+            className="action-link px-3 py-1.5 rounded border border-transparent text-xs"
           >
-            {showTokenPayload ? "HIDE JWT CLAIMS" : "INSPECT JWT CLAIMS"}
+            {showTokenPayload ? "Hide JWT claims" : "Inspect JWT claims"}
           </button>
 
           <button
             onClick={triggerFlow}
             disabled={animating}
-            className={`px-4 py-1.5 rounded text-xs transition-all duration-300 cursor-pointer ${
-              animating
-                ? "bg-[var(--color-primary-subtle)] text-[var(--color-primary)] border border-[var(--color-primary)] opacity-70"
-                : "bg-[var(--color-primary)] text-[var(--color-text)] hover:shadow-[0_0_15px_rgba(59,130,246,0.3)] font-medium"
-            }`}
-            style={{ fontFamily: "var(--font-mono)", fontSize: "0.6875rem", letterSpacing: "0.08em" }}
+            className="action-primary px-4 py-1.5 rounded text-xs"
           >
-            {animating ? "SIMULATION RUNNING..." : "TRIGGER AUTH FLOW"}
+            {animating ? "Simulation running…" : "Run auth flow"}
           </button>
         </div>
       </div>
 
       {/* Telemetry Status Bar */}
-      <div className="mb-8 p-3 rounded bg-[var(--color-surface-elevated)] border border-[var(--color-border)] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <div className="mb-8 p-3 rounded bg-[var(--color-surface-elevated)] border border-transparent flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <span
-            className={`w-2 h-2 rounded-full ${animating ? "bg-amber-400 animate-ping" : "bg-emerald-500"}`}
+            className={`w-2 h-2 rounded-full ${animating ? "bg-[var(--color-primary)]" : "bg-emerald-500"}`}
           />
           <span
             style={{
-              fontFamily: "var(--font-mono)",
               fontSize: "0.75rem",
               color: "var(--color-text)",
-              letterSpacing: "0.05em",
             }}
           >
-            STATUS: {steps[flowStep].label}
+            {steps[flowStep].label}
           </span>
         </div>
         <span
           className="text-xs text-[var(--color-text-secondary)]"
-          style={{ fontFamily: "var(--font-mono)", fontSize: "0.6875rem" }}
+          style={{ fontSize: "0.6875rem" }}
         >
           {steps[flowStep].detail}
         </span>
@@ -367,11 +350,12 @@ export default function IdentiCoreArchitecture() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
+            id="identicore-jwt-claims"
             className="mt-6 p-4 rounded bg-black border border-[var(--color-border)] font-mono text-xs overflow-x-auto"
           >
             <div className="flex items-center justify-between mb-2 text-[var(--color-muted)] text-[0.6875rem]">
-              <span>SAMPLE DECODED JWT PAYLOAD // ENCRYPTED RS256</span>
-              <span className="text-emerald-500">SIGNATURE_VERIFIED</span>
+              <span>Sample decoded JWT payload</span>
+              <span className="text-emerald-500">RS256 signature</span>
             </div>
             <pre className="text-blue-300">
 {`{

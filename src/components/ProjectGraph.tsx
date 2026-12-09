@@ -37,14 +37,6 @@ export default function ProjectGraph() {
     "applied-ml-pipeline": { x: 670, y: 310 },
   };
 
-  const categoryColors: Record<string, string> = {
-    Government: "#0284c7",
-    Enterprise: "#2563eb",
-    Product: "#059669",
-    Identity: "#7c3aed",
-    ML: "#d97706",
-  };
-
   const activeProject =
     projects.find((p) => p.id === focusedProjectId) || projects[0];
 
@@ -54,19 +46,7 @@ export default function ProjectGraph() {
     <div className="w-full" style={{ background: "#ffffff", color: "#0f172a" }}>
       {/* Stage subhead */}
       <div ref={chipRef} className="flex items-center gap-3 mb-4">
-        <span
-          className="font-semibold tracking-wider"
-          style={{ fontFamily: "var(--font-mono)", fontSize: "0.75rem", color: "#059669" }}
-        >
-          04
-        </span>
-        <div className="w-10 h-px bg-slate-300" />
-        <span
-          className="tracking-widest uppercase font-semibold"
-          style={{ fontFamily: "var(--font-mono)", fontSize: "0.625rem", color: "#64748b" }}
-        >
-          System Records & Spatial Node Graph
-        </span>
+        <span className="section-label text-xs">Projects</span>
       </div>
 
       <h2
@@ -76,35 +56,18 @@ export default function ProjectGraph() {
           fontFamily: "var(--font-display)",
           fontSize: "clamp(2.25rem, 4.5vw, 3.5rem)",
           lineHeight: 1.12,
-          letterSpacing: "-0.03em",
+
           perspective: "600px",
           color: "#0f172a",
         }}
       >
-        <span className="word inline-block" style={{ willChange: "transform, opacity", transformOrigin: "center bottom", color: "#0f172a" }}>Verified</span>{" "}
-        <span className="word inline-block" style={{ willChange: "transform, opacity", transformOrigin: "center bottom", color: "#0f172a" }}>system</span>{" "}
-        <span className="word inline-block" style={{ willChange: "transform, opacity", transformOrigin: "center bottom", color: "#0f172a" }}>records</span>{" "}
-        <span className="word inline-block" style={{ willChange: "transform, opacity", transformOrigin: "center bottom", color: "#0f172a" }}>&</span>{" "}
-        <span
-          className="word inline-block"
-          style={{
-            willChange: "transform, opacity",
-            transformOrigin: "center bottom",
-            background: "linear-gradient(135deg, #059669, #10b981)",
-            WebkitBackgroundClip: "text",
-            WebkitTextFillColor: "transparent",
-            backgroundClip: "text",
-          }}
-        >
-          node&nbsp;architecture.
-        </span>
+        <span className="word inline-block">Selected</span>{" "}
+        <span className="word inline-block">work</span>
       </h2>
 
       <p className="mb-6 max-w-3xl text-sm sm:text-base leading-relaxed" style={{ color: "#334155" }}>
-        Projects in this system exist as data nodes within an interconnected
-        graph. Connections indicate shared architecture patterns, identity
-        tokens, or business integrations. Select any node or project to unpack
-        its architectural dossier.
+        Explore my projects through the graph or directory. Connections show shared
+        architecture, identity, or business integrations.
       </p>
 
       {/* ─── Desktop Interactive Node Graph Canvas with Smart Proportions ─── */}
@@ -119,16 +82,8 @@ export default function ProjectGraph() {
           background: "#f8fafc",
           border: "1px solid #e2e8f0",
           position: "relative",
-          boxShadow: "0 1px 3px rgba(0,0,0,0.03)",
+
           transition: "all 0.3s ease",
-        }}
-        onMouseEnter={(e) => {
-          e.currentTarget.style.borderColor = "#cbd5e1";
-          e.currentTarget.style.boxShadow = "0 8px 24px -4px rgba(0,0,0,0.05)";
-        }}
-        onMouseLeave={(e) => {
-          e.currentTarget.style.borderColor = "#e2e8f0";
-          e.currentTarget.style.boxShadow = "0 1px 3px rgba(0,0,0,0.03)";
         }}
       >
         {/* Top Header Bar with Smart Spacing */}
@@ -143,33 +98,32 @@ export default function ProjectGraph() {
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-            <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#059669", display: "inline-block" }} />
             <span
               style={{
-                fontFamily: "var(--font-mono)",
+                fontFamily: "var(--font-body)",
                 fontSize: "0.6875rem",
                 color: "#64748b",
-                letterSpacing: "0.1em",
+
                 fontWeight: 600,
-                textTransform: "uppercase",
+
               }}
             >
-              Interactive Graph // Hover to Trace · Click to Inspect
+              Project connections
             </span>
           </div>
 
           <span
             style={{
-              fontFamily: "var(--font-mono)",
+              fontFamily: "var(--font-body)",
               fontSize: "0.6875rem",
               fontWeight: 700,
-              color: "#047857",
-              background: "#ecfdf5",
-              border: "1px solid #a7f3d0",
+              color: "var(--color-primary)",
+              background: "var(--color-primary-subtle)",
+              border: "1px solid transparent",
               padding: "0.2rem 0.65rem",
               borderRadius: "0.375rem",
-              letterSpacing: "0.08em",
-              textTransform: "uppercase",
+
+
             }}
           >
             {hoveredNode
@@ -186,8 +140,8 @@ export default function ProjectGraph() {
             maxHeight: "400px",
             background: "#ffffff",
             borderRadius: "0.75rem",
-            border: "1px solid #e2e8f0",
-            boxShadow: "0 1px 2px rgba(0,0,0,0.02)",
+            border: "1px solid transparent",
+
             overflow: "hidden",
           }}
           className="aspect-[16/8]"
@@ -208,20 +162,6 @@ export default function ProjectGraph() {
                 />
               </pattern>
               {/* Glow filters for different categories */}
-              <filter id="glow-blue" x="-50%" y="-50%" width="200%" height="200%">
-                <feGaussianBlur stdDeviation="3" result="blur" />
-                <feMerge>
-                  <feMergeNode in="blur" />
-                  <feMergeNode in="SourceGraphic" />
-                </feMerge>
-              </filter>
-              <filter id="glow-strong" x="-50%" y="-50%" width="200%" height="200%">
-                <feGaussianBlur stdDeviation="5" result="blur" />
-                <feMerge>
-                  <feMergeNode in="blur" />
-                  <feMergeNode in="SourceGraphic" />
-                </feMerge>
-              </filter>
             </defs>
             <rect width="100%" height="100%" fill="url(#graph-grid)" />
 
@@ -247,14 +187,10 @@ export default function ProjectGraph() {
                     y1={sourceCoord.y}
                     x2={targetCoord.x}
                     y2={targetCoord.y}
-                    stroke={
-                      isConnected
-                        ? categoryColors[sourceProject.category] || "#059669"
-                        : "#e2e8f0"
-                    }
+                    stroke={isConnected ? "var(--color-border-active)" : "#e2e8f0"}
                     strokeWidth={isConnected ? "2.5" : "1"}
                     strokeDasharray={isConnected ? "6 3" : "2 3"}
-                    filter={isConnected ? "url(#glow-blue)" : undefined}
+
                     className="transition-all duration-500"
                   />
                 );
@@ -268,7 +204,7 @@ export default function ProjectGraph() {
 
               const isSelected = focusedProjectId === project.id;
               const isHovered = hoveredNodeId === project.id;
-              const color = categoryColors[project.category] || "#059669";
+              const color = isSelected || isHovered ? "var(--color-primary)" : "#94a3b8";
 
               return (
                 <g
@@ -279,29 +215,10 @@ export default function ProjectGraph() {
                   onMouseLeave={() => setHoveredNodeId(null)}
                   onClick={() => setFocusedProjectId(project.id)}
                 >
-                  {/* Outer pulse aura */}
-                  {(isSelected || isHovered) && (
-                    <>
-                      <circle
-                        r="36"
-                        fill="none"
-                        stroke={color}
-                        strokeWidth="1"
-                        strokeOpacity="0.4"
-                        className="animate-ping"
-                      />
-                      <circle
-                        r="28"
-                        fill={`${color}12`}
-                        filter="url(#glow-strong)"
-                      />
-                    </>
-                  )}
-
                   {/* Node Circle */}
                   <circle
                     r={isSelected ? "24" : "18"}
-                    fill={isSelected ? `${color}25` : "#ffffff"}
+                    fill={isSelected ? "var(--color-primary-subtle)" : "#ffffff"}
                     stroke={color}
                     strokeWidth={isSelected ? "2.5" : "1.5"}
                     strokeOpacity={isSelected || isHovered ? 1 : 0.8}
@@ -336,41 +253,37 @@ export default function ProjectGraph() {
           {/* Left Column: Project Index Rail with Modern Hover Effects */}
           <div ref={projectListRef} className="lg:col-span-5 flex flex-col space-y-1.5">
             <span
-              className="font-mono text-xs uppercase tracking-widest mb-3 block font-bold"
-              style={{ color: "#059669" }}
+              className="section-label text-xs mb-3 block"
             >
-              Project Directory
+              Project directory
             </span>
 
             {projects.map((p, index) => {
               const isSelected = p.id === focusedProjectId;
-              const color = categoryColors[p.category] || "#059669";
               return (
                 <button
                   key={p.id}
                   onClick={() => setFocusedProjectId(p.id)}
-                  data-magnetic
+                  aria-pressed={isSelected}
                   className="project-item flex items-center justify-between text-left cursor-pointer"
                   style={{
                     padding: "0.75rem 1rem",
                     borderRadius: "0.75rem",
                     transition: "all 0.22s cubic-bezier(0.16, 1, 0.3, 1)",
-                    border: isSelected ? "1px solid #10b981" : "1px solid transparent",
-                    background: isSelected ? "#ecfdf5" : "transparent",
-                    boxShadow: isSelected ? "0 2px 8px rgba(16, 185, 129, 0.08)" : "none",
+                    border: "1px solid transparent",
+                    background: isSelected ? "var(--color-primary-subtle)" : "transparent",
+
                     transform: isSelected ? "translateX(3px)" : "none",
                   }}
                   onMouseEnter={(e) => {
                     if (!isSelected) {
                       e.currentTarget.style.background = "#f8fafc";
-                      e.currentTarget.style.borderColor = "#cbd5e1";
                       e.currentTarget.style.transform = "translateX(3px)";
                     }
                   }}
                   onMouseLeave={(e) => {
                     if (!isSelected) {
                       e.currentTarget.style.background = "transparent";
-                      e.currentTarget.style.borderColor = "transparent";
                       e.currentTarget.style.transform = "translateX(0)";
                     }
                   }}
@@ -378,9 +291,9 @@ export default function ProjectGraph() {
                   <div className="flex items-center gap-2.5">
                     <span
                       style={{
-                        fontFamily: "var(--font-mono)",
+                        fontFamily: "var(--font-body)",
                         fontSize: "0.75rem",
-                        color: isSelected ? "#059669" : "#64748b",
+                        color: isSelected ? "var(--color-primary)" : "#64748b",
                         fontWeight: isSelected ? 700 : 500,
                       }}
                     >
@@ -398,12 +311,7 @@ export default function ProjectGraph() {
                   </div>
 
                   <span
-                    className="font-mono text-[0.625rem] px-2 py-0.5 rounded uppercase font-bold"
-                    style={{
-                      color,
-                      backgroundColor: `${color}15`,
-                      border: `1px solid ${color}30`,
-                    }}
+                    className="tech-chip text-[0.625rem] px-2 py-0.5 rounded border border-transparent"
                   >
                     {p.category}
                   </span>
@@ -421,18 +329,8 @@ export default function ProjectGraph() {
               border: "1px solid #e2e8f0",
               borderRadius: "1rem",
               padding: "1.75rem 2rem",
-              boxShadow: "0 4px 16px -2px rgba(0,0,0,0.04)",
+
               transition: "all 0.3s cubic-bezier(0.16, 1, 0.3, 1)",
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.transform = "translateY(-3px)";
-              e.currentTarget.style.borderColor = "#a7f3d0";
-              e.currentTarget.style.boxShadow = "0 12px 28px -6px rgba(16, 185, 129, 0.1)";
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.transform = "translateY(0)";
-              e.currentTarget.style.borderColor = "#e2e8f0";
-              e.currentTarget.style.boxShadow = "0 4px 16px -2px rgba(0,0,0,0.04)";
             }}
           >
             <AnimatePresence mode="wait">
@@ -447,16 +345,12 @@ export default function ProjectGraph() {
                 <div>
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mb-2">
                     <span
-                      className="font-mono text-xs uppercase tracking-wider font-bold"
-                      style={{
-                        color:
-                          categoryColors[activeProject.category] || "#059669",
-                      }}
+                      className="section-label text-xs"
                     >
                       {activeProject.categoryLabel}
                     </span>
                     <span className="text-slate-400">·</span>
-                    <span className="font-mono text-xs text-slate-500 font-medium">
+                    <span className="text-xs text-slate-500 font-medium">
                       {activeProject.role}
                     </span>
                   </div>
@@ -491,7 +385,7 @@ export default function ProjectGraph() {
                   {activeProject.links && (
                     <div className="mt-4 flex flex-wrap gap-4">
                       {activeProject.links.map(({ href, label }) => (
-                        <a key={href} href={href} className="text-sm font-semibold text-emerald-800 underline underline-offset-4">
+                        <a key={href} href={href} className="action-link text-sm">
                           {label}
                         </a>
                       ))}
@@ -502,8 +396,8 @@ export default function ProjectGraph() {
                 {/* Problem vs Architecture Solution */}
                 <div className="space-y-4 pt-4 border-t border-slate-200">
                   <div>
-                    <span className="font-mono text-xs text-slate-500 uppercase tracking-wider block mb-1 font-semibold">
-                      The Architectural Challenge
+                    <span className="section-label text-xs block mb-1">
+                      Challenge
                     </span>
                     <p className="text-sm text-slate-700 leading-relaxed">
                       {activeProject.problem}
@@ -512,13 +406,9 @@ export default function ProjectGraph() {
 
                   <div>
                     <span
-                      className="font-mono text-xs uppercase tracking-wider block mb-1 font-semibold"
-                      style={{
-                        color:
-                          categoryColors[activeProject.category] || "#059669",
-                      }}
+                      className="section-label text-xs block mb-1"
                     >
-                      Implemented Solution
+                      Architecture
                     </span>
                     <p className="text-sm text-slate-700 leading-relaxed">
                       {activeProject.architecture}
@@ -528,14 +418,14 @@ export default function ProjectGraph() {
 
                 {/* Tech Stack Tokens */}
                 <div className="pt-4 border-t border-slate-200">
-                  <span className="font-mono text-[0.6875rem] text-slate-500 uppercase tracking-wider block mb-2 font-semibold">
-                    Engineered With:
+                  <span className="section-label text-[0.6875rem] block mb-2">
+                    Technologies
                   </span>
                   <div className="flex flex-wrap gap-1.5">
                     {activeProject.technologies.map((t) => (
                       <span
                         key={t}
-                        className="px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200 font-mono text-[0.6875rem] text-slate-800 font-medium hover:border-emerald-500 hover:text-emerald-700 hover:bg-emerald-50 transition-all cursor-default"
+                        className="tech-chip px-2.5 py-1 rounded-md border border-transparent text-[0.6875rem]"
                       >
                         {t}
                       </span>
@@ -547,35 +437,10 @@ export default function ProjectGraph() {
                 <div className="pt-3">
                   <button
                     onClick={() => setSelectedModalProject(activeProject)}
-                    data-magnetic
-                    data-cursor-label="VIEW"
-                    className="inline-flex items-center gap-2 font-mono text-xs font-bold transition-all cursor-pointer group"
-                    style={{
-                      background: "#ecfdf5",
-                      border: "1px solid #a7f3d0",
-                      color: "#047857",
-                      padding: "0.55rem 1.15rem",
-                      borderRadius: "0.5rem",
-                    }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.background = "#059669";
-                      e.currentTarget.style.color = "#ffffff";
-                      e.currentTarget.style.borderColor = "#059669";
-                      e.currentTarget.style.boxShadow = "0 4px 12px rgba(5, 150, 105, 0.25)";
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.background = "#ecfdf5";
-                      e.currentTarget.style.color = "#047857";
-                      e.currentTarget.style.borderColor = "#a7f3d0";
-                      e.currentTarget.style.boxShadow = "none";
-                    }}
+                    className="action-link inline-flex items-center gap-2 rounded-lg text-sm"
+                    style={{ padding: "0.55rem 1.15rem" }}
                   >
-                    <span>
-                      [ UNPACK FULL CASE STUDY SPECIFICATIONS ]
-                    </span>
-                    <span className="group-hover:translate-x-1 transition-transform">
-                      →
-                    </span>
+                    View case study <span aria-hidden="true">→</span>
                   </button>
                 </div>
               </motion.div>
