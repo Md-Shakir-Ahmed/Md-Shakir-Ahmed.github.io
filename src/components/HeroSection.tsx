@@ -310,9 +310,9 @@ export default function HeroSection({ onEnterSystem }: HeroSectionProps) {
                 lineHeight: 1.35,
               }}
             >
-              Backend-focused{" "}
+              Software Engineer{" "}
               <span className="text-gradient font-semibold">
-                Software Engineer
+                · Applied AI &amp; ML
               </span>
             </h2>
           </div>
@@ -323,9 +323,7 @@ export default function HeroSection({ onEnterSystem }: HeroSectionProps) {
             className="text-[var(--color-text-secondary)] text-base sm:text-lg mb-8 max-w-xl leading-relaxed"
             style={{ opacity: vis ? 1 : 0 }}
           >
-            Distributed Systems &amp; High-Throughput API Engineer. Architecting
-            fault-tolerant infrastructure, zero-trust microservices, and
-            high-concurrency cloud pipelines for government and enterprise platforms.
+            {identity.summary}
           </p>
 
           {/* Expertise Tags */}
@@ -335,12 +333,11 @@ export default function HeroSection({ onEnterSystem }: HeroSectionProps) {
             style={{ opacity: vis ? 1 : 0 }}
           >
             {[
-              "HIGH-THROUGHPUT APIS",
+              "APPLIED MACHINE LEARNING",
+              "MODEL EVALUATION",
+              "FASTAPI INFERENCE",
               "BUSINESS SYSTEMS",
-              "SAAS ARCHITECTURE",
               "KEYCLOAK & SSO",
-              "MICROSERVICES",
-              "APPLIED ML",
             ].map((tag) => (
               <span
                 key={tag}
@@ -478,7 +475,7 @@ export default function HeroSection({ onEnterSystem }: HeroSectionProps) {
             >
               <Image
                 src={getAssetPath("/shakir-ahmed.png")}
-                alt="Md. Shakir Ahmed — Backend-focused Software Engineer"
+                alt={identity.name}
                 fill
                 sizes="(max-width: 768px) 100vw, 380px"
                 priority

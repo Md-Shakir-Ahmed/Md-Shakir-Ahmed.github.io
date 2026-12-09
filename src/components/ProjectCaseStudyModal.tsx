@@ -147,6 +147,18 @@ export default function ProjectCaseStudyModal({
               <p className="text-slate-800 font-medium">
                 {project.role}
               </p>
+              {project.contribution && (
+                <p className="mt-2 text-slate-700 leading-relaxed">{project.contribution}</p>
+              )}
+              {project.links && (
+                <div className="mt-3 flex flex-wrap gap-4">
+                  {project.links.map(({ href, label }) => (
+                    <a key={href} href={href} className="font-semibold text-emerald-800 underline underline-offset-4">
+                      {label}
+                    </a>
+                  ))}
+                </div>
+              )}
             </div>
 
             {/* Problem */}
@@ -222,18 +234,19 @@ export default function ProjectCaseStudyModal({
               </div>
             </div>
 
-            {/* Verification Status Banner */}
-            <div className="p-4 rounded-xl border border-amber-200 bg-amber-50">
-              <div className="flex items-center gap-2 mb-1">
-                <span className="w-2 h-2 rounded-full bg-amber-500" />
-                <span className="font-mono text-xs text-amber-800 uppercase tracking-wider font-semibold">
-                  Verification Status // Input Pending
-                </span>
+            {!project.factsVerified && project.todoNotes && (
+              <div className="p-4 rounded-xl border border-amber-200 bg-amber-50">
+                <div className="flex items-center gap-2 mb-1">
+                  <span className="w-2 h-2 rounded-full bg-amber-500" />
+                  <span className="font-mono text-xs text-amber-800 uppercase tracking-wider font-semibold">
+                    Verification Status // Input Pending
+                  </span>
+                </div>
+                <p className="text-xs text-amber-700 font-mono">
+                  {project.todoNotes}
+                </p>
               </div>
-              <p className="text-xs text-amber-700 font-mono">
-                {project.todoNotes}
-              </p>
-            </div>
+            )}
           </div>
         </motion.div>
       </div>

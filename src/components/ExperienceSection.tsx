@@ -6,6 +6,7 @@ import Image from "next/image";
 import { getAssetPath } from "@/lib/assets";
 import {
   experience,
+  certifications,
   education,
   type Experience,
   type EducationItem,
@@ -501,6 +502,28 @@ export default function ExperienceSection() {
             </div>
           ))}
         </div>
+
+        <section aria-labelledby="certifications-title" className="mt-10 border-t border-[var(--color-border)] pt-8">
+          <h3 id="certifications-title" className="mb-4 text-lg font-bold text-[var(--color-text)]">
+            Certifications
+          </h3>
+          <ul className="space-y-4">
+            {certifications.map(({ name, providers, platform, completedOn, completionDateLabel, grade, credentialUrl }) => (
+              <li key={credentialUrl}>
+                <p className="font-semibold text-[var(--color-text)]">{name}</p>
+                <p className="mt-1 text-sm text-[var(--color-text-secondary)]">
+                  {providers} via {platform}
+                </p>
+                <p className="mb-1 text-sm text-[var(--color-text-secondary)]">
+                  Completed <time dateTime={completedOn}>{completionDateLabel}</time> · Grade {grade}
+                </p>
+                <a href={credentialUrl} className="text-sm text-[var(--color-primary)] underline underline-offset-4">
+                  View credential on {platform}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
       </div>
 
       {/* ─── PART 3: COMPETITIVE PROGRAMMING — ALGORITHMIC FOOTPRINT ─── */}

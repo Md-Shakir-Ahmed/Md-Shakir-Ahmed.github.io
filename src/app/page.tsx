@@ -64,7 +64,7 @@ export default function Home() {
   };
 
   const handleEnterSystem = () => {
-    scrollToSection("about");
+    scrollToSection("projects");
   };
 
   return (

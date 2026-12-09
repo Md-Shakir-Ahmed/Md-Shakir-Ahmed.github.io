@@ -6,13 +6,13 @@
 
 export const identity = {
   name: "Md. Shakir Ahmed",
-  positioning: "Backend-focused Software Engineer",
-  tagline: "APIs · Business Systems · SaaS · Identity · Microservices",
+  positioning: "Software Engineer · Applied AI & ML",
+  tagline: "Applied AI & ML · Backend APIs · Identity & SSO",
   systemName: "SHUV0",
   location: "Rajshahi, Bangladesh",
   status: "SYSTEM READY · WAITING FOR REQUEST",
   summary:
-    "Backend-focused Software Engineer with 4+ years of hands-on experience engineering resilient APIs, high-throughput business systems, SaaS platforms, centralized identity & SSO topologies, and microservice architectures — backed by competitive programming foundations and applied machine learning experience.",
+    "Software engineer with 4+ years of experience building backend APIs, enterprise systems, and identity services. My current focus is applied AI and machine learning, from preparing training data and evaluating models to deploying prediction APIs.",
 } as const;
 
 export const social = {
@@ -171,6 +171,7 @@ export interface Project {
   confidential: boolean;
   summary: string;
   role: string;
+  contribution?: string;
   problem: string;
   architecture: string;
   technologies: string[];
@@ -180,9 +181,39 @@ export interface Project {
   todoNotes: string;
   connectionIds: string[]; // for verified relationship drawing in node graph
   logo?: string;
+  links?: { label: string; href: string }[];
 }
 
 export const projects: Project[] = [
+  {
+    id: "real-estate-price-prediction",
+    name: "Real Estate Price Prediction & Valuation Engine",
+    shortName: "Real Estate ML",
+    category: "ML",
+    categoryLabel: "Applied Machine Learning",
+    confidential: false,
+    summary:
+      "An end-to-end machine learning system that estimates residential property prices across 37 Indian cities, with a live FastAPI prediction service.",
+    role: "Solo Developer",
+    contribution:
+      "Built the entire project independently, from data cleaning, exploratory analysis, and feature engineering through model training, evaluation, API development, and deployment on Render.",
+    problem:
+      "Property listings use inconsistent area units and vary widely by location, making it difficult to estimate prices from raw listing data.",
+    architecture:
+      "A Python pipeline standardizes listing data and benchmarks Ridge regression against LightGBM. FastAPI serves the selected model through a validated REST endpoint with interactive Swagger documentation.",
+    technologies: ["Python", "LightGBM", "scikit-learn", "FastAPI", "Pydantic", "Render"],
+    challenge:
+      "Standardized area measurements and removed price-per-square-foot from model inputs to prevent target leakage.",
+    outcome:
+      "The project reports an R² of 0.9341 on 35,224 held-out listings. Mean absolute error fell from ₹42.51 lakh with Ridge to ₹12.54 lakh with LightGBM.",
+    factsVerified: true,
+    todoNotes: "",
+    connectionIds: [],
+    links: [
+      { label: "GitHub Repository", href: "https://github.com/Md-Shakir-Ahmed/real-estate-price-prediction" },
+      { label: "Live API Docs", href: "https://real-estate-price-prediction-l2fm.onrender.com/docs" },
+    ],
+  },
   {
     id: "btrc-lims",
     name: "BTRC License Issuance & Management System (LIMS)",
@@ -192,7 +223,8 @@ export const projects: Project[] = [
     confidential: true,
     summary:
       "A national-scale regulatory licensing platform for the Bangladesh Telecommunication Regulatory Commission, managing regulatory license processing, verification, and multi-tier institutional approval workflows.",
-    role: "Backend Engineer (Business Automation Limited)",
+    role: "Junior Developer (Business Automation Limited)",
+    contribution: "Contributed to the ISP and NPX modules, along with other licensing modules, as part of the development team.",
     problem:
       "Disparate legacy procedures and manual departmental verification created substantial administrative latency, compliance risk, and lack of verifiable audit trails for telecom licensing.",
     architecture:
@@ -217,6 +249,7 @@ export const projects: Project[] = [
     summary:
       "Digital networking, trade facilitation, and market linkage system under Bangladesh Regional Connectivity Project-1 connecting female entrepreneurs with suppliers, buyers, and institutional partners.",
     role: "Backend Engineer (Business Automation Limited)",
+    contribution: "Provided development support for product listing and viewing, adding and removing items from the cart, and approval workflows.",
     problem:
       "Women-led enterprises across regional hubs lacked unified digital directory presence, institutional trade linkages, and access to verified commercial supply channels.",
     architecture:
@@ -240,7 +273,8 @@ export const projects: Project[] = [
     confidential: true,
     summary:
       "Comprehensive web-based enterprise resource management solution streamlining business processes, automated data processing, financial auditing, and multi-department coordination.",
-    role: "Backend Engineer (Business Automation Limited)",
+    role: "Project Focal Point & Backend Engineer (Business Automation Limited)",
+    contribution: "Served as the project's primary point of contact, coordinated the work of two other developers, and contributed to backend development.",
     problem:
       "Siloed departmental spreadsheets and uncoordinated business systems caused data discrepancies, slow financial reconciliations, and manual operational friction.",
     architecture:
@@ -312,7 +346,8 @@ export const projects: Project[] = [
     confidential: false,
     summary:
       "Centralized Identity & Single Sign-On (SSO) architectural engine integrating Keycloak, OpenID Connect, and token delegation across distributed microservices.",
-    role: "System Architect & Engineer",
+    role: "Solo Developer & System Architect",
+    contribution: "Designed and implemented the entire project independently, including the Keycloak and OpenID Connect integration for centralized sign-in.",
     problem:
       "Multi-service systems frequently duplicate auth logic, resulting in insecure token handling, inconsistent permission rules, and lack of centralized session revocation.",
     architecture:
@@ -394,13 +429,26 @@ export const experience: Experience[] = [
     summary:
       "Contributed to high-impact enterprise business systems, national-scale government regulatory portals, and high-throughput queue platforms for a prominent ITES company serving over 300 clients globally.",
     responsibilities: [
-      "Engineered backend modules, API integrations, and database optimizations for national regulatory portals (BTRC LIMS, BRCP WENP).",
-      "Contributed to Enterprise Business Solution (EBS) backend development focusing on API architecture and transaction safety.",
+      "Served as the EBS project focal point, coordinated two other developers, and contributed to backend development.",
+      "Worked as a junior developer on ISP, NPX, and other licensing modules for BTRC LIMS.",
+      "Supported product listing, viewing, cart actions, and approval workflows for BRCP WENP.",
       "Developed event-driven queue dispatching and state synchronization for the QueuePro high-traffic queue management system.",
       "Implemented secure authentication mechanisms, role-based access control (RBAC), and performance profiling.",
     ],
     technologies: ["PHP", "Laravel", "MySQL", "REST APIs", "Redis", "RBAC", "Linux"],
     todoNotes: "",
+  },
+];
+
+export const certifications = [
+  {
+    name: "Supervised Machine Learning: Regression and Classification",
+    providers: "DeepLearning.AI and Stanford Online",
+    platform: "Coursera",
+    completedOn: "2026-11-19",
+    completionDateLabel: "November 19, 2026",
+    grade: "100%",
+    credentialUrl: "https://coursera.org/share/40f7ad712923f1c340927ba7f720b03d",
   },
 ];
 

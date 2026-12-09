@@ -46,11 +46,11 @@ export default function AboutSection() {
   ];
 
   const focusAreas = [
+    "Applied Machine Learning & Model Deployment",
     "High-Throughput RESTful APIs",
     "Relational Schema Optimization",
     "Keycloak & OAuth 2.0 / OIDC SSO",
     "Distributed Microservice Topologies",
-    "Applied Machine Learning Pipelines",
   ];
 
   return (
@@ -117,19 +117,17 @@ export default function AboutSection() {
           style={{ opacity: 0, color: "#334155" }}
         >
           <p style={{ color: "#0f172a", fontWeight: 500, fontSize: "1.125rem", lineHeight: 1.7 }}>
-            I am a <strong style={{ color: "#0f172a", fontWeight: 700 }}>Backend-focused Software Engineer</strong> with a
-            systems-first mindset — designing the backbone of modern web
-            applications.
+            I am a <strong style={{ color: "#0f172a", fontWeight: 700 }}>software engineer focused on applied AI and machine learning</strong>.
+            I bring my backend experience to building data pipelines, evaluating predictive models, and serving them through APIs.
           </p>
 
           <p style={{ color: "#334155", lineHeight: 1.75 }}>
-            With over <strong style={{ color: "#0f172a", fontWeight: 600 }}>4+ years</strong> of
+            With <strong style={{ color: "#0f172a", fontWeight: 600 }}>4+ years</strong> of
             hands-on software engineering experience, I currently serve as Software Engineer at{" "}
             <strong style={{ color: "#0f172a", fontWeight: 600 }}>Varendra University</strong>.
             Previously at{" "}
             <strong style={{ color: "#0f172a", fontWeight: 600 }}>Business Automation Limited</strong>,
-            architecting mission-critical government regulatory portals (BTRC LIMS, BRCP WENP) and
-            high-throughput enterprise systems (EBS, QueuePro).
+            I was the EBS project focal point and contributed to BTRC LIMS, BRCP WENP, and QueuePro.
           </p>
 
           <p style={{ color: "#334155", lineHeight: 1.75 }}>

@@ -11,7 +11,7 @@ import { useScrollReveal, useTextReveal, useStaggerReveal } from "@/lib/animatio
 export default function ProjectGraph() {
   const [selectedModalProject, setSelectedModalProject] =
     useState<Project | null>(null);
-  const [focusedProjectId, setFocusedProjectId] = useState<string>("btrc-lims");
+  const [focusedProjectId, setFocusedProjectId] = useState(projects[0].id);
   const [hoveredNodeId, setHoveredNodeId] = useState<string | null>(null);
 
   const chipRef = useRef<HTMLDivElement>(null);
@@ -27,6 +27,7 @@ export default function ProjectGraph() {
 
   // Positions for nodes on the desktop SVG graph canvas (800x420)
   const nodeCoordinates: Record<string, { x: number; y: number }> = {
+    "real-estate-price-prediction": { x: 515, y: 68 },
     "btrc-lims": { x: 180, y: 120 },
     "brcp-wenp": { x: 140, y: 280 },
     ebs: { x: 380, y: 100 },
@@ -444,7 +445,7 @@ export default function ProjectGraph() {
                 className="space-y-5"
               >
                 <div>
-                  <div className="flex items-center gap-3 mb-2">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mb-2">
                     <span
                       className="font-mono text-xs uppercase tracking-wider font-bold"
                       style={{
@@ -482,6 +483,20 @@ export default function ProjectGraph() {
                   <p className="text-sm sm:text-base text-slate-700 leading-relaxed mb-4">
                     {activeProject.summary}
                   </p>
+                  {activeProject.contribution && (
+                    <p className="text-sm text-slate-700 leading-relaxed">
+                      <strong>My contribution</strong> {activeProject.contribution}
+                    </p>
+                  )}
+                  {activeProject.links && (
+                    <div className="mt-4 flex flex-wrap gap-4">
+                      {activeProject.links.map(({ href, label }) => (
+                        <a key={href} href={href} className="text-sm font-semibold text-emerald-800 underline underline-offset-4">
+                          {label}
+                        </a>
+                      ))}
+                    </div>
+                  )}
                 </div>
 
                 {/* Problem vs Architecture Solution */}

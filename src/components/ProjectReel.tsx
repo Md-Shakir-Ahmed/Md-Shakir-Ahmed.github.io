@@ -25,6 +25,19 @@ interface ProjectDossierData {
 }
 
 const projectDossiers: Record<string, ProjectDossierData> = {
+  "real-estate-price-prediction": {
+    flowTitle: "Property Valuation Pipeline",
+    nodes: [
+      { title: "Property Listings", sub: "Clean & Standardize" },
+      { title: "LightGBM", sub: "Train & Evaluate" },
+      { title: "FastAPI", sub: "Serve Predictions" },
+    ],
+    connectors: ["Prepare Features", "Serve Model"],
+    invariant: "The prediction service uses the feature order from model training.",
+    fieldNoteLeft: "Price per square foot was excluded from the training features to avoid target leakage.",
+    fieldNoteRight: "LightGBM reached an R² of 0.9341 on the held-out test set.",
+    tradeOff: "Ridge regression provided a comparison baseline. LightGBM was selected for its lower held-out error.",
+  },
   "btrc-lims": {
     flowTitle: "Multi-Tier Regulatory Approval Pipeline",
     nodes: [

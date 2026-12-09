@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { identity } from "@/data/portfolio";
 import "./globals.css";
 
 // ─── Font Configuration ──────────────────────────────────
@@ -7,13 +8,17 @@ import "./globals.css";
 // Mono: JetBrains Mono (code snippets, metrics, terminal labels ONLY)
 
 // ─── SEO Metadata ────────────────────────────────────────
+const portfolioTitle = `${identity.name} — ${identity.positioning}`;
+
 export const metadata: Metadata = {
-  title: "Md. Shakir Ahmed — Distributed Systems & API Infrastructure Engineer",
-  description:
-    "Portfolio of Md. Shakir Ahmed — Distributed Systems & High-Throughput API Engineer. Architecting fault-tolerant infrastructure, zero-trust microservices, and high-concurrency cloud pipelines.",
+  title: portfolioTitle,
+  description: identity.summary,
   keywords: [
     "Md. Shakir Ahmed",
     "Backend Software Engineer",
+    "Applied AI",
+    "Machine Learning",
+    "LightGBM",
     "Distributed Systems Engineer",
     "API Infrastructure",
     "Laravel Developer",
@@ -28,9 +33,8 @@ export const metadata: Metadata = {
   robots: "index, follow",
   openGraph: {
     type: "website",
-    title: "Md. Shakir Ahmed — Distributed Systems & API Infrastructure Engineer",
-    description:
-      "Architecting fault-tolerant infrastructure, zero-trust microservices, and high-concurrency cloud pipelines.",
+    title: portfolioTitle,
+    description: identity.summary,
     siteName: "SHUV0 / SYSTEM",
     locale: "en_US",
     images: [
@@ -38,15 +42,14 @@ export const metadata: Metadata = {
         url: "https://md-shakir-ahmed.github.io/portfolio/shakir-ahmed.png",
         width: 1024,
         height: 1365,
-        alt: "Md. Shakir Ahmed — Distributed Systems & API Infrastructure Engineer",
+        alt: portfolioTitle,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Md. Shakir Ahmed — Distributed Systems & API Infrastructure Engineer",
-    description:
-      "Architecting fault-tolerant infrastructure, zero-trust microservices, and high-concurrency cloud pipelines.",
+    title: portfolioTitle,
+    description: identity.summary,
     images: ["https://md-shakir-ahmed.github.io/portfolio/shakir-ahmed.png"],
   },
 };
@@ -78,9 +81,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                   "@id": "#shakir",
                   name: "Md. Shakir Ahmed",
                   image: "https://md-shakir-ahmed.github.io/portfolio/shakir-ahmed.png",
-                  jobTitle: "Distributed Systems & API Infrastructure Engineer",
-                  description:
-                    "Distributed Systems & High-Throughput API Engineer. Architecting fault-tolerant infrastructure, zero-trust microservices, and high-concurrency cloud pipelines.",
+                  jobTitle: "Software Engineer",
+                  description: identity.summary,
                   address: {
                     "@type": "PostalAddress",
                     addressLocality: "Rajshahi",
