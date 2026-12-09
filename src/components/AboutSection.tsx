@@ -21,40 +21,40 @@ export default function AboutSection() {
   const pillars = [
     {
       num: "01",
-      code: "RESILIENCE",
+      code: "Resilience",
       title: "Fault-Tolerant APIs & Services",
       desc: "Architecting idempotent endpoints, strict validation pipelines, and comprehensive error handling that keep business systems reliable under volatile conditions.",
     },
     {
       num: "02",
-      code: "DATA_INTEGRITY",
+      code: "Data integrity",
       title: "Relational Modeling & Query Tuning",
       desc: "Designing normalized schemas, managing ACID transactions, and optimizing complex query execution plans across millions of records with MySQL and PostgreSQL.",
     },
     {
       num: "03",
-      code: "ZERO_TRUST",
+      code: "Identity",
       title: "Identity, SSO & Token Topology",
       desc: "Integrating centralized identity with Keycloak, OAuth 2.0 / OIDC, and cryptographic JWT verification to enforce seamless access delegation across services.",
     },
     {
       num: "04",
-      code: "MODULARITY",
+      code: "Modularity",
       title: "Microservices & Clean Architecture",
       desc: "Decoupling monolithic business logic into isolated, domain-driven services communicating via structured REST protocols and asynchronous event queues.",
     },
   ];
 
   const focusAreas = [
-    "High-Throughput RESTful APIs",
-    "Relational Schema Optimization",
-    "Keycloak & OAuth 2.0 / OIDC SSO",
-    "Distributed Microservice Topologies",
-    "Applied Machine Learning Pipelines",
+    "PHP & Laravel in production",
+    "MySQL schema design and query optimization",
+    "REST APIs and business workflows",
+    "Authentication, SSO, and API integrations",
+    "Applied ML projects with Python and FastAPI",
   ];
 
   return (
-    <div ref={sectionRef} className="w-full" style={{ background: "#ffffff", color: "#0f172a" }}>
+    <div ref={sectionRef} className="w-full" style={{ background: "var(--color-paper)", color: "#0f172a" }}>
       {/* Section Stage Label */}
       <div
         ref={chipRef}
@@ -62,15 +62,13 @@ export default function AboutSection() {
         style={{ opacity: 0 }}
       >
         <span
-          className="font-semibold tracking-wider"
-          style={{ fontFamily: "var(--font-mono)", fontSize: "0.75rem", color: "#059669" }}
+          className="section-label text-xs"
         >
           02
         </span>
         <div className="w-8 h-px bg-slate-300" />
         <span
-          className="tracking-widest uppercase"
-          style={{ fontFamily: "var(--font-mono)", fontSize: "0.625rem", color: "#64748b" }}
+          className="section-label text-xs"
         >
           Engineering Identity
         </span>
@@ -98,10 +96,7 @@ export default function AboutSection() {
           className="word inline-block"
           style={{
             opacity: 0,
-            background: "linear-gradient(135deg, #059669, #10b981)",
-            WebkitBackgroundClip: "text",
-            WebkitTextFillColor: "transparent",
-            backgroundClip: "text",
+            color: "var(--color-text)",
           }}
         >
           power&nbsp;digital&nbsp;products.
@@ -117,25 +112,21 @@ export default function AboutSection() {
           style={{ opacity: 0, color: "#334155" }}
         >
           <p style={{ color: "#0f172a", fontWeight: 500, fontSize: "1.125rem", lineHeight: 1.7 }}>
-            I am a <strong style={{ color: "#0f172a", fontWeight: 700 }}>Backend-focused Software Engineer</strong> with a
-            systems-first mindset — designing the backbone of modern web
-            applications.
+            I’m a <strong style={{ color: "#0f172a", fontWeight: 700 }}>backend software engineer specializing in PHP and Laravel</strong>.
+            I build and maintain production APIs, relational databases, and business workflows for enterprise and government platforms.
           </p>
 
           <p style={{ color: "#334155", lineHeight: 1.75 }}>
-            With over <strong style={{ color: "#0f172a", fontWeight: 600 }}>4+ years</strong> of
+            With <strong style={{ color: "#0f172a", fontWeight: 600 }}>4+ years</strong> of
             hands-on software engineering experience, I currently serve as Software Engineer at{" "}
             <strong style={{ color: "#0f172a", fontWeight: 600 }}>Varendra University</strong>.
             Previously at{" "}
             <strong style={{ color: "#0f172a", fontWeight: 600 }}>Business Automation Limited</strong>,
-            architecting mission-critical government regulatory portals (BTRC LIMS, BRCP WENP) and
-            high-throughput enterprise systems (EBS, QueuePro).
+            I was the EBS project focal point and contributed to BTRC LIMS, BRCP WENP, and QueuePro.
           </p>
 
           <p style={{ color: "#334155", lineHeight: 1.75 }}>
-            My engineering philosophy is rooted in algorithmic rigor — over 300+
-            problems solved on Codeforces, URI, and UVa. I treat code as state
-            machines that must guarantee correctness and data integrity.
+            I’m now extending that foundation through applied machine learning projects. I use Python to prepare data and evaluate models, and FastAPI to make predictions available through an API.
           </p>
         </div>
 
@@ -146,17 +137,16 @@ export default function AboutSection() {
           style={{ opacity: 0 }}
         >
           <span
-            className="uppercase tracking-widest mb-5 block font-semibold"
-            style={{ fontFamily: "var(--font-mono)", fontSize: "0.625rem", color: "#059669" }}
+            className="section-label text-xs mb-5 block"
           >
-            Core Focus Areas
+            Current focus
           </span>
 
           <div className="space-y-3">
             {focusAreas.map((area, index) => (
               <div
                 key={area}
-                className="flex items-center gap-3 py-3 border-b border-slate-200 group hover:border-emerald-500 transition-all duration-300 cursor-default"
+                className="flex items-center gap-3 py-3 border-b border-slate-100 group transition-all duration-300 cursor-default"
               >
                 <span
                   className="transition-colors shrink-0"
@@ -170,7 +160,7 @@ export default function AboutSection() {
                 >
                   {area}
                 </span>
-                <span className="ml-auto w-0 h-px bg-emerald-500 group-hover:w-6 transition-all duration-500" />
+                <span className="ml-auto w-0 h-px bg-slate-300 group-hover:w-6 transition-all duration-500" />
               </div>
             ))}
           </div>
@@ -185,10 +175,9 @@ export default function AboutSection() {
       >
         <div className="flex items-center justify-between mb-10">
           <h3
-            className="uppercase tracking-widest"
-            style={{ fontFamily: "var(--font-mono)", fontSize: "0.625rem", color: "#64748b" }}
+            className="section-label text-xs"
           >
-            Core Architectural Pillars
+            Engineering principles
           </h3>
         </div>
 
@@ -196,7 +185,7 @@ export default function AboutSection() {
           {pillars.map((pillar) => (
             <div
               key={pillar.code}
-              className="pillar-item relative flex flex-col items-start group cursor-default p-6 rounded-2xl border border-transparent hover:border-slate-200 hover:bg-slate-50 transition-all duration-500"
+              className="pillar-item relative flex flex-col items-start group cursor-default p-6 rounded-2xl border border-transparent hover:bg-slate-50 transition-all duration-500"
               style={{ opacity: 0 }}
             >
               {/* Number & Code */}
@@ -208,8 +197,7 @@ export default function AboutSection() {
                   {pillar.num}
                 </span>
                 <span
-                  className="tracking-widest uppercase font-semibold"
-                  style={{ fontFamily: "var(--font-mono)", fontSize: "0.625rem", color: "#059669" }}
+                  className="section-label text-xs"
                 >
                   {pillar.code}
                 </span>

@@ -45,7 +45,7 @@ export default function HeroSection({ onEnterSystem }: HeroSectionProps) {
     // Always mark loaded after a maximum wait to guarantee visibility
     const safetyTimer = setTimeout(() => setLoaded(true), 2500);
 
-    if (reducedMotion) {
+    if (reducedMotion || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setLoaded(true);
       clearTimeout(safetyTimer);
       return;
@@ -172,7 +172,7 @@ export default function HeroSection({ onEnterSystem }: HeroSectionProps) {
     }
 
     return () => {
-      tl.kill();
+      tl.revert();
       clearTimeout(safetyTimer);
     };
   }, [reducedMotion]);
@@ -207,46 +207,22 @@ export default function HeroSection({ onEnterSystem }: HeroSectionProps) {
       aria-label="Portfolio introduction — Md. Shakir Ahmed"
     >
       {/* ─── Particle Network Background ─────────────────── */}
-      <ParticleField />
+      <div className="absolute inset-0 opacity-25 pointer-events-none" aria-hidden="true">
+        <ParticleField />
+      </div>
 
-      {/* ─── Subtle Blueprint Grid ───────────────────────── */}
       <div
         className="absolute inset-0 pointer-events-none"
-        style={{
-          opacity: 0.025,
-          backgroundImage: `
-            linear-gradient(to right, rgba(255,255,255,0.2) 1px, transparent 1px),
-            linear-gradient(to bottom, rgba(255,255,255,0.2) 1px, transparent 1px)
-          `,
-          backgroundSize: "60px 60px",
-        }}
+        style={{ background: "radial-gradient(ellipse at 78% 40%, #263438, transparent 62%)" }}
         aria-hidden="true"
       />
-
-      {/* ─── Ambient Depth: Radial Gradients ─────────────── */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
-        <div
-          className="absolute top-1/4 -right-32 w-[500px] h-[500px] rounded-full"
-          style={{
-            background: "radial-gradient(circle, rgba(59,130,246,0.18) 0%, transparent 65%)",
-            filter: "blur(80px)",
-          }}
-        />
-        <div
-          className="absolute -bottom-20 -left-32 w-[400px] h-[400px] rounded-full"
-          style={{
-            background: "radial-gradient(circle, rgba(6,182,212,0.12) 0%, transparent 60%)",
-            filter: "blur(70px)",
-          }}
-        />
-      </div>
 
       {/* ─── System Boot Line ────────────────────────────── */}
       {!reducedMotion && (
         <div
           ref={bootLineRef}
           className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-[var(--color-primary)] to-transparent origin-left pointer-events-none"
-          style={{ opacity: 0.6, transformOrigin: "left center" }}
+          style={{ opacity: 0.2, transformOrigin: "left center" }}
           aria-hidden="true"
         />
       )}
@@ -260,13 +236,12 @@ export default function HeroSection({ onEnterSystem }: HeroSectionProps) {
           {/* Status Chip */}
           <div
             ref={chipRef}
-            className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[var(--color-surface)]/80 border border-[var(--color-border)] mb-8 backdrop-blur-sm"
+            className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-transparent mb-8"
             style={{ opacity: vis ? 1 : 0 }}
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-emerald)] shadow-[0_0_8px_rgba(52,211,153,0.7)]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-primary)]" />
             <span
-              className="text-[var(--color-muted)] tracking-widest uppercase"
-              style={{ fontFamily: "var(--font-mono)", fontSize: "0.625rem" }}
+              className="section-label text-xs"
             >
               Available for opportunities
             </span>
@@ -310,10 +285,7 @@ export default function HeroSection({ onEnterSystem }: HeroSectionProps) {
                 lineHeight: 1.35,
               }}
             >
-              Backend-focused{" "}
-              <span className="text-gradient font-semibold">
-                Software Engineer
-              </span>
+              {identity.positioning}
             </h2>
           </div>
 
@@ -323,9 +295,7 @@ export default function HeroSection({ onEnterSystem }: HeroSectionProps) {
             className="text-[var(--color-text-secondary)] text-base sm:text-lg mb-8 max-w-xl leading-relaxed"
             style={{ opacity: vis ? 1 : 0 }}
           >
-            Distributed Systems &amp; High-Throughput API Engineer. Architecting
-            fault-tolerant infrastructure, zero-trust microservices, and
-            high-concurrency cloud pipelines for government and enterprise platforms.
+            {identity.summary}
           </p>
 
           {/* Expertise Tags */}
@@ -335,21 +305,15 @@ export default function HeroSection({ onEnterSystem }: HeroSectionProps) {
             style={{ opacity: vis ? 1 : 0 }}
           >
             {[
-              "HIGH-THROUGHPUT APIS",
-              "BUSINESS SYSTEMS",
-              "SAAS ARCHITECTURE",
-              "KEYCLOAK & SSO",
-              "MICROSERVICES",
-              "APPLIED ML",
+              "PHP",
+              "Laravel",
+              "MySQL",
+              "REST APIs",
+              "Enterprise systems",
             ].map((tag) => (
               <span
                 key={tag}
                 className="tag-item tag-token"
-                style={{
-                  fontFamily: "var(--font-mono)",
-                  fontSize: "0.625rem",
-                  letterSpacing: "0.06em",
-                }}
               >
                 {tag}
               </span>
@@ -366,24 +330,13 @@ export default function HeroSection({ onEnterSystem }: HeroSectionProps) {
             <button
               onClick={onEnterSystem}
               data-magnetic
-              className="group relative px-8 py-3.5 rounded-full bg-[var(--color-primary)] text-[var(--color-bg)] font-semibold cursor-pointer overflow-hidden transition-all duration-300 hover:shadow-[0_0_35px_rgba(56,189,248,0.4)] hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-primary)] active:scale-[0.97]"
-              style={{
-                fontFamily: "var(--font-mono)",
-                fontSize: "0.75rem",
-                letterSpacing: "0.1em",
-              }}
+              className="action-primary group rounded-full text-sm"
               aria-label="Scroll to explore selected work and case studies"
             >
-              <span className="relative z-10 flex items-center gap-2">
-                <span>EXPLORE WORK</span>
-                <span className="group-hover:translate-x-1 transition-transform duration-300">
-                  →
-                </span>
+              <span className="flex items-center gap-2">
+                Explore work
+                <span className="group-hover:translate-x-1 transition-transform" aria-hidden="true">→</span>
               </span>
-              <span
-                className="absolute inset-0 bg-gradient-to-r from-transparent via-white/15 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out"
-                aria-hidden="true"
-              />
             </button>
 
             {/* Secondary CTA: Download CV */}
@@ -391,16 +344,11 @@ export default function HeroSection({ onEnterSystem }: HeroSectionProps) {
               href={getAssetPath(social.cvDownloadUrl)}
               download="MD.Shakir-Ahmed.pdf"
               data-magnetic
-              className="px-7 py-3.5 rounded-full border border-[var(--color-border)] text-[var(--color-text-secondary)] hover:border-[var(--color-border-active)] hover:text-[var(--color-text)] transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-primary)]"
-              style={{
-                fontFamily: "var(--font-mono)",
-                fontSize: "0.75rem",
-                letterSpacing: "0.1em",
-              }}
+              className="action-link rounded-full border border-transparent text-sm"
             >
               <span className="flex items-center gap-2">
                 <span>↓</span>
-                <span>DOWNLOAD CV</span>
+                <span>Download CV</span>
               </span>
             </a>
           </div>
@@ -461,9 +409,8 @@ export default function HeroSection({ onEnterSystem }: HeroSectionProps) {
             <div
               className="absolute inset-6 rounded-3xl pointer-events-none -z-10"
               style={{
-                background: "radial-gradient(circle, rgba(59,130,246,0.15) 0%, transparent 70%)",
+                background: "radial-gradient(circle, rgba(125,211,252,0.05) 0%, transparent 70%)",
                 filter: "blur(40px)",
-                animation: reducedMotion ? "none" : "pulse-halo 5s ease-in-out infinite",
               }}
               aria-hidden="true"
             />
@@ -478,7 +425,7 @@ export default function HeroSection({ onEnterSystem }: HeroSectionProps) {
             >
               <Image
                 src={getAssetPath("/shakir-ahmed.png")}
-                alt="Md. Shakir Ahmed — Backend-focused Software Engineer"
+                alt={identity.name}
                 fill
                 sizes="(max-width: 768px) 100vw, 380px"
                 priority
@@ -504,9 +451,9 @@ export default function HeroSection({ onEnterSystem }: HeroSectionProps) {
             style={{ opacity: vis ? 1 : 0 }}
           >
             {[
-              { value: "4+", label: "YEARS EXP" },
-              { value: "300+", label: "PROBLEMS SOLVED" },
-              { value: "5+", label: "GOV SYSTEMS" },
+              { value: "4+", label: "Years of experience" },
+              { value: "300+", label: "Problems solved" },
+              { value: "5+", label: "Government systems" },
             ].map((stat) => (
               <div key={stat.label} className="flex flex-col items-center text-center">
                 <span
@@ -517,7 +464,7 @@ export default function HeroSection({ onEnterSystem }: HeroSectionProps) {
                 </span>
                 <span
                   className="text-[var(--color-muted)] mt-1"
-                  style={{ fontFamily: "var(--font-mono)", fontSize: "0.5625rem", letterSpacing: "0.08em" }}
+                  style={{ fontSize: "0.625rem" }}
                 >
                   {stat.label}
                 </span>
@@ -540,7 +487,7 @@ export default function HeroSection({ onEnterSystem }: HeroSectionProps) {
             className="text-[var(--color-muted-dim)] tracking-widest uppercase"
             style={{ fontFamily: "var(--font-mono)", fontSize: "0.5rem" }}
           >
-            SCROLL
+            Scroll
           </span>
           {!reducedMotion && (
             <motion.div

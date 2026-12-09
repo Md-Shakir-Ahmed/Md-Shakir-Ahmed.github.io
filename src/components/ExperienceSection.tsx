@@ -1,11 +1,12 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { getAssetPath } from "@/lib/assets";
 import {
   experience,
+  certifications,
   education,
   type Experience,
   type EducationItem,
@@ -24,13 +25,6 @@ export default function ExperienceSection() {
     useState<number>(0);
   const [hoveredPlatform, setHoveredPlatform] = useState<string | null>(null);
 
-  const [reducedMotion, setReducedMotion] = useState(() => {
-    if (typeof window !== "undefined") {
-      return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    }
-    return false;
-  });
-
   const headlineRef = useRef<HTMLHeadingElement>(null);
   const careerRef = useRef<HTMLDivElement>(null);
   const eduRef = useRef<HTMLDivElement>(null);
@@ -44,13 +38,6 @@ export default function ExperienceSection() {
   useScrollReveal(algoRef, { y: 50 });
   useScrollReveal(constRef, { y: 40 });
   useCountUp(counterRef, 300, 2.5, "+");
-
-  useEffect(() => {
-    const mql = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const handler = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
-    mql.addEventListener("change", handler);
-    return () => mql.removeEventListener("change", handler);
-  }, []);
 
   // Algorithm footprint platform records (Preserving verified metrics & platform URLs)
   const platforms = [
@@ -164,10 +151,9 @@ export default function ExperienceSection() {
       {/* ─── SECTION HEADER ─── */}
       <div>
         <span
-          className="font-mono text-xs text-[var(--color-primary)] tracking-widest uppercase block mb-3"
-          style={{ letterSpacing: "0.15em" }}
+          className="section-label text-xs block mb-3"
         >
-          {"// TRAJECTORY & ALGORITHMIC FOUNDATION"}
+          Experience
         </span>
         <h2
           ref={headlineRef}
@@ -236,30 +222,18 @@ export default function ExperienceSection() {
       {/* ─── PART 1: EXPERIENCE — VISUAL TIMELINE ─── */}
       <div className="w-full">
         <div className="flex items-center gap-4 mb-10 sm:mb-14">
-          <span className="font-mono text-xs text-[var(--color-muted)] tracking-widest uppercase">
-            01 / CAREER PATH
+          <span className="section-label text-xs">
+            Career path
           </span>
           <div className="flex-1 h-px bg-[rgba(255,255,255,0.08)]" />
         </div>
 
         {/* Vertical Career Path with Aligned Rail & Node Coordinates */}
         <div ref={careerRef} className="relative">
-          {/* Continuous Vertical Signal Rail */}
-          <div className="absolute left-[15px] sm:left-[21px] top-3 bottom-3 w-[2px] bg-gradient-to-b from-[var(--color-primary)]/40 via-[rgba(255,255,255,0.08)] to-transparent pointer-events-none">
-            {/* Animated traveling signal pulse */}
-            {!reducedMotion && (
-              <motion.div
-                animate={{ y: ["0%", "100%"] }}
-                transition={{
-                  duration: 4.5,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
-                className="w-[2px] h-14 absolute bg-gradient-to-b from-transparent via-[var(--color-primary)] to-transparent"
-                style={{ filter: "blur(1px)" }}
-              />
-            )}
-          </div>
+          <div
+            className="absolute left-[15px] sm:left-[21px] top-3 bottom-3 w-[2px] bg-[var(--color-border)] pointer-events-none"
+            aria-hidden="true"
+          />
 
           <div className="space-y-12 sm:space-y-16">
             {experience.map((exp: Experience) => {
@@ -284,7 +258,7 @@ export default function ExperienceSection() {
                     <div
                       className={`w-3.5 h-3.5 rounded-full transition-all duration-300 flex items-center justify-center ${
                         exp.current
-                          ? "bg-[var(--color-bg)] border-2 border-[var(--color-primary)] shadow-[0_0_8px_var(--color-primary-glow)]"
+                          ? "bg-[var(--color-bg)] border-2 border-[var(--color-primary)]"
                           : "bg-[var(--color-bg)] border border-[rgba(255,255,255,0.3)] group-hover:border-[var(--color-primary)]"
                       }`}
                     >
@@ -299,8 +273,8 @@ export default function ExperienceSection() {
                   {/* ─── Clear 5-Level Milestone Hierarchy ─── */}
                   <div>
                     {/* 1. Timeline/date and location metadata */}
-                    <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-[var(--color-muted)] mb-2">
-                      <span className="text-[var(--color-primary)] font-semibold whitespace-nowrap">
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--color-muted)] mb-2">
+                      <span className="font-semibold whitespace-nowrap">
                         {exp.dates}
                       </span>
                       <span className="text-[rgba(255,255,255,0.2)]">·</span>
@@ -310,7 +284,7 @@ export default function ExperienceSection() {
                     {/* 2. Company name and logo */}
                     <div className="flex items-center gap-3.5 mb-2 select-none">
                       {exp.logo && (
-                        <div className="relative w-11 h-11 sm:w-12 sm:h-12 shrink-0 rounded-xl overflow-hidden border border-[rgba(255,255,255,0.1)] bg-[var(--color-surface)] shadow-sm">
+                        <div className="relative w-11 h-11 sm:w-12 sm:h-12 shrink-0 rounded-xl overflow-hidden border border-[rgba(255,255,255,0.1)] bg-[var(--color-surface)]">
                           <Image
                             src={getAssetPath(exp.logo)}
                             alt={`${exp.company} Logo`}
@@ -333,13 +307,13 @@ export default function ExperienceSection() {
 
                     {/* 3. Job title and status */}
                     <div className="flex flex-wrap items-center gap-2.5 mb-3">
-                      <span className="font-mono text-sm sm:text-base text-[var(--color-primary)] font-medium">
+                      <span className="text-sm sm:text-base text-[var(--color-text-secondary)] font-medium">
                         {exp.title}
                       </span>
                       {exp.current && (
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[0.6875rem] font-mono font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                          ACTIVE ROLE
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[0.6875rem] font-mono font-medium bg-[var(--color-primary-subtle)] text-[var(--color-primary)] border border-transparent">
+                          <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-primary)]" />
+                          Current role
                         </span>
                       )}
                     </div>
@@ -358,15 +332,15 @@ export default function ExperienceSection() {
                       aria-expanded={isExpanded}
                       aria-controls={`exp-details-${exp.id}`}
                       data-magnetic
-                      className="font-mono text-xs text-[var(--color-primary)] hover:text-white transition-colors cursor-pointer inline-flex items-center gap-2 py-1 px-2.5 rounded-md border border-[var(--color-primary)]/20 hover:border-[var(--color-primary)]/40 bg-[var(--color-primary)]/5 hover:bg-[var(--color-primary)]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] group/btn"
+                      className="action-link text-xs inline-flex items-center gap-2 py-1 px-2.5 rounded-md border border-transparent group/btn"
                     >
                       <span>
                         {isExpanded
-                          ? "[ HIDE DETAILED RESPONSIBILITIES ]"
-                          : "[ VIEW DETAILED RESPONSIBILITIES ]"}
+                          ? "Hide responsibilities"
+                          : "View responsibilities"}
                       </span>
-                      <span className="text-[0.6875rem] transition-transform duration-200 group-hover/btn:translate-x-0.5">
-                        {isExpanded ? "▲" : "▼"}
+                      <span aria-hidden="true" className="text-[0.6875rem]">
+                        {isExpanded ? "↑" : "↓"}
                       </span>
                     </button>
 
@@ -411,7 +385,7 @@ export default function ExperienceSection() {
                               {exp.technologies.map((t) => (
                                 <span
                                   key={t}
-                                  className="font-mono text-xs text-[var(--color-muted)] bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.08)] px-2.5 py-0.5 rounded-md"
+                                  className="tech-chip text-xs border border-transparent px-2.5 py-0.5 rounded-md"
                                 >
                                   {t}
                                 </span>
@@ -432,8 +406,8 @@ export default function ExperienceSection() {
       {/* ─── PART 2: EDUCATION — EDITORIAL LAYOUT ─── */}
       <div className="w-full">
         <div className="flex items-center gap-4 mb-10 sm:mb-14">
-          <span className="font-mono text-xs text-[var(--color-muted)] tracking-widest uppercase">
-            02 / ACADEMIC MILESTONES
+          <span className="section-label text-xs">
+            Education
           </span>
           <div className="flex-1 h-px bg-[rgba(255,255,255,0.08)]" />
         </div>
@@ -465,7 +439,7 @@ export default function ExperienceSection() {
                   >
                     {edu.degree}
                   </h3>
-                  <p className="font-mono text-xs text-[var(--color-primary)] uppercase tracking-wider mb-2.5 font-medium">
+                  <p className="section-label text-xs mb-2.5">
                     {edu.department}
                   </p>
                   <div className="space-y-1.5 text-sm text-[var(--color-text-secondary)] leading-relaxed">
@@ -488,8 +462,8 @@ export default function ExperienceSection() {
                   >
                     {edu.institution}
                   </span>
-                  <span className="font-mono text-xs px-2.5 py-0.5 rounded-full inline-flex items-center gap-1.5 border border-emerald-500/20 bg-emerald-500/10 text-emerald-400 w-fit">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                  <span className="font-mono text-xs px-2.5 py-0.5 rounded-full inline-flex items-center gap-1.5 border border-transparent bg-[var(--color-primary-subtle)] text-[var(--color-primary)] w-fit">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-primary)]" />
                     {edu.status}
                   </span>
                 </div>
@@ -501,13 +475,36 @@ export default function ExperienceSection() {
             </div>
           ))}
         </div>
+
+        <section aria-labelledby="certifications-title" className="mt-10 border-t border-[var(--color-border)] pt-8">
+          <h3 id="certifications-title" className="mb-4 text-lg font-bold text-[var(--color-text)]">
+            Certifications
+          </h3>
+          <ul className="space-y-4">
+            {certifications.map(({ name, providers, platform, logo, completedOn, completionDateLabel, grade, credentialUrl }) => (
+              <li key={credentialUrl} className="credential-card">
+                <Image src={getAssetPath(logo)} alt="" width={44} height={44} className="credential-mark" />
+                <div>
+                  <h4 className="credential-title">{name}</h4>
+                  <p className="text-sm text-[var(--color-text-secondary)]">{providers} via {platform}</p>
+                  <p className="text-sm text-[var(--color-muted)]">
+                    <time dateTime={completedOn}>{completionDateLabel}</time> · Grade {grade}
+                  </p>
+                  <a href={credentialUrl} className="action-link text-sm">
+                    View credential <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
       </div>
 
       {/* ─── PART 3: COMPETITIVE PROGRAMMING — ALGORITHMIC FOOTPRINT ─── */}
       <div className="w-full">
         <div className="flex items-center gap-4 mb-10 sm:mb-14">
-          <span className="font-mono text-xs text-[var(--color-muted)] tracking-widest uppercase">
-            03 / ALGORITHMIC FOOTPRINT
+          <span className="section-label text-xs">
+            Competitive programming
           </span>
           <div className="flex-1 h-px bg-[rgba(255,255,255,0.08)]" />
         </div>
@@ -530,10 +527,9 @@ export default function ExperienceSection() {
               <span ref={counterRef}>0</span>
             </div>
             <p
-              className="font-mono text-xs sm:text-sm tracking-widest text-[var(--color-primary)] font-semibold uppercase mt-3"
-              style={{ letterSpacing: "0.15em" }}
-            >
-              ALGORITHMIC PROBLEMS SOLVED
+              className="section-label text-xs sm:text-sm mt-3"
+                >
+              Algorithmic problems solved
             </p>
             <p className="text-xs sm:text-sm text-[var(--color-muted)] max-w-lg mx-auto mt-2 leading-relaxed">
               Competitive programming across international online judges building core
@@ -550,7 +546,7 @@ export default function ExperienceSection() {
                   key={p.id}
                   onMouseEnter={() => setHoveredPlatform(p.id)}
                   onMouseLeave={() => setHoveredPlatform(null)}
-                  className="p-5 sm:p-6 rounded-2xl bg-[var(--color-bg)]/80 border border-[rgba(255,255,255,0.08)] hover:border-[var(--color-primary)]/40 transition-colors duration-200 flex flex-col justify-between group"
+                  className="p-5 sm:p-6 rounded-2xl bg-[var(--color-bg)]/80 border border-transparent transition-colors duration-200 flex flex-col justify-between group"
                 >
                   <div>
                     {/* Platform Name & Record Link */}
@@ -572,15 +568,15 @@ export default function ExperienceSection() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`Visit ${p.name}`}
-                        className="font-mono text-[0.6875rem] text-[var(--color-primary)] hover:text-white flex items-center gap-1 transition-colors px-1.5 py-0.5 rounded bg-[var(--color-primary)]/10 hover:bg-[var(--color-primary)]/20"
+                        className="action-link text-[0.6875rem] flex items-center gap-1 px-1.5 py-0.5 rounded"
                       >
-                        <span>RECORD</span>
+                        <span>Profile</span>
                         <span className="text-[0.625rem]">↗</span>
                       </a>
                     </div>
 
                     {/* Primary Solved / Rating Metric */}
-                    <div className="font-mono text-xl sm:text-2xl text-[var(--color-primary)] font-bold tracking-tight my-1.5">
+                    <div className="text-xl sm:text-2xl text-[var(--color-text)] font-bold tracking-tight my-1.5">
                       {p.stat}
                     </div>
 
@@ -604,8 +600,8 @@ export default function ExperienceSection() {
       {/* ─── PART 4: LEADERSHIP & ACHIEVEMENTS — CONSTELLATION ─── */}
       <div ref={constRef} className="w-full" style={{ opacity: 0 }}>
         <div className="flex items-center gap-4 mb-10 sm:mb-14">
-          <span className="font-mono text-xs text-[var(--color-muted)] tracking-widest uppercase">
-            04 / LEADERSHIP & HONORS
+          <span className="section-label text-xs">
+            Leadership and awards
           </span>
           <div className="flex-1 h-px bg-[rgba(255,255,255,0.08)]" />
         </div>
@@ -712,20 +708,20 @@ export default function ExperienceSection() {
                       <circle
                         r={isActive ? "13" : "8"}
                         fill="#0E1015"
-                        stroke={isActive ? "#38BDF8" : "rgba(255,255,255,0.25)"}
+                        stroke={isActive ? "var(--color-primary)" : "rgba(255,255,255,0.25)"}
                         strokeWidth={isActive ? "2" : "1"}
                         className="transition-all duration-300"
                       />
 
                       <circle
                         r={isActive ? "5" : "3"}
-                        fill={isActive ? "#38BDF8" : "rgba(255,255,255,0.5)"}
+                        fill={isActive ? "var(--color-primary)" : "rgba(255,255,255,0.5)"}
                       />
 
                       <text
                         y={isActive ? "26" : "20"}
                         textAnchor="middle"
-                        fill={isActive ? "#FFFFFF" : "rgba(255,255,255,0.4)"}
+                        fill={isActive ? "var(--color-text)" : "var(--color-muted)"}
                         fontSize={isActive ? "10" : "8"}
                         fontFamily="var(--font-mono)"
                         letterSpacing="0.08em"
@@ -742,7 +738,7 @@ export default function ExperienceSection() {
             {/* Mobile-Friendly List Selector (Clean touch targets) */}
             <div className="flex sm:hidden flex-col justify-center space-y-2 flex-1">
               <span className="font-mono text-[0.6875rem] text-[var(--color-primary)] uppercase tracking-wider mb-1">
-                SELECT MILESTONE:
+                Choose a milestone
               </span>
               {constellationNodes.map((node, index) => {
                 const isActive = activeAchievementIndex === index;
@@ -783,7 +779,7 @@ export default function ExperienceSection() {
               className="flex flex-wrap items-center gap-1.5 mb-5 pb-3 border-b border-[rgba(255,255,255,0.06)]"
             >
               <span className="font-mono text-[0.6875rem] text-[var(--color-muted-dim)] mr-1">
-                RECORD:
+                Milestone
               </span>
               {constellationNodes.map((n, i) => (
                 <button

@@ -3,6 +3,7 @@
 import { useState, useRef, useCallback } from "react";
 import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from "framer-motion";
 import {
+  technologyLevels,
   techStack,
   pipelineSteps,
   type PipelineStep,
@@ -72,45 +73,8 @@ export default function StackSection() {
   useScrollReveal(pipelineRef, { delay: 0.1, y: 50 });
   useStaggerReveal(matrixRef, ".domain-row", { stagger: 0.1 });
 
-  // Group verified technologies into architectural layers
-  const domains = [
-    {
-      code: "01",
-      name: "CORE BACKEND ENGINE",
-      items: techStack.filter((t) => t.category === "Backend Core"),
-      color: "#3B82F6",
-    },
-    {
-      code: "02",
-      name: "DATA & PERSISTENCE",
-      items: techStack.filter((t) => t.category === "Databases & Cache"),
-      color: "#06B6D4",
-    },
-    {
-      code: "03",
-      name: "IDENTITY & ZERO-TRUST",
-      items: techStack.filter((t) => t.category === "Identity & Security"),
-      color: "#A78BFA",
-    },
-    {
-      code: "04",
-      name: "DISTRIBUTED ARCHITECTURE & DEVOPS",
-      items: techStack.filter(
-        (t) =>
-          t.category === "Architecture & Distributed" ||
-          t.category === "Infrastructure & DevOps"
-      ),
-      color: "#34D399",
-    },
-    {
-      code: "05",
-      name: "APPLIED ML & DATA PIPELINES",
-      items: techStack.filter((t) => t.category === "Applied ML & Data"),
-      color: "#F59E0B",
-    },
-  ];
-
-  const currentHoveredItem = techStack.find((t) => t.name === hoveredTech);
+  const currentHoveredItem = techStack.find((tech) => tech.name === hoveredTech);
+  const currentLevel = technologyLevels.find((level) => level.id === currentHoveredItem?.level);
 
   return (
     <div className="w-full flex flex-col gap-24 sm:gap-32">
@@ -118,8 +82,8 @@ export default function StackSection() {
       <div>
         <div ref={chipRef} className="inline-flex items-center gap-3 px-3 py-1.5 rounded-full bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.08)] mb-6" style={{ opacity: 0 }}>
           <span className="flex h-2 w-2 rounded-full bg-[var(--color-primary)]"></span>
-          <span className="font-mono text-[0.6875rem] text-[var(--color-text)] tracking-widest uppercase">
-            03 // IDENTITY & ECOSYSTEM
+          <span className="section-label text-[0.6875rem]">
+            Stack & architecture
           </span>
         </div>
 
@@ -133,7 +97,7 @@ export default function StackSection() {
             perspective: "600px",
           }}
         >
-          <span className="word inline-block" style={{ willChange: "transform, opacity", transformOrigin: "center bottom", opacity: 0 }}>Verified</span>{" "}
+          <span className="word inline-block" style={{ willChange: "transform, opacity", transformOrigin: "center bottom", opacity: 0 }}>My</span>{" "}
           <span className="word inline-block" style={{ willChange: "transform, opacity", transformOrigin: "center bottom", opacity: 0 }}>technical</span>{" "}
           <span className="word inline-block" style={{ willChange: "transform, opacity", transformOrigin: "center bottom", opacity: 0 }}>stack</span>{" "}
           <span className="word inline-block" style={{ willChange: "transform, opacity", transformOrigin: "center bottom", opacity: 0 }}>&</span>{" "}
@@ -141,19 +105,16 @@ export default function StackSection() {
         </h2>
 
       <p className="text-[var(--color-text-secondary)] max-w-3xl text-base sm:text-lg leading-relaxed">
-        My technical toolset is deliberately focused on high-reliability backend
-        systems, relational databases, centralized authentication topologies, and
-        distributed architectures. Every tool listed below is verified against
-        active production usage.
+PHP, Laravel, and MySQL are my production core. I bring that backend experience to applied ML projects with Python and FastAPI.
       </p>
       </div>
 
       {/* ─── Part 1: How I Build (3D Tilting Pipeline Cards) ─── */}
-      <div ref={pipelineRef} className="pt-8 border-t border-[var(--color-border)]" style={{ opacity: 0 }}>
+      <div ref={pipelineRef} className="pt-8 border-t border-transparent" style={{ opacity: 0 }}>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 mb-8 border-b border-[var(--color-border)] gap-2">
           <div>
-            <span className="font-mono text-xs text-[var(--color-primary)] uppercase tracking-widest block mb-1">
-              // Engineering Pipeline — How I Build
+            <span className="section-label text-xs block mb-1">
+              How I build
             </span>
             <p className="text-xs text-[var(--color-muted)]">
               Deterministic workflow from problem discovery to zero-downtime
@@ -161,7 +122,7 @@ export default function StackSection() {
             </p>
           </div>
           <span className="font-mono text-[0.6875rem] text-[var(--color-muted-dim)]">
-            PHASE {activeStep.number} / 05
+            Step {activeStep.number} of {pipelineSteps.length}
           </span>
         </div>
 
@@ -175,7 +136,7 @@ export default function StackSection() {
                   onClick={() => setActiveStep(step)}
                   data-magnetic
                   className={`w-full flex flex-col items-start p-4 text-left cursor-pointer transition-all duration-300 border-b-2 rounded-xl ${isActive
-                      ? "border-[var(--color-primary)] bg-[rgba(59,130,246,0.08)] shadow-[0_0_20px_rgba(59,130,246,0.1)]"
+                      ? "border-[var(--color-primary)] bg-[var(--color-primary-subtle)]"
                       : "border-transparent hover:border-[rgba(255,255,255,0.2)] hover:bg-[rgba(255,255,255,0.02)]"
                     }`}
                 >
@@ -188,7 +149,7 @@ export default function StackSection() {
                     {step.number}
                   </span>
                   <span
-                    className={`font-mono text-xs font-semibold tracking-wider mt-1 ${isActive
+                    className={`text-xs font-semibold mt-1 ${isActive
                         ? "text-[var(--color-text)]"
                         : "text-[var(--color-muted)]"
                       }`}
@@ -203,7 +164,7 @@ export default function StackSection() {
 
         {/* Active Phase Specification */}
         <TiltCard className="w-full">
-          <div className="py-6 px-4 sm:px-8 bg-[#050508] border border-[var(--color-border)] rounded-2xl hover:border-[rgba(59,130,246,0.15)] transition-all duration-500">
+          <div className="py-6 px-4 sm:px-8 workflow-detail bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl hover:border-[var(--color-border-active)] transition-all duration-500">
             <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-3">
               <h3
                 className="text-xl sm:text-2xl text-[var(--color-text)] font-medium"
@@ -218,13 +179,13 @@ export default function StackSection() {
             </p>
 
             <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[var(--color-border)]">
-              <span className="font-mono text-[0.6875rem] text-[var(--color-muted)] uppercase tracking-wider mr-2">
+              <span className="section-label text-[0.6875rem] mr-2">
                 Deliverables:
               </span>
               {activeStep.deliverables.map((item) => (
                 <span
                   key={item}
-                  className="px-2.5 py-1 rounded bg-[var(--color-surface)] border border-[var(--color-border)] font-mono text-[0.6875rem] text-[var(--color-text)] hover:border-[var(--color-primary)] transition-colors"
+                  className="tech-chip px-2.5 py-1 rounded border border-transparent text-[0.6875rem]"
                 >
                   ✓ {item}
                 </span>
@@ -235,105 +196,72 @@ export default function StackSection() {
       </div>
 
       {/* ─── Part 2: Technical Ecosystem Matrix ─── */}
-      <div ref={matrixRef} className="pt-8 border-t border-[var(--color-border)]">
+      <div ref={matrixRef} className="pt-8 border-t border-transparent">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 mb-12 border-b border-[var(--color-border)] gap-2">
           <div>
-            <h3 className="font-mono text-xs uppercase tracking-widest text-[var(--color-primary)]">
-              // Technical Ecosystem Matrix
+            <h3 className="section-label text-xs">
+              Technology stack
             </h3>
             <p className="text-xs text-[var(--color-muted)] mt-1">
-              Hover any technology to view architectural role and production
-              verification.
+              Explore how I use each technology.
             </p>
           </div>
-          <span className="font-mono text-[0.6875rem] text-[var(--color-muted-dim)]">
-            23 VERIFIED PRODUCTION TECHNOLOGIES
-          </span>
         </div>
 
         {/* Live Detail Telemetry Strip */}
-        <div className="min-h-[50px] mb-8 py-3 px-4 rounded-xl bg-[#08080C] border border-[var(--color-border)] flex items-center justify-between text-xs font-mono transition-all duration-300">
+        <div id="technology-detail" className="technology-detail min-h-[50px] mb-8 py-3 px-4 rounded-xl flex items-center justify-between text-sm">
           {currentHoveredItem ? (
             <div className="flex flex-col sm:flex-row sm:items-center justify-between w-full gap-2">
               <div className="flex items-center gap-3">
                 <span className="text-[var(--color-text)] font-bold text-sm">
                   {currentHoveredItem.name}
                 </span>
-                <span className="text-[var(--color-muted)]">|</span>
                 <span className="text-[var(--color-text-secondary)]">
                   {currentHoveredItem.description}
                 </span>
               </div>
               <div className="flex items-center gap-3 shrink-0">
-                <span className="text-[var(--color-primary)]">
-                  LEVEL: {currentHoveredItem.level.toUpperCase()}
-                </span>
-                <span className="text-emerald-400">â— VERIFIED</span>
+                <span className="section-label text-xs">{currentLevel?.title}</span>
               </div>
             </div>
           ) : (
-            <span className="text-[var(--color-muted-dim)] tracking-wider">
-              HOVER A TECHNOLOGY TO INSPECT ARCHITECTURAL APPLICATION
+            <span className="text-[var(--color-muted)]">
+              Choose a technology to see where I use it.
             </span>
           )}
         </div>
 
         {/* Architectural Layers List */}
         <div className="space-y-12">
-          {domains.map((domain) => (
+          {technologyLevels.map((level) => (
             <div
-              key={domain.name}
+              key={level.id}
               className="domain-row grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-baseline py-4 border-b border-[rgba(255,255,255,0.05)]"
               style={{ opacity: 0 }}
             >
-              {/* Domain Name */}
-              <div className="lg:col-span-4 flex items-center gap-3">
-                <span
-                  className="font-mono text-xs font-semibold"
-                  style={{ color: domain.color }}
-                >
-                  {domain.code}
-                </span>
-                <span className="font-mono text-xs tracking-wider text-[var(--color-text)] font-medium uppercase">
-                  {domain.name}
-                </span>
+              <div className="lg:col-span-4">
+                <h4 className={level.id === "production" ? "technology-level-core" : "technology-level"}>{level.title}</h4>
+                <p className="text-xs text-[var(--color-muted)]">{level.description}</p>
               </div>
 
-              {/* Technologies List with Glow on Hover */}
               <div className="lg:col-span-8 flex flex-wrap gap-2.5">
-                {domain.items.map((tech) => {
+                {techStack.filter((tech) => tech.level === level.id).map((tech) => {
                   const isHovered = hoveredTech === tech.name;
                   return (
                     <button
                       key={tech.name}
                       onMouseEnter={() => setHoveredTech(tech.name)}
-                      onMouseLeave={() => setHoveredTech(null)}
-                      data-magnetic
-                      className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-all duration-300 cursor-pointer flex items-center gap-2 ${isHovered
-                          ? "text-[var(--color-text)] scale-110"
-                          : "bg-[rgba(255,255,255,0.03)] text-[var(--color-text-secondary)] border border-[rgba(255,255,255,0.1)] hover:border-[var(--color-primary)] hover:text-[var(--color-text)]"
-                        }`}
-                      style={
-                        isHovered
-                          ? {
-                            backgroundColor: domain.color,
-                            boxShadow: `0 0 20px ${domain.color}60`,
-                            borderColor: domain.color,
-                          }
-                          : {}
-                      }
+                      onMouseLeave={(event) => {
+                        if (document.activeElement !== event.currentTarget) setHoveredTech(null);
+                      }}
+                      onFocus={() => setHoveredTech(tech.name)}
+                      onBlur={() => setHoveredTech(null)}
+                      onClick={() => setHoveredTech(tech.name)}
+                      aria-controls="technology-detail"
+                      aria-pressed={isHovered}
+                      className={`tech-chip technology-chip rounded-lg text-xs transition-colors ${level.id === "production" ? "technology-chip-core" : ""}`}
                     >
-                      <span
-                        className={`w-1.5 h-1.5 rounded-full transition-all duration-300 ${isHovered
-                            ? "bg-white"
-                            : tech.level === "Primary"
-                              ? "bg-[var(--color-primary)]"
-                              : tech.level === "Advanced"
-                                ? "bg-purple-400"
-                                : "bg-emerald-400"
-                          }`}
-                      />
-                      <span>{tech.name}</span>
+                      {tech.name}
                     </button>
                   );
                 })}

@@ -50,13 +50,7 @@ export default function ContactSection() {
           className="flex flex-wrap items-center gap-2 mb-2 sm:mb-2.5 select-none"
           style={{ opacity: 0 }}
         >
-          <span className="font-mono text-xs text-[var(--color-primary)] font-semibold tracking-wider uppercase">
-            05 // RESPONSE
-          </span>
-          <span className="text-[rgba(255,255,255,0.2)]">·</span>
-          <span className="font-mono text-[0.6875rem] sm:text-xs text-[var(--color-muted)] tracking-widest uppercase">
-            ROUNDTRIP COMPLETED · DIRECT HANDSHAKE
-          </span>
+          <span className="section-label text-xs">Contact</span>
         </div>
 
         {/* Scaled Editorial Headline — Single line on desktop, wrapping cleanly on mobile */}
@@ -115,12 +109,7 @@ export default function ContactSection() {
 
         {/* Intro Paragraph with Architecture Pipeline Motif */}
         <p className="text-[var(--color-text-secondary)] text-sm sm:text-base leading-relaxed max-w-[65ch]">
-          The request packet has completed its journey through the system:{" "}
-          <span className="font-mono text-xs text-[var(--color-primary)] bg-[var(--color-primary)]/10 px-2 py-0.5 rounded border border-[var(--color-primary)]/20 whitespace-nowrap font-medium inline-block my-0.5">
-            CLIENT → API → IDENTITY → DATA → RESPONSE
-          </span>
-          . If you have distributed systems to architect, API infrastructure to
-          scale, or a mission-critical backend role, let&apos;s connect.
+          If you’re hiring for backend engineering or working on APIs, business systems, or applied ML, I’d like to hear from you.
         </p>
       </div>
 
@@ -129,29 +118,29 @@ export default function ContactSection() {
         {/* Left Column: Direct Endpoints & Network Profiles */}
         <div
           ref={leftRef}
-          className="lg:col-span-5 rounded-2xl bg-[var(--color-surface)] border border-[var(--color-border)] p-5 sm:p-6 lg:p-7 flex flex-col gap-4 sm:gap-5"
+          className="contact-card lg:col-span-5 rounded-2xl bg-[var(--color-surface)] border border-[var(--color-border)] p-5 sm:p-6 lg:p-7 flex flex-col gap-4 sm:gap-5"
           style={{ opacity: 0 }}
         >
           {/* Panel Header */}
           <div className="flex items-center justify-between pb-3.5 border-b border-[rgba(255,255,255,0.06)]">
-            <span className="font-mono text-xs text-[var(--color-primary)] uppercase tracking-wider font-semibold">
-              {"// DIRECT CHANNELS"}
+            <span className="section-label text-xs">
+              Direct contact
             </span>
-            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[0.6875rem] font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/20">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              AVAILABLE FOR HIRE
+            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[0.6875rem] text-[var(--color-muted)] border border-transparent">
+              <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-primary)]" />
+              Available for hire
             </span>
           </div>
 
           {/* Primary Email Card */}
           <div className="p-3.5 sm:p-4 rounded-xl bg-[var(--color-bg)]/80 border border-[rgba(255,255,255,0.06)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="min-w-0 flex-1">
-              <span className="text-[0.6875rem] font-mono text-[var(--color-muted-dim)] uppercase tracking-wider block mb-0.5">
-                PRIMARY EMAIL
+              <span className="section-label text-[0.6875rem] block mb-0.5">
+                Email
               </span>
               <a
                 href={`mailto:${social.email}`}
-                className="text-sm sm:text-base font-mono text-[var(--color-text)] hover:text-[var(--color-primary)] transition-colors select-all font-medium break-all block focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--color-primary)] rounded"
+                className="text-sm sm:text-base text-[var(--color-text)] hover:text-[var(--color-primary)] transition-colors select-all font-medium break-all block focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--color-primary)] rounded"
               >
                 {social.email}
               </a>
@@ -160,14 +149,10 @@ export default function ContactSection() {
               type="button"
               onClick={copyEmail}
               data-magnetic
-              className={`min-h-[34px] px-3.5 py-1.5 rounded-lg border text-xs font-mono cursor-pointer transition-all shrink-0 w-fit flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] ${
-                copied
-                  ? "bg-emerald-500/15 border-emerald-400/30 text-emerald-400 font-bold"
-                  : "bg-[var(--color-surface)] border-[var(--color-border)] hover:border-[var(--color-primary)] text-[var(--color-text-secondary)] hover:text-white"
-              }`}
+              className="action-link min-h-[34px] px-3.5 py-1.5 rounded-lg border border-transparent text-xs shrink-0 w-fit flex items-center justify-center"
               aria-label="Copy email address"
             >
-              {copied ? "✓ COPIED" : "COPY EMAIL"}
+              {copied ? "Copied" : "Copy email"}
             </button>
           </div>
 
@@ -178,7 +163,7 @@ export default function ContactSection() {
               href={getAssetPath(social.cvDownloadUrl)}
               download="MD.Shakir-Ahmed.pdf"
               data-magnetic
-              className="flex items-center justify-between p-3 rounded-xl bg-[var(--color-bg)]/50 border border-[rgba(255,255,255,0.06)] hover:border-[var(--color-primary)]/40 hover:bg-[var(--color-bg)] transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
+              className="flex items-center justify-between p-3 rounded-xl bg-[var(--color-bg)]/50 border border-transparent hover:bg-[var(--color-bg)] transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
             >
               <div className="flex items-center gap-3 min-w-0">
                 <div className="w-8 h-8 rounded-lg bg-[var(--color-primary)]/10 text-[var(--color-primary)] flex items-center justify-center shrink-0">
@@ -198,15 +183,15 @@ export default function ContactSection() {
                   </svg>
                 </div>
                 <div className="min-w-0">
-                  <span className="font-mono text-xs font-semibold text-[var(--color-text)] group-hover:text-[var(--color-primary)] transition-colors block truncate">
+                  <span className="text-xs font-semibold text-[var(--color-text)] group-hover:text-[var(--color-primary)] transition-colors block truncate">
                     Download Curriculum Vitae
                   </span>
-                  <span className="font-mono text-[0.6875rem] text-[var(--color-muted-dim)] block">
-                    Verified PDF · Technical Dossier
+                  <span className="text-[0.6875rem] text-[var(--color-muted-dim)] block">
+                    PDF résumé
                   </span>
                 </div>
               </div>
-              <span className="font-mono text-xs text-[var(--color-primary)] group-hover:translate-y-0.5 transition-transform shrink-0 ml-2">
+              <span className="text-xs text-[var(--color-primary)] group-hover:translate-y-0.5 transition-transform shrink-0 ml-2">
                 ↓ PDF
               </span>
             </a>
@@ -217,7 +202,7 @@ export default function ContactSection() {
               target="_blank"
               rel="noopener noreferrer"
               data-magnetic
-              className="flex items-center justify-between p-3 rounded-xl bg-[var(--color-bg)]/50 border border-[rgba(255,255,255,0.06)] hover:border-[var(--color-primary)]/40 hover:bg-[var(--color-bg)] transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
+              className="flex items-center justify-between p-3 rounded-xl bg-[var(--color-bg)]/50 border border-transparent hover:bg-[var(--color-bg)] transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
             >
               <div className="flex items-center gap-3 min-w-0">
                 <div className="w-8 h-8 rounded-lg bg-[var(--color-primary)]/10 text-[var(--color-primary)] flex items-center justify-center shrink-0">
@@ -237,26 +222,26 @@ export default function ContactSection() {
                   </svg>
                 </div>
                 <div className="min-w-0">
-                  <span className="font-mono text-xs font-semibold text-[var(--color-text)] group-hover:text-[var(--color-primary)] transition-colors block truncate">
-                    Schedule Technical Screen
+                  <span className="text-xs font-semibold text-[var(--color-text)] group-hover:text-[var(--color-primary)] transition-colors block truncate">
+                    Schedule a call
                   </span>
-                  <span className="font-mono text-[0.6875rem] text-[var(--color-muted-dim)] block">
-                    Cal.com · 30-min Technical Sync
+                  <span className="text-[0.6875rem] text-[var(--color-muted-dim)] block">
+                    Cal.com · 30 minutes
                   </span>
                 </div>
               </div>
-              <span className="font-mono text-xs text-[var(--color-primary)] group-hover:translate-x-0.5 transition-transform shrink-0 ml-2">
-                CAL.COM ↗
+              <span className="text-xs text-[var(--color-primary)] group-hover:translate-x-0.5 transition-transform shrink-0 ml-2">
+                Cal.com ↗
               </span>
             </a>
           </div>
 
           {/* Network Profiles (GitHub, LinkedIn, WhatsApp) — Close to action rows, zero dead vertical space */}
           <div className="pt-3.5 border-t border-[rgba(255,255,255,0.06)]">
-            <span className="text-[0.6875rem] font-mono text-[var(--color-muted-dim)] uppercase tracking-wider block mb-2">
-              NETWORK PROFILES
+            <span className="section-label text-[0.6875rem] block mb-2">
+              Profiles
             </span>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 font-mono text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
               {[
                 {
                   name: "GitHub",
@@ -311,7 +296,7 @@ export default function ContactSection() {
                   target="_blank"
                   rel="noopener noreferrer"
                   data-magnetic
-                  className="flex items-center justify-between px-3.5 py-2 rounded-xl bg-[var(--color-bg)]/60 border border-[rgba(255,255,255,0.06)] hover:border-[var(--color-primary)]/40 hover:bg-[var(--color-bg)] text-[var(--color-text-secondary)] hover:text-white transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
+                  className="flex items-center justify-between px-3.5 py-2 rounded-xl bg-[var(--color-bg)]/60 border border-transparent hover:bg-[var(--color-bg)] text-[var(--color-text-secondary)] hover:text-white transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
                 >
                   <div className="flex items-center gap-2">
                     <span className="text-[var(--color-primary)] group-hover:scale-110 transition-transform">
@@ -331,16 +316,16 @@ export default function ContactSection() {
         {/* Right Column: Transmission Form */}
         <div
           ref={formRef}
-          className="lg:col-span-7 rounded-2xl bg-[var(--color-surface)] border border-[var(--color-border)] p-5 sm:p-6 lg:p-7 flex flex-col gap-4"
+          className="contact-card lg:col-span-7 rounded-2xl bg-[var(--color-surface)] border border-[var(--color-border)] p-5 sm:p-6 lg:p-7 flex flex-col gap-4"
           style={{ opacity: 0 }}
         >
           {/* Panel Header */}
           <div className="flex items-center justify-between pb-3.5 border-b border-[rgba(255,255,255,0.06)]">
-            <span className="font-mono text-xs text-[var(--color-primary)] uppercase tracking-wider font-semibold">
-              {"// DISPATCH MESSAGE"}
+            <span className="section-label text-xs">
+              Send a message
             </span>
-            <span className="font-mono text-[0.6875rem] text-[var(--color-muted-dim)]">
-              MAIL PROTOCOL
+            <span className="text-[0.6875rem] text-[var(--color-muted-dim)]">
+              Opens your email app
             </span>
           </div>
 
@@ -349,9 +334,9 @@ export default function ContactSection() {
             <div>
               <label
                 htmlFor="inquiry-subject"
-                className="block text-xs font-mono mb-1.5 uppercase tracking-wider text-[var(--color-muted)] font-medium"
+                className="section-label block text-xs mb-1.5"
               >
-                Subject / Scope
+                Subject
               </label>
               <input
                 id="inquiry-subject"
@@ -364,17 +349,17 @@ export default function ContactSection() {
                   if (validationError) setValidationError(null);
                 }}
                 placeholder="e.g. Distributed Systems Architecture / Backend Role"
-                className="w-full px-4 py-2.5 sm:py-3 rounded-xl bg-[var(--color-bg)]/80 border border-[rgba(255,255,255,0.1)] text-sm text-[var(--color-text)] placeholder-[var(--color-muted-dim)] focus:border-[var(--color-primary)] focus:ring-1 focus:ring-[var(--color-primary)] outline-none font-mono transition-colors"
+                className="w-full px-4 py-2.5 sm:py-3 rounded-xl bg-[var(--color-bg)]/80 border border-[rgba(255,255,255,0.1)] text-sm text-[var(--color-text)] placeholder-[var(--color-muted-dim)] focus:border-[var(--color-primary)] focus:ring-1 focus:ring-[var(--color-primary)] outline-none transition-colors"
               />
             </div>
 
-            {/* Message Payload Field */}
+            {/* Message Field */}
             <div>
               <label
                 htmlFor="inquiry-message"
-                className="block text-xs font-mono mb-1.5 uppercase tracking-wider text-[var(--color-muted)] font-medium"
+                className="section-label block text-xs mb-1.5"
               >
-                Message Payload
+                Message
               </label>
               <textarea
                 id="inquiry-message"
@@ -387,13 +372,13 @@ export default function ContactSection() {
                   if (validationError) setValidationError(null);
                 }}
                 placeholder="Describe project requirements, tech stack, or engineering inquiry..."
-                className="w-full px-4 py-2.5 sm:py-3 rounded-xl bg-[var(--color-bg)]/80 border border-[rgba(255,255,255,0.1)] text-sm text-[var(--color-text)] placeholder-[var(--color-muted-dim)] focus:border-[var(--color-primary)] focus:ring-1 focus:ring-[var(--color-primary)] outline-none font-mono resize-none transition-colors"
+                className="w-full px-4 py-2.5 sm:py-3 rounded-xl bg-[var(--color-bg)]/80 border border-[rgba(255,255,255,0.1)] text-sm text-[var(--color-text)] placeholder-[var(--color-muted-dim)] focus:border-[var(--color-primary)] focus:ring-1 focus:ring-[var(--color-primary)] outline-none resize-none transition-colors"
               />
             </div>
 
             {/* Validation Error Feedback */}
             {validationError && (
-              <p role="alert" className="font-mono text-xs text-rose-400">
+              <p role="alert" className="text-xs text-rose-400">
                 {validationError}
               </p>
             )}
@@ -403,12 +388,12 @@ export default function ContactSection() {
               <button
                 type="submit"
                 data-magnetic
-                className="w-full sm:w-auto px-5.5 py-3 rounded-xl bg-[var(--color-primary)] text-slate-950 hover:bg-[#7dd3fc] text-xs font-mono font-bold uppercase tracking-wider cursor-pointer transition-colors flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] active:scale-[0.98]"
+                className="action-primary w-full sm:w-auto px-5.5 py-3 rounded-xl text-xs flex items-center justify-center gap-2"
               >
-                <span>[ DISPATCH VIA MAIL CLIENT ↗ ]</span>
+                <span>Open email app <span aria-hidden="true">↗</span></span>
               </button>
-              <p className="font-mono text-[0.6875rem] text-[var(--color-muted)] mt-2 leading-normal">
-                Triggers your default mail client with pre-filled subject and payload.
+              <p className="text-[0.6875rem] text-[var(--color-muted)] mt-2 leading-normal">
+                Your subject and message will be prefilled.
               </p>
             </div>
           </form>
