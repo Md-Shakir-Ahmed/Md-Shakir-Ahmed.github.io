@@ -161,7 +161,7 @@ export default function ContactSection() {
             {/* CV Download Link */}
             <a
               href={getAssetPath(social.cvDownloadUrl)}
-              download="MD.Shakir-Ahmed.pdf"
+              download="MD_Shakir_Ahmed_CV.pdf"
               data-magnetic
               className="flex items-center justify-between p-3 rounded-xl bg-[var(--color-bg)]/50 border border-transparent hover:bg-[var(--color-bg)] transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
             >

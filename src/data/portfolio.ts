@@ -21,7 +21,7 @@ export const social = {
   linkedin: "https://www.linkedin.com/in/md-shakir-ahmed-shuvo-047129218/",
   github: "https://github.com/Md-Shakir-Ahmed",
   whatsapp: "https://wa.me/8801714559978",
-  cvDownloadUrl: "/MD.Shakir-Ahmed.pdf",
+  cvDownloadUrl: "/MD_Shakir_Ahmed_CV.pdf",
 } as const;
 
 export type SystemStage = "CLIENT" | "API" | "IDENTITY" | "DATA" | "RESPONSE";

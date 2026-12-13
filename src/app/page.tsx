@@ -172,7 +172,7 @@ export default function Home() {
                 LinkedIn
               </a>
               <span>·</span>
-              <a href={getAssetPath(social.cvDownloadUrl)} download="MD.Shakir-Ahmed.pdf" className="text-[var(--color-primary)] hover:underline">
+              <a href={getAssetPath(social.cvDownloadUrl)} download="MD_Shakir_Ahmed_CV.pdf" className="text-[var(--color-primary)] hover:underline">
                 CV.PDF
               </a>
             </div>
