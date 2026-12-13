@@ -294,7 +294,7 @@ export default function SpatialNavigation({
             {/* Compact Action: [ CV ↓ ] with subtle expansion */}
             <a
               href={getAssetPath(social.cvDownloadUrl)}
-              download="MD.Shakir-Ahmed.pdf"
+              download="MD_Shakir_Ahmed_CV.pdf"
               onMouseEnter={() => setCvHovered(true)}
               onMouseLeave={() => setCvHovered(false)}
               className="group relative inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg action-link border border-transparent text-xs sm:text-[0.8125rem] text-[var(--color-text)] transition-all duration-300 focus-visible:ring-1 focus-visible:ring-[var(--color-primary)] outline-none overflow-hidden"
@@ -465,7 +465,7 @@ export default function SpatialNavigation({
 
               <a
                 href={getAssetPath(social.cvDownloadUrl)}
-                download="MD.Shakir-Ahmed.pdf"
+                download="MD_Shakir_Ahmed_CV.pdf"
                 className="w-full flex items-center justify-center gap-2 py-3 rounded-xl action-primary text-xs"
               >
                 <span>DOWNLOAD CV ↓</span>

@@ -342,7 +342,7 @@ export default function HeroSection({ onEnterSystem }: HeroSectionProps) {
             {/* Secondary CTA: Download CV */}
             <a
               href={getAssetPath(social.cvDownloadUrl)}
-              download="MD.Shakir-Ahmed.pdf"
+              download="MD_Shakir_Ahmed_CV.pdf"
               data-magnetic
               className="action-link rounded-full border border-transparent text-sm"
             >
