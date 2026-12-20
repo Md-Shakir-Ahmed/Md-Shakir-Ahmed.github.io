@@ -54,7 +54,7 @@ export default function CommandPalette({ onNavigate }: CommandPaletteProps) {
       action: () => {
         const a = document.createElement("a");
         a.href = getAssetPath(social.cvDownloadUrl);
-        a.download = "MD_Shakir_Ahmed_CV.pdf";
+        a.download = "md.shakir ahmed cv.pdf";
         a.click();
         setIsOpen(false);
       },
