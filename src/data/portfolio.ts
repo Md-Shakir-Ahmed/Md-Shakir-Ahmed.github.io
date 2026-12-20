@@ -21,7 +21,7 @@ export const social = {
   linkedin: "https://www.linkedin.com/in/md-shakir-ahmed-shuvo-047129218/",
   github: "https://github.com/Md-Shakir-Ahmed",
   whatsapp: "https://wa.me/8801714559978",
-  cvDownloadUrl: "/MD_Shakir_Ahmed_CV.pdf",
+  cvDownloadUrl: "/md.shakir%20ahmed%20cv.pdf",
 } as const;
 
 export type SystemStage = "CLIENT" | "API" | "IDENTITY" | "DATA" | "RESPONSE";
@@ -433,6 +433,16 @@ export const experience: Experience[] = [
 ];
 
 export const certifications = [
+  {
+    name: "Advanced Learning Algorithms",
+    providers: "DeepLearning.AI and Stanford Online",
+    platform: "Coursera",
+    logo: "/logos/coursera.png",
+    completedOn: "2026-12-20",
+    completionDateLabel: "December 20, 2026",
+    grade: "99.78%",
+    credentialUrl: "https://coursera.org/share/f219577bea028b375aea9b867918c521",
+  },
   {
     name: "Supervised Machine Learning: Regression and Classification",
     providers: "DeepLearning.AI and Stanford Online",
